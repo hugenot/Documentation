@@ -18,9 +18,72 @@ ZIEL = os.path.join(WURZEL, 'ansicht')
 
 SCHLUESSEL = {'racks': 'Rack', 'sys': 'System', 'comps': 'Hostname', 'clus': 'Cluster', 'dbs': 'DB Unique Name'}
 ROLLE = {'DB Server': 'c', 'ODA Node': 'c', 'KVM Guest': 'v', 'Storage Cell': 's', 'Storage Shelf': 's',
-         'ZFS Controller': 's', 'Disk Shelf': 's', 'RoCE Switch': 'n', 'Mgmt Switch': 'n', 'PDU': 'p'}
+         'ZFS Controller': 's', 'Disk Shelf': 's', 'RoCE Switch': 'n', 'InfiniBand Switch': 'n', 'Mgmt Switch': 'n',
+         'ToR Switch': 'n', 'Switch': 'n', 'PDU': 'p'}
 KURZ = {'DB Server': 'DB', 'ODA Node': 'ODA', 'Storage Cell': 'Cell', 'Storage Shelf': 'Shelf', 'ZFS Controller': 'ZFS',
-        'Disk Shelf': 'Shelf', 'RoCE Switch': 'RoCE', 'Mgmt Switch': 'Mgmt', 'PDU': 'PDU'}
+        'Disk Shelf': 'Shelf', 'RoCE Switch': 'RoCE', 'InfiniBand Switch': 'IB', 'Mgmt Switch': 'Mgmt',
+        'ToR Switch': 'ToR', 'Switch': 'SW', 'PDU': 'PDU'}
+
+# ------------------------------------------------------------ Namensregel -----
+# Der Hostname enthält den Standort: 2 Buchstaben Firma, 1 Ziffer Serverraum, 1 Ziffer Rack.
+#   fi12c01  = Firma FI, Serverraum 1, Rack 2  →  Rack „fi12“ in „Serverraum 1“
+# Daraus werden Rack, Serverraum, Reihe (= Firma) und Position (= Rack-Nummer) gesetzt,
+# außerdem Typ und KVM-Host, soweit sie in den Tabellen fehlen. Einträge in den
+# manuellen Dateien haben immer Vorrang (Ausnahmen von der Regel).
+NAMENSREGEL = re.compile(r'^([a-z]{2})(\d)(\d)(.*)$', re.I)
+SERVERRAUM_NAME = 'Serverraum {raum}'
+TYP_REGELN = [                      # auf den Rest des Namens nach den ersten 4 Zeichen; erste Regel gewinnt
+    (r'n\d+v\d+', 'KVM Guest'),     # fi11n01v01
+    (r'n\d+$', 'DB Server'),         # fi28n01
+    (r'c\d+$', 'Storage Cell'),      # fi12c01
+    (r'sw-roce', 'RoCE Switch'),      # fi21sw-rocea01
+    (r'sw-ib', 'InfiniBand Switch'),  # fi12sw-ibb1
+    (r'sw-adm', 'Mgmt Switch'),       # fi12sw-adm01
+    (r'sw-tor', 'ToR Switch'),        # fi22sw-tor01
+    (r'sw', 'Switch'),
+    (r'(zfs-?)?shelf', 'Disk Shelf'),
+    (r'zfs', 'ZFS Controller'),
+    (r'pdu', 'PDU'),
+]
+VM_HOST = re.compile(r'^(.+n\d+)v\d+$', re.I)   # fi11n01v01 läuft auf fi11n01
+
+def standort(name):
+    m = NAMENSREGEL.match((name or '').strip())
+    if not m: return None
+    return {'firma': m.group(1).lower(), 'raum': int(m.group(2)), 'rack': int(m.group(3)),
+            'rackname': (m.group(1) + m.group(2) + m.group(3)).lower(), 'rest': m.group(4)}
+
+def ergaenzen(D):
+    """Fehlende Angaben aus der Namensregel ableiten (manuelle Werte bleiben unverändert)."""
+    for c in D['comps']:
+        st = standort(c.get('Hostname'))
+        if not st: continue
+        if leer(c.get('Typ')):
+            for rx, typ in TYP_REGELN:
+                if re.match(rx, st['rest'], re.I): c['Typ'] = typ; break
+        if c.get('Typ') == 'KVM Guest' and leer(c.get('Host')):
+            m = VM_HOST.match(c['Hostname'])
+            if m: c['Host'] = m.group(1)
+        if c.get('Typ') != 'KVM Guest' and leer(c.get('Rack')):
+            c['Rack'] = st['rackname']
+    racks = {r['Rack'].lower(): r for r in D['racks']}
+    for c in D['comps']:
+        r = c.get('Rack') or ''
+        if leer(r): continue
+        if r.lower() not in racks:
+            racks[r.lower()] = {'Rack': r}; D['racks'].append(racks[r.lower()])
+        c['Rack'] = racks[r.lower()]['Rack']          # einheitliche Schreibweise
+    for r in D['racks']:
+        st = standort(r['Rack'])
+        if st and not st['rest']:
+            if leer(r.get('Serverraum')): r['Serverraum'] = SERVERRAUM_NAME.format(raum=st['raum'])
+            if leer(r.get('Reihe')): r['Reihe'] = st['firma'].upper()
+            if leer(r.get('Position')): r['Position'] = str(st['rack'])
+        if leer(r.get('Höhe (HE)')): r['Höhe (HE)'] = '42'
+        if leer(r.get('Beschreibung')):
+            s = sorted({c.get('System') for c in D['comps'] if c.get('Rack') == r['Rack'] and not leer(c.get('System'))})
+            r['Beschreibung'] = ', '.join(s)
+    D['racks'].sort(key=lambda r: (g(r, 'Serverraum'), g(r, 'Reihe'), int(zahl(g(r, 'Position'))), r['Rack']))
 ZURUECK = '[↑ Zurück zur Rack-Ansicht]({pfad}README.md#rack-ansicht)'
 
 
@@ -56,7 +119,7 @@ def art(kopf):
     if 'Hostname' in h: return 'comps'
     if 'DB Unique Name' in h: return 'dbs'
     if {'Cluster', 'Knoten'} <= h: return 'clus'
-    if {'Rack', 'Serverraum'} <= h: return 'racks'
+    if 'Rack' in h: return 'racks'
     if 'System' in h: return 'sys'
     return None
 
@@ -163,7 +226,7 @@ class Modell:
     def system_von_db(self, d):
         cl = self.clus.get(g(d, 'Cluster'))
         return g(cl, 'System') if cl else ''
-    def im_rack(self, r): return [c for c in self.D['comps'] if g(c, 'Rack') == r]
+    def im_rack(self, r): return [c for c in self.D['comps'] if g(c, 'Rack').lower() == r.lower()]
     def systeme(self, liste_txt):
         namen = [s for s in liste_txt]
         rest = sorted({g(c, 'System') for c in self.D['comps'] + self.D['sys'] + self.D['clus'] if g(c, 'System')} - set(namen))
@@ -182,8 +245,9 @@ FARBE = OrderedDict([
     ('Storage Cell',           ('#2e7d32', '#ffffff')),
     ('ZFS Controller',         ('#6a1b9a', '#ffffff')),
     ('Disk / Storage Shelf',   ('#b39ddb', '#1b1b1b')),
-    ('RoCE Switch',            ('#e65100', '#ffffff')),
+    ('RoCE / InfiniBand Switch', ('#e65100', '#ffffff')),
     ('Mgmt Switch',            ('#f9a825', '#1b1b1b')),
+    ('ToR / sonstige Switches', ('#00838f', '#ffffff')),
     ('PDU',                    ('#9e9e9e', '#1b1b1b')),
     ('Sonstiges',              ('#607d8b', '#ffffff')),
 ])
@@ -193,8 +257,9 @@ def farbe(c):
     if t == 'Storage Cell': return FARBE['Storage Cell']
     if t == 'ZFS Controller': return FARBE['ZFS Controller']
     if t in ('Disk Shelf', 'Storage Shelf'): return FARBE['Disk / Storage Shelf']
-    if t == 'RoCE Switch': return FARBE['RoCE Switch']
+    if t in ('RoCE Switch', 'InfiniBand Switch'): return FARBE['RoCE / InfiniBand Switch']
     if t == 'Mgmt Switch': return FARBE['Mgmt Switch']
+    if t in ('ToR Switch', 'Switch'): return FARBE['ToR / sonstige Switches']
     if t == 'PDU': return FARBE['PDU']
     return FARBE['Sonstiges']
 
@@ -234,8 +299,10 @@ def rack_svg(M, r, uh=11, breite=150):
         f, t = farbe(c)
         o.append(f"<rect x='{xi}' y='{y + 0.8}' width='{wi}' height='{hh - 1.6}' rx='1.5' fill='{f}'><title>{xml(g(c, 'Hostname'))} – {xml(g(c, 'Typ'))}, HE {he_txt(x)}</title></rect>")
         o.append(f"<text x='{xi + 4}' y='{y + hh / 2 + 3}' font-size='8.5' fill='{t}'>{xml(g(c, 'Hostname'))[:22]}</text>")
-    if pdus:
-        o.append(f"<text x='{x0}' y='{H - 4}' font-size='7.5' fill='#888'>PDU: {xml(', '.join(g(c, 'Hostname') for c in pdus))[:40]}</text>")
+    ohne = [c for c in teile if rolle(c) != 'p' and not he(g(c, 'HE'))]
+    fuss = ([f"ohne HE: {len(ohne)}"] if ohne else []) + ([f"PDU: {', '.join(g(c, 'Hostname') for c in pdus)}"] if pdus else [])
+    if fuss:
+        o.append(f"<text x='{x0}' y='{H - 4}' font-size='7.5' fill='{'#c62828' if ohne else '#888'}'>{xml(' · '.join(fuss))[:44]}</text>")
     o.append('</svg>')
     return '\n'.join(o) + '\n'
 
@@ -293,8 +360,9 @@ def rack_ansicht(M, racks, pfad=''):
     return o + '\n'
 
 def raumplan(M, raum, racks):
-    reihen = sorted({g(r, 'Reihe').upper() for r in racks if g(r, 'Reihe')} | {'A', 'B', 'C'})
-    reihen = [chr(c) for c in range(ord('A'), ord(max(reihen)) + 1)]
+    reihen = sorted({g(r, 'Reihe').upper() for r in racks if g(r, 'Reihe')})
+    if reihen and all(len(x) == 1 and x.isalpha() for x in reihen):
+        reihen = [chr(c) for c in range(ord('A'), ord(max(reihen + ['C'])) + 1)]
     n = max([int(zahl(g(r, 'Position'))) for r in racks] + [8])
     kopf = ['Reihe'] + [str(p) for p in range(1, n + 1)]
     zeilen = []
@@ -388,7 +456,8 @@ def topologie(M, s):
     cl = [c for c in M.D['clus'] if g(c, 'System') == s]
     if not cs and not cl: return ''
     o = '```mermaid\nflowchart TB\n'
-    roce = any(g(c, 'Typ') == 'RoCE Switch' for c in cs)
+    roce = any(g(c, 'Typ') in ('RoCE Switch', 'InfiniBand Switch') for c in cs)
+    netz = 'RoCE 100 Gb/s' if any(g(c, 'Typ') == 'RoCE Switch' for c in cs) else 'InfiniBand'
     in_cl = {h for c in cl for h in liste(g(c, 'Knoten'))}
     vms = [c for c in cs if rolle(c) == 'v']
     host_id = {}
@@ -417,7 +486,7 @@ def topologie(M, s):
         if rolle(c) == 's': sto.setdefault((g(c, 'Typ'), g(c, 'Modell')), []).append(c)
     # virtualisiert: nur die KVM-Hosts hängen am RoCE-Netz, die VMs am jeweiligen Host
     oben = ['H'] if (vms and hosts) else ['C%d' % i for i in range(1, len(cl) + 1)] + (['H'] if hosts else [])
-    if roce: o += '  NET{{"RoCE 100 Gb/s"}}\n' + ''.join(f'  {x} --- NET\n' for x in oben)
+    if roce: o += '  NET{{"' + netz + '"}}\n' + ''.join(f'  {x} --- NET\n' for x in oben)
     for k, ((typ, mod), lst) in enumerate(sto.items(), 1):
         o += f'  S{k}["{len(lst)}× {mm(typ)}<br/>{mm(mod)}"]\n'
         if typ in ('ZFS Controller', 'Disk Shelf'):
@@ -505,6 +574,10 @@ def rackseite(M, r):
     if oben >= 1: zeilen.append([f'1–{oben}' if oben > 1 else '1', f'*frei ({oben} HE)*', '', '', '', ''])
     o += tabelle(['HE', 'Gerät', 'Typ', 'System', 'Modell', 'Mgmt IP'], zeilen)
     pdus = [c for c in M.im_rack(r['Rack']) if rolle(c) == 'p' or (he(g(c, 'HE')) or (1,))[0] == 0]
+    ohne = [c for c in M.im_rack(r['Rack']) if rolle(c) != 'p' and not he(g(c, 'HE'))]
+    if ohne:
+        o += '## Im Rack, aber ohne HE-Angabe\n\nLaut Hostname in diesem Rack; die Höheneinheit fehlt noch in `daten/manuell_komponenten.md` (Spalte HE).\n\n'
+        o += tabelle(['Gerät', 'Typ', 'System', 'Modell'], [[f"<a id=\"{anker(g(c, 'Hostname'))}\"></a>{M.host_link(c, p)}", g(c, 'Typ'), M.sys_link(g(c, 'System'), p), g(c, 'Modell')] for c in ohne])
     if pdus:
         o += '## Ohne Höheneinheit (PDUs)\n\n' + tabelle(['Gerät', 'Typ', 'Modell', 'Mgmt IP', 'Bemerkungen'],
                                                       [[f"<a id=\"{anker(g(c, 'Hostname'))}\"></a>{M.host_link(c, p)}", g(c, 'Typ'), g(c, 'Modell'), g(c, 'Mgmt IP'), g(c, 'Bemerkungen')] for c in pdus])
@@ -514,6 +587,7 @@ def rackseite(M, r):
 # ------------------------------------------------------------------ Start -----
 def main():
     D, systeme, fehlt, dateien = laden()
+    ergaenzen(D)
     M = Modell(D)
     namen = M.systeme(systeme)
     if os.path.isdir(ZIEL): shutil.rmtree(ZIEL)

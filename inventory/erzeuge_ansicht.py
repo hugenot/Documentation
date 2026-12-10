@@ -16,8 +16,6 @@ WURZEL = os.path.dirname(os.path.abspath(__file__))
 DATEN = os.path.join(WURZEL, 'daten')
 ZIEL = os.path.join(WURZEL, 'ansicht')
 
-SYS_DATEIEN = ['systeme', 'komponenten', 'vms', 'cluster', 'datenbanken']
-MAN_DATEIEN = ['racks', 'systeme', 'komponenten', 'datenbanken']
 SCHLUESSEL = {'racks': 'Rack', 'sys': 'System', 'comps': 'Hostname', 'clus': 'Cluster', 'dbs': 'DB Unique Name'}
 ROLLE = {'DB Server': 'c', 'ODA Node': 'c', 'KVM Guest': 'v', 'Storage Cell': 's', 'Storage Shelf': 's',
          'ZFS Controller': 's', 'Disk Shelf': 's', 'RoCE Switch': 'n', 'Mgmt Switch': 'n', 'PDU': 'p'}
@@ -62,27 +60,28 @@ def art(kopf):
     if 'System' in h: return 'sys'
     return None
 
+def ist_manuell(rel):
+    n = os.path.basename(rel).lower()
+    return n.startswith('manuell') or '/manuell/' in rel.replace(os.sep, '/')
+
 def laden():
+    """Alle .md-Dateien unter daten/ lesen (auch Unterordner). Tabellen werden an den
+    Spaltenüberschriften erkannt und über ihren Schlüssel zusammengeführt; der Dateiname
+    spielt keine Rolle. Manuelle Dateien (manuell_*.md) werden zuletzt gelesen, ihre
+    Werte haben daher Vorrang."""
     D = {k: OrderedDict() for k in SCHLUESSEL}
-    fehlt = []
-    pfad = os.path.join(DATEN, 'systeme.txt')
-    systeme = []
-    if os.path.exists(pfad):
-        for z in open(pfad, encoding='utf-8'):
-            z = z.split('#')[0].strip()
-            if z: systeme.append(z)
-    else:
-        fehlt.append('daten/systeme.txt')
-    dateien = [(f'daten/{s}/{d}.md', d == 'vms') for s in systeme for d in SYS_DATEIEN]
-    dateien += [(f'daten/manuell/{d}.md', False) for d in MAN_DATEIEN]
-    for rel, optional in dateien:
-        p = os.path.join(WURZEL, rel)
-        if not os.path.exists(p):
-            if not optional: fehlt.append(rel)
-            continue
-        for t in tabellen(open(p, encoding='utf-8').read()):
+    hinweise, dateien = [], []
+    for wurzel, _, namen in os.walk(DATEN):
+        for n in namen:
+            if n.lower().endswith('.md'):
+                dateien.append(os.path.relpath(os.path.join(wurzel, n), WURZEL).replace(os.sep, '/'))
+    dateien.sort(key=lambda r: (ist_manuell(r), r.lower()))
+    for rel in dateien:
+        erkannt = 0
+        for t in tabellen(open(os.path.join(WURZEL, rel), encoding='utf-8').read()):
             k = art(t['kopf'])
             if not k: continue
+            erkannt += 1
             key = SCHLUESSEL[k]
             for z in t['zeilen']:
                 v = {h: (z[i] if i < len(z) else '') for i, h in enumerate(t['kopf'])}
@@ -90,7 +89,14 @@ def laden():
                 o = D[k].setdefault(v[key].upper(), {})
                 for h, w in v.items():
                     if w or h not in o: o[h] = w
-    return {k: list(v.values()) for k, v in D.items()}, systeme, fehlt
+        if not erkannt: hinweise.append(f'keine erkannte Tabelle in `{rel}`')
+    # Reihenfolge der Systeme: optional daten/systeme.txt, sonst alphabetisch
+    systeme = []
+    pfad = os.path.join(DATEN, 'systeme.txt')
+    if os.path.exists(pfad):
+        systeme = [z.split('#')[0].strip() for z in open(pfad, encoding='utf-8') if z.split('#')[0].strip()]
+    if not D['racks']: hinweise.append('keine Rack-Tabelle gefunden (z. B. `daten/manuell_racks.md`)')
+    return {k: list(v.values()) for k, v in D.items()}, systeme, hinweise, dateien
 
 
 # ------------------------------------------------------------------ Helfer ----
@@ -159,11 +165,9 @@ class Modell:
         return g(cl, 'System') if cl else ''
     def im_rack(self, r): return [c for c in self.D['comps'] if g(c, 'Rack') == r]
     def systeme(self, liste_txt):
-        namen = list(liste_txt)
-        for c in self.D['comps'] + self.D['sys']:
-            s = g(c, 'System')
-            if s and s not in namen: namen.append(s)
-        return namen
+        namen = [s for s in liste_txt]
+        rest = sorted({g(c, 'System') for c in self.D['comps'] + self.D['sys'] + self.D['clus'] if g(c, 'System')} - set(namen))
+        return namen + rest
     def sys_link(self, s, pfad=''): return f'[{s}]({pfad}systeme/{dateiname(s)}.md)' if s else ''
     def host_link(self, c, pfad=''):
         h = g(c, 'Hostname'); s = g(c, 'System')
@@ -263,7 +267,7 @@ def kennzahlen(M):
 def uebersicht(M, namen, fehlt):
     o = '# Infrastrukturkarte EXA und ODA\n\n'
     o += '> Automatisch erzeugt aus `daten/` (GitHub Actions). Nicht von Hand bearbeiten: Änderungen gehören in die Dateien unter `daten/`.\n\n'
-    if fehlt: o += '> **Fehlende Dateien:** ' + ', '.join(f'`{f}`' for f in fehlt) + '\n\n'
+    if fehlt: o += '> **Hinweise:** ' + '; '.join(fehlt) + '\n\n'
     o += kennzahlen(M)
     o += '[Rack-Ansicht](#rack-ansicht) · [Raumplan](#raumplan) · [Systeme](#systeme) · [Datenbanken](#datenbanken) · [Data Guard](#data-guard)\n\n'
     o += '## Rack-Ansicht\n\nFrontansicht aller Racks je Serverraum. Gerätenamen führen zur Systemseite, Rack-Namen zur Rack-Seite. `┃` = weitere HE desselben Geräts, `·` = frei.\n\n'
@@ -420,7 +424,7 @@ def rackseite(M, r):
 
 # ------------------------------------------------------------------ Start -----
 def main():
-    D, systeme, fehlt = laden()
+    D, systeme, fehlt, dateien = laden()
     M = Modell(D)
     namen = M.systeme(systeme)
     if os.path.isdir(ZIEL): shutil.rmtree(ZIEL)
@@ -430,9 +434,11 @@ def main():
     schreiben('README.md', uebersicht(M, namen, fehlt))
     for s in namen: schreiben(f'systeme/{dateiname(s)}.md', systemseite(M, s))
     for r in D['racks']: schreiben(f'racks/{dateiname(r["Rack"])}.md', rackseite(M, r))
+    # Dateiliste für die interaktive Ansicht (index.html kann auf GitHub keine Ordner auflisten)
+    schreiben('dateien.txt', ''.join(d + '\n' for d in dateien))
     print(f'Ansicht erzeugt: {len(namen)} Systeme, {len(D["racks"])} Racks, {len(D["dbs"])} Datenbanken.')
     if fehlt:
-        print('Fehlende Dateien: ' + ', '.join(fehlt), file=sys.stderr)
+        print('Hinweise: ' + '; '.join(fehlt), file=sys.stderr)
 
 if __name__ == '__main__':
     main()

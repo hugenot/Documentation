@@ -141,7 +141,7 @@ Frontansicht aller Racks je Serverraum. Klick auf ein Rack öffnet seine Seite m
 | System | Modell | Rolle | Racks | DB-Server | Cells | VMs | Cluster | Datenbanken |
 | --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: |
 | [EXA01](systeme/EXA01.md) | Oracle Exadata X11M, Quarter Rack HC (KVM) |  | [fi11](racks/fi11.md) | 2 | 3 | 4 | 2 | 3 |
-| [EXA02](systeme/EXA02.md) | Oracle Exadata X11M, Half Rack HC |  | [fi12](racks/fi12.md) | 4 | 7 | 0 | 1 | 3 |
+| [EXA02](systeme/EXA02.md) | Oracle Exadata X11M, Half Rack HC |  | [fi12](racks/fi12.md) | 4 | 7 | 0 | 0 | 0 |
 | [EXA03](systeme/EXA03.md) | Oracle Exadata X10M, Full Rack HC + ZFS ZS9-2 |  | [fi13](racks/fi13.md) | 8 | 14 | 0 | 1 | 4 |
 | [EXA04](systeme/EXA04.md) | Oracle Exadata X9M-2, Eighth Rack HC |  | [fi21](racks/fi21.md) | 2 | 3 | 0 | 1 | 2 |
 | [EXA05](systeme/EXA05.md) | Oracle Exadata X8M-2, Elastic (2 DB-Server, 5 Storage Cells) |  | [fi22](racks/fi22.md) | 2 | 5 | 0 | 1 | 2 |
@@ -165,7 +165,7 @@ Frontansicht aller Racks je Serverraum. Klick auf ein Rack öffnet seine Seite m
 | [BILLPRD_DC2](systeme/EXA05.md#db-billprd_dc2) | RAC | 19.25 | Physical Standby |  | [EXA05](systeme/EXA05.md) | fi22clu01 | 24,3 TB |  |
 | [BWPRD](systeme/EXA09.md#db-bwprd) | RAC | 19.25 | Primary |  | [EXA09](systeme/EXA09.md) | fi25clu01 | 121,0 TB |  |
 | [BWQAS](systeme/EXA09.md#db-bwqas) | RAC One Node | 19.25 | Primary |  | [EXA09](systeme/EXA09.md) | fi25clu02 | 18,2 TB |  |
-| [CRMPRD_DC1](systeme/EXA02.md#db-crmprd_dc1) | RAC | 19.25 | Primary |  | [EXA02](systeme/EXA02.md) | fi12clu01 | 7,8 TB |  |
+| CRMPRD_DC1 | RAC | 19.25 | Primary |  |  | fi12clu01 | 7,8 TB |  |
 | [CRMPRD_DC2](systeme/EXA05.md#db-crmprd_dc2) | RAC | 19.25 | Physical Standby |  | [EXA05](systeme/EXA05.md) | fi22clu01 | 7,8 TB |  |
 | [CRMTST](systeme/ODA01.md#db-crmtst) | RAC One Node | 19.25 | Primary |  | [ODA01](systeme/ODA01.md) | fi16clu01 | 3,2 TB |  |
 | [DEVCDB](systeme/ODA01.md#db-devcdb) | Single Instance | 19.25 | Primary |  | [ODA01](systeme/ODA01.md) | fi16clu01 | 0,8 TB |  |
@@ -174,10 +174,10 @@ Frontansicht aller Racks je Serverraum. Klick auf ein Rack öffnet seine Seite m
 | [ERPPRD](systeme/EXA01.md#db-erpprd) | RAC | 19.25 | Primary |  | [EXA01](systeme/EXA01.md) | fi11clu01 | 12,6 TB |  |
 | [ERPTST](systeme/EXA01.md#db-erptst) | RAC | 19.25 | Primary |  | [EXA01](systeme/EXA01.md) | fi11clu02 | 6,1 TB |  |
 | [FACHPRD](systeme/ODA02.md#db-fachprd) | Single Instance | 19.25 | Primary |  | [ODA02](systeme/ODA02.md) | fi24n01-has | 3,6 TB |  |
-| [FINPRD_DC1](systeme/EXA02.md#db-finprd_dc1) | RAC | 19.25 | Primary |  | [EXA02](systeme/EXA02.md) | fi12clu01 | 18,4 TB |  |
+| FINPRD_DC1 | RAC | 19.25 | Primary |  |  | fi12clu01 | 18,4 TB |  |
 | [FINPRD_DC2](systeme/EXA04.md#db-finprd_dc2) | RAC | 19.25 | Physical Standby |  | [EXA04](systeme/EXA04.md) | fi21clu01 | 18,4 TB |  |
 | [FINTST](systeme/ODA01.md#db-fintst) | RAC | 19.25 | Primary |  | [ODA01](systeme/ODA01.md) | fi16clu01 | 4,5 TB |  |
-| [HRPRD_DC1](systeme/EXA02.md#db-hrprd_dc1) | RAC | 19.25 | Primary |  | [EXA02](systeme/EXA02.md) | fi12clu01 | 2,1 TB |  |
+| HRPRD_DC1 | RAC | 19.25 | Primary |  |  | fi12clu01 | 2,1 TB |  |
 | [HRPRD_DC2](systeme/EXA04.md#db-hrprd_dc2) | RAC | 19.25 | Physical Standby |  | [EXA04](systeme/EXA04.md) | fi21clu01 | 2,1 TB |  |
 | [LAGPRD](systeme/EXA08.md#db-lagprd) | RAC | 23.6 | Primary |  | [EXA08](systeme/EXA08.md) | fi17clu01 | 14,8 TB |  |
 | [LAGTST](systeme/EXA08.md#db-lagtst) | RAC One Node | 23.6 | Primary |  | [EXA08](systeme/EXA08.md) | fi17clu01 | 3,1 TB |  |
@@ -196,13 +196,13 @@ Frontansicht aller Racks je Serverraum. Klick auf ein Rack öffnet seine Seite m
 
 ```mermaid
 flowchart LR
-  D1[("FINPRD_DC1<br/>EXA02 · fi12clu01")]
+  D1[("FINPRD_DC1<br/> · fi12clu01")]
   D2[("FINPRD_DC2<br/>EXA04 · fi21clu01")]
   D1 == Redo ==> D2
-  D3[("HRPRD_DC1<br/>EXA02 · fi12clu01")]
+  D3[("HRPRD_DC1<br/> · fi12clu01")]
   D4[("HRPRD_DC2<br/>EXA04 · fi21clu01")]
   D3 == Redo ==> D4
-  D5[("CRMPRD_DC1<br/>EXA02 · fi12clu01")]
+  D5[("CRMPRD_DC1<br/> · fi12clu01")]
   D6[("CRMPRD_DC2<br/>EXA05 · fi22clu01")]
   D5 == Redo ==> D6
   D7[("BILLPRD_DC1<br/>EXA03 · fi13clu01")]

@@ -5,7 +5,6 @@ daten/EXA01_datenbanken_fi11clu02.md
 daten/EXA01_komponenten.md
 daten/EXA01_standort.md
 daten/EXA01_systeme.md
-daten/EXA02_cluster_fi12clu01.md
 daten/EXA02_datenbanken_fi12clu01.md
 daten/EXA02_komponenten.md
 daten/EXA02_standort.md

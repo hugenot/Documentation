@@ -12,50 +12,18 @@
 
 ```mermaid
 flowchart TB
-  subgraph C1["fi12clu01 · GI 23.6"]
+  subgraph H["Weitere Server"]
     direction LR
-    C1N1["fi12n01<br/>10.20.2.11"]
-    C1N2["fi12n02<br/>10.20.2.12"]
-    C1N3["fi12n03<br/>10.20.2.13"]
-    C1N4["fi12n04<br/>10.20.2.14"]
+    H1["fi12n01<br/>DB Server"]
+    H2["fi12n02<br/>DB Server"]
+    H3["fi12n03<br/>DB Server"]
+    H4["fi12n04<br/>DB Server"]
   end
-  C1 --> C1D1[("FINPRD_DC1<br/>19.25 · RAC<br/>Primary")]
-  C1 --> C1D2[("HRPRD_DC1<br/>19.25 · RAC<br/>Primary")]
-  C1 --> C1D3[("CRMPRD_DC1<br/>19.25 · RAC<br/>Primary")]
   NET{{"RoCE 100 Gb/s"}}
-  C1 --- NET
+  H --- NET
   S1["7× Storage Cell<br/>X11M HC Storage Server"]
   NET --- S1
 ```
-
-## Cluster
-
-### fi12clu01
-
-| SCAN | SCAN IP | VIP | Grid Infrastructure | OS / Image |
-| --- | --- | --- | --- | --- |
-| fi12clu01-scan.corp.example | 10.20.2.31, 10.20.2.32, 10.20.2.33 | 10.20.2.21, 10.20.2.22, 10.20.2.23, 10.20.2.24 | 23.6 | Exadata 25.1.2.0.0.250110 (OL 8.10) |
-
-| Knoten | Host | Rack | HE | Client IP | CPU | RAM |
-| --- | --- | --- | --- | --- | --- | --- |
-| [fi12n01](#fi12n01) |  | [fi12](../racks/fi12.md#fi12n01) | 16 | 10.20.2.11 | 2× AMD EPYC 9J25, 192 Kerne | 1536 GB |
-| [fi12n02](#fi12n02) |  | [fi12](../racks/fi12.md#fi12n02) | 17 | 10.20.2.12 | 2× AMD EPYC 9J25, 192 Kerne | 1536 GB |
-| [fi12n03](#fi12n03) |  | [fi12](../racks/fi12.md#fi12n03) | 18 | 10.20.2.13 | 2× AMD EPYC 9J25, 192 Kerne | 1536 GB |
-| [fi12n04](#fi12n04) |  | [fi12](../racks/fi12.md#fi12n04) | 19 | 10.20.2.14 | 2× AMD EPYC 9J25, 192 Kerne | 1536 GB |
-
-Datenbanken: [FINPRD_DC1](#db-finprd_dc1), [HRPRD_DC1](#db-hrprd_dc1), [CRMPRD_DC1](#db-crmprd_dc1)
-
-[↑ Seitenanfang](#exa02) · [Rack-Ansicht](../README.md#rack-ansicht) · Rack [fi12](../racks/fi12.md)
-
-## Datenbanken
-
-| DB Unique Name | DB Name | Typ | Version | Rolle | Cluster | PDB | Größe | SGA |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| <a id="db-finprd_dc1"></a>**FINPRD_DC1** | FINPRD | RAC | 19.25 | Primary | fi12clu01 | FINPDB1, FINPDB2 | 18,4 TB | 384 GB |
-| <a id="db-hrprd_dc1"></a>**HRPRD_DC1** | HRPRD | RAC | 19.25 | Primary | fi12clu01 | HRPDB | 2,1 TB | 96 GB |
-| <a id="db-crmprd_dc1"></a>**CRMPRD_DC1** | CRMPRD | RAC | 19.25 | Primary | fi12clu01 | CRMPDB | 7,8 TB | 192 GB |
-
-[↑ Seitenanfang](#exa02) · [Rack-Ansicht](../README.md#rack-ansicht) · Rack [fi12](../racks/fi12.md)
 
 ## Server
 

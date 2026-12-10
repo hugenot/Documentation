@@ -32,6 +32,7 @@ daten/EXA07_cluster_fi23clu01.md
 daten/EXA07_datenbanken_fi23clu01.md
 daten/EXA07_komponenten.md
 daten/EXA07_systeme.md
+daten/EXA08_systeme.md
 daten/ODA01_cluster_fi16clu01.md
 daten/ODA01_datenbanken_fi16clu01.md
 daten/ODA01_komponenten.md

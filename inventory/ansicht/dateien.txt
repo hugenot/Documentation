@@ -40,7 +40,6 @@ daten/ODA02_cluster_fi24n01-has.md
 daten/ODA02_datenbanken_fi24n01-has.md
 daten/ODA02_komponenten.md
 daten/ODA02_systeme.md
-daten/README.md
 daten/manuell_datenbanken.md
 daten/manuell_komponenten.md
 daten/manuell_racks.md

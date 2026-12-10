@@ -79,10 +79,10 @@
 <text x='34' y='373.0' font-size='8.5' fill='#ffffff'>fi12c06</text>
 <rect x='30' y='337.8' width='106' height='20.4' rx='1.5' fill='#2e7d32'><title>fi12c07 – Storage Cell, HE 14–15</title></rect>
 <text x='34' y='351.0' font-size='8.5' fill='#ffffff'>fi12c07</text>
-<rect x='30' y='271.8' width='106' height='9.4' rx='1.5' fill='#f9a825'><title>fi12sw-adm01 – Mgmt Switch, HE 21</title></rect>
-<text x='34' y='279.5' font-size='8.5' fill='#1b1b1b'>fi12sw-adm01</text>
 <rect x='30' y='282.8' width='106' height='9.4' rx='1.5' fill='#e65100'><title>fi12sw-rocea01 – RoCE Switch, HE 20</title></rect>
 <text x='34' y='290.5' font-size='8.5' fill='#ffffff'>fi12sw-rocea01</text>
+<rect x='30' y='271.8' width='106' height='9.4' rx='1.5' fill='#f9a825'><title>fi12sw-adm01 – Mgmt Switch, HE 21</title></rect>
+<text x='34' y='279.5' font-size='8.5' fill='#1b1b1b'>fi12sw-adm01</text>
 <rect x='30' y='260.8' width='106' height='9.4' rx='1.5' fill='#e65100'><title>fi12sw-roceb01 – RoCE Switch, HE 22</title></rect>
 <text x='34' y='268.5' font-size='8.5' fill='#ffffff'>fi12sw-roceb01</text>
 <text x='22' y='512' font-size='7.5' fill='#888'>PDU: fi12pdu-a, fi12pdu-b</text>

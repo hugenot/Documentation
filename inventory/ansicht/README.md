@@ -16,96 +16,96 @@ Frontansicht aller Racks je Serverraum. Klick auf ein Rack öffnet seine Seite m
 
 ### Serverraum 1
 
-<p><a href='racks/_fi12___2._Rack_von_FI_in_Serverraum_1_.md'><img src='bilder/_fi12___2._Rack_von_FI_in_Serverraum_1_.svg' width='150' alt='Rack `fi12` (2. Rack von FI in Serverraum 1)'></a>&nbsp;&nbsp;&nbsp;<a href='racks/fi11.md'><img src='bilder/fi11.svg' width='150' alt='Rack fi11'></a>&nbsp;&nbsp;&nbsp;<a href='racks/fi12.md'><img src='bilder/fi12.svg' width='150' alt='Rack fi12'></a>&nbsp;&nbsp;&nbsp;<a href='racks/fi13.md'><img src='bilder/fi13.svg' width='150' alt='Rack fi13'></a>&nbsp;&nbsp;&nbsp;<a href='racks/fi14.md'><img src='bilder/fi14.svg' width='150' alt='Rack fi14'></a>&nbsp;&nbsp;&nbsp;<a href='racks/fi15.md'><img src='bilder/fi15.svg' width='150' alt='Rack fi15'></a>&nbsp;&nbsp;&nbsp;<a href='racks/fi16.md'><img src='bilder/fi16.svg' width='150' alt='Rack fi16'></a></p>
+<p><a href='racks/fi11.md'><img src='bilder/fi11.svg' width='150' alt='Rack fi11'></a>&nbsp;&nbsp;&nbsp;<a href='racks/fi12.md'><img src='bilder/fi12.svg' width='150' alt='Rack fi12'></a>&nbsp;&nbsp;&nbsp;<a href='racks/fi13.md'><img src='bilder/fi13.svg' width='150' alt='Rack fi13'></a>&nbsp;&nbsp;&nbsp;<a href='racks/fi14.md'><img src='bilder/fi14.svg' width='150' alt='Rack fi14'></a>&nbsp;&nbsp;&nbsp;<a href='racks/fi15.md'><img src='bilder/fi15.svg' width='150' alt='Rack fi15'></a>&nbsp;&nbsp;&nbsp;<a href='racks/fi16.md'><img src='bilder/fi16.svg' width='150' alt='Rack fi16'></a></p>
 
 <details><summary>Als Tabelle (eine Zeile je HE, mit Links zu den Geräten)</summary>
 
-| HE | [`fi12` (2. Rack von FI in Serverraum 1)](racks/_fi12___2._Rack_von_FI_in_Serverraum_1_.md)<br> | [fi11](racks/fi11.md)<br>EXA01 | [fi12](racks/fi12.md)<br>EXA02 | [fi13](racks/fi13.md)<br>EXA03 | [fi14](racks/fi14.md)<br>EXA03 | [fi15](racks/fi15.md)<br>EXA06 | [fi16](racks/fi16.md)<br>ODA01 |
-| ---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| 41–42 | · | · | · | · | · | · | · |
-| **40** |  |  |  | [fi13n08](systeme/EXA03.md#fi13n08)<sub> DB</sub> |  |  |  |
-| **39** |  |  |  | [fi13n07](systeme/EXA03.md#fi13n07)<sub> DB</sub> |  |  |  |
-| **38** |  |  |  | [fi13n06](systeme/EXA03.md#fi13n06)<sub> DB</sub> |  |  |  |
-| **37** |  |  |  | [fi13n05](systeme/EXA03.md#fi13n05)<sub> DB</sub> |  |  |  |
-| **36** |  |  |  | [fi13n04](systeme/EXA03.md#fi13n04)<sub> DB</sub> |  |  |  |
-| **35** |  |  |  | [fi13n03](systeme/EXA03.md#fi13n03)<sub> DB</sub> |  |  |  |
-| **34** |  |  |  | [fi13n02](systeme/EXA03.md#fi13n02)<sub> DB</sub> |  |  |  |
-| **33** |  |  |  | [fi13n01](systeme/EXA03.md#fi13n01)<sub> DB</sub> |  |  |  |
-| **32** |  |  |  | [fi13c14](systeme/EXA03.md#fi13c14)<sub> Cell</sub> |  |  |  |
-| **31** |  |  |  | ┃ |  |  |  |
-| **30** |  |  |  | [fi13c13](systeme/EXA03.md#fi13c13)<sub> Cell</sub> |  |  |  |
-| **29** |  |  |  | ┃ |  |  |  |
-| **28** |  |  |  | [fi13c12](systeme/EXA03.md#fi13c12)<sub> Cell</sub> |  |  |  |
-| **27** |  |  |  | ┃ |  |  |  |
-| **26** |  |  |  | [fi13c11](systeme/EXA03.md#fi13c11)<sub> Cell</sub> |  |  |  |
-| **25** |  |  |  | ┃ |  |  |  |
-| **24** |  |  |  | [fi13c10](systeme/EXA03.md#fi13c10)<sub> Cell</sub> |  |  |  |
-| **23** |  |  |  | ┃ | [fi14zfs02](systeme/EXA03.md#fi14zfs02)<sub> ZFS</sub> |  |  |
-| **22** |  | [fi11sw-roceb01](systeme/EXA01.md#fi11sw-roceb01)<sub> RoCE</sub> | [fi12sw-roceb01](systeme/EXA02.md#fi12sw-roceb01)<sub> RoCE</sub> | [fi13sw-roceb01](systeme/EXA03.md#fi13sw-roceb01)<sub> RoCE</sub> | ┃ | [fi15sw-roceb01](systeme/EXA06.md#fi15sw-roceb01)<sub> RoCE</sub> |  |
-| **21** |  | [fi11sw-adm01](systeme/EXA01.md#fi11sw-adm01)<sub> Mgmt</sub> | [fi12sw-adm01](systeme/EXA02.md#fi12sw-adm01)<sub> Mgmt</sub> | [fi13sw-adm01](systeme/EXA03.md#fi13sw-adm01)<sub> Mgmt</sub> | [fi14zfs01](systeme/EXA03.md#fi14zfs01)<sub> ZFS</sub> | [fi15sw-adm01](systeme/EXA06.md#fi15sw-adm01)<sub> Mgmt</sub> |  |
-| **20** |  | [fi11sw-rocea01](systeme/EXA01.md#fi11sw-rocea01)<sub> RoCE</sub> | [fi12sw-rocea01](systeme/EXA02.md#fi12sw-rocea01)<sub> RoCE</sub> | [fi13sw-rocea01](systeme/EXA03.md#fi13sw-rocea01)<sub> RoCE</sub> | ┃ | [fi15sw-rocea01](systeme/EXA06.md#fi15sw-rocea01)<sub> RoCE</sub> |  |
-| **19** |  |  | [fi12n04](systeme/EXA02.md#fi12n04)<sub> DB</sub> | [fi13c09](systeme/EXA03.md#fi13c09)<sub> Cell</sub> |  |  |  |
-| **18** |  |  | [fi12n03](systeme/EXA02.md#fi12n03)<sub> DB</sub> | ┃ |  | [fi15n03](systeme/EXA06.md#fi15n03)<sub> DB</sub> |  |
-| **17** |  | [fi11n02](systeme/EXA01.md#fi11n02)<sub> DB</sub> | [fi12n02](systeme/EXA02.md#fi12n02)<sub> DB</sub> | [fi13c08](systeme/EXA03.md#fi13c08)<sub> Cell</sub> | [fi14zfs-shelf04](systeme/EXA03.md#fi14zfs-shelf04)<sub> Shelf</sub> | [fi15n02](systeme/EXA06.md#fi15n02)<sub> DB</sub> |  |
-| **16** |  | [fi11n01](systeme/EXA01.md#fi11n01)<sub> DB</sub> | [fi12n01](systeme/EXA02.md#fi12n01)<sub> DB</sub> | ┃ | ┃ | [fi15n01](systeme/EXA06.md#fi15n01)<sub> DB</sub> |  |
-| **15** |  |  | [fi12c07](systeme/EXA02.md#fi12c07)<sub> Cell</sub> | [fi13c07](systeme/EXA03.md#fi13c07)<sub> Cell</sub> | ┃ |  | [fi16n02](systeme/ODA01.md#fi16n02)<sub> ODA</sub> |
-| **14** |  |  | ┃ | ┃ | ┃ |  | ┃ |
-| **13** |  |  | [fi12c06](systeme/EXA02.md#fi12c06)<sub> Cell</sub> | [fi13c06](systeme/EXA03.md#fi13c06)<sub> Cell</sub> | [fi14zfs-shelf03](systeme/EXA03.md#fi14zfs-shelf03)<sub> Shelf</sub> |  | [fi16n01](systeme/ODA01.md#fi16n01)<sub> ODA</sub> |
-| **12** |  |  | ┃ | ┃ | ┃ |  | ┃ |
-| **11** |  |  | [fi12c05](systeme/EXA02.md#fi12c05)<sub> Cell</sub> | [fi13c05](systeme/EXA03.md#fi13c05)<sub> Cell</sub> | ┃ |  | [fi16shelf01](systeme/ODA01.md#fi16shelf01)<sub> Shelf</sub> |
-| **10** |  |  | ┃ | ┃ | ┃ |  | ┃ |
-| **9** |  |  | [fi12c04](systeme/EXA02.md#fi12c04)<sub> Cell</sub> | [fi13c04](systeme/EXA03.md#fi13c04)<sub> Cell</sub> | [fi14zfs-shelf02](systeme/EXA03.md#fi14zfs-shelf02)<sub> Shelf</sub> |  |  |
-| **8** |  |  | ┃ | ┃ | ┃ |  |  |
-| **7** |  | [fi11c03](systeme/EXA01.md#fi11c03)<sub> Cell</sub> | [fi12c03](systeme/EXA02.md#fi12c03)<sub> Cell</sub> | [fi13c03](systeme/EXA03.md#fi13c03)<sub> Cell</sub> | ┃ | [fi15c03](systeme/EXA06.md#fi15c03)<sub> Cell</sub> |  |
-| **6** |  | ┃ | ┃ | ┃ | ┃ | ┃ |  |
-| **5** |  | [fi11c02](systeme/EXA01.md#fi11c02)<sub> Cell</sub> | [fi12c02](systeme/EXA02.md#fi12c02)<sub> Cell</sub> | [fi13c02](systeme/EXA03.md#fi13c02)<sub> Cell</sub> | [fi14zfs-shelf01](systeme/EXA03.md#fi14zfs-shelf01)<sub> Shelf</sub> | [fi15c02](systeme/EXA06.md#fi15c02)<sub> Cell</sub> |  |
-| **4** |  | ┃ | ┃ | ┃ | ┃ | ┃ |  |
-| **3** |  | [fi11c01](systeme/EXA01.md#fi11c01)<sub> Cell</sub> | [fi12c01](systeme/EXA02.md#fi12c01)<sub> Cell</sub> | [fi13c01](systeme/EXA03.md#fi13c01)<sub> Cell</sub> | ┃ | [fi15c01](systeme/EXA06.md#fi15c01)<sub> Cell</sub> |  |
-| **2** |  | ┃ | ┃ | ┃ | ┃ | ┃ |  |
-| 1 | · | · | · | · | · | · | · |
-| 0 |  | fi11pdu-a, fi11pdu-b<sub> PDU</sub> | fi12pdu-a, fi12pdu-b<sub> PDU</sub> | fi13pdu-a, fi13pdu-b<sub> PDU</sub> |  | fi15pdu-a, fi15pdu-b<sub> PDU</sub> |  |
+| HE | [fi11](racks/fi11.md)<br>EXA01 | [fi12](racks/fi12.md)<br>EXA02 | [fi13](racks/fi13.md)<br>EXA03 | [fi14](racks/fi14.md)<br>EXA03 | [fi15](racks/fi15.md)<br>EXA06 | [fi16](racks/fi16.md)<br>ODA01 |
+| ---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| 41–42 | · | · | · | · | · | · |
+| **40** |  |  | [fi13n08](systeme/EXA03.md#fi13n08)<sub> DB</sub> |  |  |  |
+| **39** |  |  | [fi13n07](systeme/EXA03.md#fi13n07)<sub> DB</sub> |  |  |  |
+| **38** |  |  | [fi13n06](systeme/EXA03.md#fi13n06)<sub> DB</sub> |  |  |  |
+| **37** |  |  | [fi13n05](systeme/EXA03.md#fi13n05)<sub> DB</sub> |  |  |  |
+| **36** |  |  | [fi13n04](systeme/EXA03.md#fi13n04)<sub> DB</sub> |  |  |  |
+| **35** |  |  | [fi13n03](systeme/EXA03.md#fi13n03)<sub> DB</sub> |  |  |  |
+| **34** |  |  | [fi13n02](systeme/EXA03.md#fi13n02)<sub> DB</sub> |  |  |  |
+| **33** |  |  | [fi13n01](systeme/EXA03.md#fi13n01)<sub> DB</sub> |  |  |  |
+| **32** |  |  | [fi13c14](systeme/EXA03.md#fi13c14)<sub> Cell</sub> |  |  |  |
+| **31** |  |  | ┃ |  |  |  |
+| **30** |  |  | [fi13c13](systeme/EXA03.md#fi13c13)<sub> Cell</sub> |  |  |  |
+| **29** |  |  | ┃ |  |  |  |
+| **28** |  |  | [fi13c12](systeme/EXA03.md#fi13c12)<sub> Cell</sub> |  |  |  |
+| **27** |  |  | ┃ |  |  |  |
+| **26** |  |  | [fi13c11](systeme/EXA03.md#fi13c11)<sub> Cell</sub> |  |  |  |
+| **25** |  |  | ┃ |  |  |  |
+| **24** |  |  | [fi13c10](systeme/EXA03.md#fi13c10)<sub> Cell</sub> |  |  |  |
+| **23** |  |  | ┃ | [fi14zfs02](systeme/EXA03.md#fi14zfs02)<sub> ZFS</sub> |  |  |
+| **22** | [fi11sw-roceb01](systeme/EXA01.md#fi11sw-roceb01)<sub> RoCE</sub> | [fi12sw-roceb01](systeme/EXA02.md#fi12sw-roceb01)<sub> RoCE</sub> | [fi13sw-roceb01](systeme/EXA03.md#fi13sw-roceb01)<sub> RoCE</sub> | ┃ | [fi15sw-roceb01](systeme/EXA06.md#fi15sw-roceb01)<sub> RoCE</sub> |  |
+| **21** | [fi11sw-adm01](systeme/EXA01.md#fi11sw-adm01)<sub> Mgmt</sub> | [fi12sw-adm01](systeme/EXA02.md#fi12sw-adm01)<sub> Mgmt</sub> | [fi13sw-adm01](systeme/EXA03.md#fi13sw-adm01)<sub> Mgmt</sub> | [fi14zfs01](systeme/EXA03.md#fi14zfs01)<sub> ZFS</sub> | [fi15sw-adm01](systeme/EXA06.md#fi15sw-adm01)<sub> Mgmt</sub> |  |
+| **20** | [fi11sw-rocea01](systeme/EXA01.md#fi11sw-rocea01)<sub> RoCE</sub> | [fi12sw-rocea01](systeme/EXA02.md#fi12sw-rocea01)<sub> RoCE</sub> | [fi13sw-rocea01](systeme/EXA03.md#fi13sw-rocea01)<sub> RoCE</sub> | ┃ | [fi15sw-rocea01](systeme/EXA06.md#fi15sw-rocea01)<sub> RoCE</sub> |  |
+| **19** |  | [fi12n04](systeme/EXA02.md#fi12n04)<sub> DB</sub> | [fi13c09](systeme/EXA03.md#fi13c09)<sub> Cell</sub> |  |  |  |
+| **18** |  | [fi12n03](systeme/EXA02.md#fi12n03)<sub> DB</sub> | ┃ |  | [fi15n03](systeme/EXA06.md#fi15n03)<sub> DB</sub> |  |
+| **17** | [fi11n02](systeme/EXA01.md#fi11n02)<sub> DB</sub> | [fi12n02](systeme/EXA02.md#fi12n02)<sub> DB</sub> | [fi13c08](systeme/EXA03.md#fi13c08)<sub> Cell</sub> | [fi14zfs-shelf04](systeme/EXA03.md#fi14zfs-shelf04)<sub> Shelf</sub> | [fi15n02](systeme/EXA06.md#fi15n02)<sub> DB</sub> |  |
+| **16** | [fi11n01](systeme/EXA01.md#fi11n01)<sub> DB</sub> | [fi12n01](systeme/EXA02.md#fi12n01)<sub> DB</sub> | ┃ | ┃ | [fi15n01](systeme/EXA06.md#fi15n01)<sub> DB</sub> |  |
+| **15** |  | [fi12c07](systeme/EXA02.md#fi12c07)<sub> Cell</sub> | [fi13c07](systeme/EXA03.md#fi13c07)<sub> Cell</sub> | ┃ |  | [fi16n02](systeme/ODA01.md#fi16n02)<sub> ODA</sub> |
+| **14** |  | ┃ | ┃ | ┃ |  | ┃ |
+| **13** |  | [fi12c06](systeme/EXA02.md#fi12c06)<sub> Cell</sub> | [fi13c06](systeme/EXA03.md#fi13c06)<sub> Cell</sub> | [fi14zfs-shelf03](systeme/EXA03.md#fi14zfs-shelf03)<sub> Shelf</sub> |  | [fi16n01](systeme/ODA01.md#fi16n01)<sub> ODA</sub> |
+| **12** |  | ┃ | ┃ | ┃ |  | ┃ |
+| **11** |  | [fi12c05](systeme/EXA02.md#fi12c05)<sub> Cell</sub> | [fi13c05](systeme/EXA03.md#fi13c05)<sub> Cell</sub> | ┃ |  | [fi16shelf01](systeme/ODA01.md#fi16shelf01)<sub> Shelf</sub> |
+| **10** |  | ┃ | ┃ | ┃ |  | ┃ |
+| **9** |  | [fi12c04](systeme/EXA02.md#fi12c04)<sub> Cell</sub> | [fi13c04](systeme/EXA03.md#fi13c04)<sub> Cell</sub> | [fi14zfs-shelf02](systeme/EXA03.md#fi14zfs-shelf02)<sub> Shelf</sub> |  |  |
+| **8** |  | ┃ | ┃ | ┃ |  |  |
+| **7** | [fi11c03](systeme/EXA01.md#fi11c03)<sub> Cell</sub> | [fi12c03](systeme/EXA02.md#fi12c03)<sub> Cell</sub> | [fi13c03](systeme/EXA03.md#fi13c03)<sub> Cell</sub> | ┃ | [fi15c03](systeme/EXA06.md#fi15c03)<sub> Cell</sub> |  |
+| **6** | ┃ | ┃ | ┃ | ┃ | ┃ |  |
+| **5** | [fi11c02](systeme/EXA01.md#fi11c02)<sub> Cell</sub> | [fi12c02](systeme/EXA02.md#fi12c02)<sub> Cell</sub> | [fi13c02](systeme/EXA03.md#fi13c02)<sub> Cell</sub> | [fi14zfs-shelf01](systeme/EXA03.md#fi14zfs-shelf01)<sub> Shelf</sub> | [fi15c02](systeme/EXA06.md#fi15c02)<sub> Cell</sub> |  |
+| **4** | ┃ | ┃ | ┃ | ┃ | ┃ |  |
+| **3** | [fi11c01](systeme/EXA01.md#fi11c01)<sub> Cell</sub> | [fi12c01](systeme/EXA02.md#fi12c01)<sub> Cell</sub> | [fi13c01](systeme/EXA03.md#fi13c01)<sub> Cell</sub> | ┃ | [fi15c01](systeme/EXA06.md#fi15c01)<sub> Cell</sub> |  |
+| **2** | ┃ | ┃ | ┃ | ┃ | ┃ |  |
+| 1 | · | · | · | · | · | · |
+| 0 | fi11pdu-a, fi11pdu-b<sub> PDU</sub> | fi12pdu-a, fi12pdu-b<sub> PDU</sub> | fi13pdu-a, fi13pdu-b<sub> PDU</sub> |  | fi15pdu-a, fi15pdu-b<sub> PDU</sub> |  |
 
 </details>
 
 ### Serverraum 2
 
-<p><a href='racks/_fi26___6._Rack_von_FI_in_Serverraum_2_.md'><img src='bilder/_fi26___6._Rack_von_FI_in_Serverraum_2_.svg' width='150' alt='Rack `fi26` (6. Rack von FI in Serverraum 2)'></a>&nbsp;&nbsp;&nbsp;<a href='racks/fi21.md'><img src='bilder/fi21.svg' width='150' alt='Rack fi21'></a>&nbsp;&nbsp;&nbsp;<a href='racks/fi22.md'><img src='bilder/fi22.svg' width='150' alt='Rack fi22'></a>&nbsp;&nbsp;&nbsp;<a href='racks/fi23.md'><img src='bilder/fi23.svg' width='150' alt='Rack fi23'></a>&nbsp;&nbsp;&nbsp;<a href='racks/fi24.md'><img src='bilder/fi24.svg' width='150' alt='Rack fi24'></a></p>
+<p><a href='racks/fi21.md'><img src='bilder/fi21.svg' width='150' alt='Rack fi21'></a>&nbsp;&nbsp;&nbsp;<a href='racks/fi22.md'><img src='bilder/fi22.svg' width='150' alt='Rack fi22'></a>&nbsp;&nbsp;&nbsp;<a href='racks/fi23.md'><img src='bilder/fi23.svg' width='150' alt='Rack fi23'></a>&nbsp;&nbsp;&nbsp;<a href='racks/fi24.md'><img src='bilder/fi24.svg' width='150' alt='Rack fi24'></a></p>
 
 <details><summary>Als Tabelle (eine Zeile je HE, mit Links zu den Geräten)</summary>
 
-| HE | [`fi26` (6. Rack von FI in Serverraum 2)](racks/_fi26___6._Rack_von_FI_in_Serverraum_2_.md)<br> | [fi21](racks/fi21.md)<br>EXA04 | [fi22](racks/fi22.md)<br>EXA05 | [fi23](racks/fi23.md)<br>EXA07 | [fi24](racks/fi24.md)<br>ODA02 |
-| ---: | :---: | :---: | :---: | :---: | :---: |
-| 32–42 | · | · | · | · | · |
-| **31** |  |  |  | [fi23zfs-shelf02](systeme/EXA07.md#fi23zfs-shelf02)<sub> Shelf</sub> |  |
-| **30** |  |  |  | ┃ |  |
-| **29** |  |  |  | [fi23zfs-shelf01](systeme/EXA07.md#fi23zfs-shelf01)<sub> Shelf</sub> |  |
-| **28** |  |  |  | ┃ |  |
-| **27** |  |  |  | [fi23zfs02](systeme/EXA07.md#fi23zfs02)<sub> ZFS</sub> |  |
-| **26** |  |  |  | ┃ |  |
-| **25** |  |  |  | [fi23zfs01](systeme/EXA07.md#fi23zfs01)<sub> ZFS</sub> |  |
-| **24** |  |  |  | ┃ |  |
-| 23 | · | · | · | · | · |
-| **22** |  | [fi21sw-roceb01](systeme/EXA04.md#fi21sw-roceb01)<sub> RoCE</sub> | [fi22sw-roceb01](systeme/EXA05.md#fi22sw-roceb01)<sub> RoCE</sub> | [fi23sw-roceb01](systeme/EXA07.md#fi23sw-roceb01)<sub> RoCE</sub> |  |
-| **21** |  | [fi21sw-adm01](systeme/EXA04.md#fi21sw-adm01)<sub> Mgmt</sub> | [fi22sw-adm01](systeme/EXA05.md#fi22sw-adm01)<sub> Mgmt</sub> | [fi23sw-adm01](systeme/EXA07.md#fi23sw-adm01)<sub> Mgmt</sub> |  |
-| **20** |  | [fi21sw-rocea01](systeme/EXA04.md#fi21sw-rocea01)<sub> RoCE</sub> | [fi22sw-rocea01](systeme/EXA05.md#fi22sw-rocea01)<sub> RoCE</sub> | [fi23sw-rocea01](systeme/EXA07.md#fi23sw-rocea01)<sub> RoCE</sub> |  |
-| 18–19 | · | · | · | · | · |
-| **17** |  | [fi21n02](systeme/EXA04.md#fi21n02)<sub> DB</sub> | [fi22n02](systeme/EXA05.md#fi22n02)<sub> DB</sub> | [fi23n02](systeme/EXA07.md#fi23n02)<sub> DB</sub> |  |
-| **16** |  | [fi21n01](systeme/EXA04.md#fi21n01)<sub> DB</sub> | [fi22n01](systeme/EXA05.md#fi22n01)<sub> DB</sub> | [fi23n01](systeme/EXA07.md#fi23n01)<sub> DB</sub> |  |
-| 14–15 | · | · | · | · | · |
-| **13** |  |  |  |  | [fi24n01](systeme/ODA02.md#fi24n01)<sub> ODA</sub> |
-| **12** |  |  |  |  | ┃ |
-| **11** |  |  | [fi22c05](systeme/EXA05.md#fi22c05)<sub> Cell</sub> |  |  |
-| **10** |  |  | ┃ |  |  |
-| **9** |  |  | [fi22c04](systeme/EXA05.md#fi22c04)<sub> Cell</sub> |  |  |
-| **8** |  |  | ┃ |  |  |
-| **7** |  | [fi21c03](systeme/EXA04.md#fi21c03)<sub> Cell</sub> | [fi22c03](systeme/EXA05.md#fi22c03)<sub> Cell</sub> | [fi23c03](systeme/EXA07.md#fi23c03)<sub> Cell</sub> |  |
-| **6** |  | ┃ | ┃ | ┃ |  |
-| **5** |  | [fi21c02](systeme/EXA04.md#fi21c02)<sub> Cell</sub> | [fi22c02](systeme/EXA05.md#fi22c02)<sub> Cell</sub> | [fi23c02](systeme/EXA07.md#fi23c02)<sub> Cell</sub> |  |
-| **4** |  | ┃ | ┃ | ┃ |  |
-| **3** |  | [fi21c01](systeme/EXA04.md#fi21c01)<sub> Cell</sub> | [fi22c01](systeme/EXA05.md#fi22c01)<sub> Cell</sub> | [fi23c01](systeme/EXA07.md#fi23c01)<sub> Cell</sub> |  |
-| **2** |  | ┃ | ┃ | ┃ |  |
-| 1 | · | · | · | · | · |
-| 0 |  | fi21pdu-a, fi21pdu-b<sub> PDU</sub> | fi22pdu-a, fi22pdu-b<sub> PDU</sub> | fi23pdu-a, fi23pdu-b<sub> PDU</sub> |  |
+| HE | [fi21](racks/fi21.md)<br>EXA04 | [fi22](racks/fi22.md)<br>EXA05 | [fi23](racks/fi23.md)<br>EXA07 | [fi24](racks/fi24.md)<br>ODA02 |
+| ---: | :---: | :---: | :---: | :---: |
+| 32–42 | · | · | · | · |
+| **31** |  |  | [fi23zfs-shelf02](systeme/EXA07.md#fi23zfs-shelf02)<sub> Shelf</sub> |  |
+| **30** |  |  | ┃ |  |
+| **29** |  |  | [fi23zfs-shelf01](systeme/EXA07.md#fi23zfs-shelf01)<sub> Shelf</sub> |  |
+| **28** |  |  | ┃ |  |
+| **27** |  |  | [fi23zfs02](systeme/EXA07.md#fi23zfs02)<sub> ZFS</sub> |  |
+| **26** |  |  | ┃ |  |
+| **25** |  |  | [fi23zfs01](systeme/EXA07.md#fi23zfs01)<sub> ZFS</sub> |  |
+| **24** |  |  | ┃ |  |
+| 23 | · | · | · | · |
+| **22** | [fi21sw-roceb01](systeme/EXA04.md#fi21sw-roceb01)<sub> RoCE</sub> | [fi22sw-roceb01](systeme/EXA05.md#fi22sw-roceb01)<sub> RoCE</sub> | [fi23sw-roceb01](systeme/EXA07.md#fi23sw-roceb01)<sub> RoCE</sub> |  |
+| **21** | [fi21sw-adm01](systeme/EXA04.md#fi21sw-adm01)<sub> Mgmt</sub> | [fi22sw-adm01](systeme/EXA05.md#fi22sw-adm01)<sub> Mgmt</sub> | [fi23sw-adm01](systeme/EXA07.md#fi23sw-adm01)<sub> Mgmt</sub> |  |
+| **20** | [fi21sw-rocea01](systeme/EXA04.md#fi21sw-rocea01)<sub> RoCE</sub> | [fi22sw-rocea01](systeme/EXA05.md#fi22sw-rocea01)<sub> RoCE</sub> | [fi23sw-rocea01](systeme/EXA07.md#fi23sw-rocea01)<sub> RoCE</sub> |  |
+| 18–19 | · | · | · | · |
+| **17** | [fi21n02](systeme/EXA04.md#fi21n02)<sub> DB</sub> | [fi22n02](systeme/EXA05.md#fi22n02)<sub> DB</sub> | [fi23n02](systeme/EXA07.md#fi23n02)<sub> DB</sub> |  |
+| **16** | [fi21n01](systeme/EXA04.md#fi21n01)<sub> DB</sub> | [fi22n01](systeme/EXA05.md#fi22n01)<sub> DB</sub> | [fi23n01](systeme/EXA07.md#fi23n01)<sub> DB</sub> |  |
+| 14–15 | · | · | · | · |
+| **13** |  |  |  | [fi24n01](systeme/ODA02.md#fi24n01)<sub> ODA</sub> |
+| **12** |  |  |  | ┃ |
+| **11** |  | [fi22c05](systeme/EXA05.md#fi22c05)<sub> Cell</sub> |  |  |
+| **10** |  | ┃ |  |  |
+| **9** |  | [fi22c04](systeme/EXA05.md#fi22c04)<sub> Cell</sub> |  |  |
+| **8** |  | ┃ |  |  |
+| **7** | [fi21c03](systeme/EXA04.md#fi21c03)<sub> Cell</sub> | [fi22c03](systeme/EXA05.md#fi22c03)<sub> Cell</sub> | [fi23c03](systeme/EXA07.md#fi23c03)<sub> Cell</sub> |  |
+| **6** | ┃ | ┃ | ┃ |  |
+| **5** | [fi21c02](systeme/EXA04.md#fi21c02)<sub> Cell</sub> | [fi22c02](systeme/EXA05.md#fi22c02)<sub> Cell</sub> | [fi23c02](systeme/EXA07.md#fi23c02)<sub> Cell</sub> |  |
+| **4** | ┃ | ┃ | ┃ |  |
+| **3** | [fi21c01](systeme/EXA04.md#fi21c01)<sub> Cell</sub> | [fi22c01](systeme/EXA05.md#fi22c01)<sub> Cell</sub> | [fi23c01](systeme/EXA07.md#fi23c01)<sub> Cell</sub> |  |
+| **2** | ┃ | ┃ | ┃ |  |
+| 1 | · | · | · | · |
+| 0 | fi21pdu-a, fi21pdu-b<sub> PDU</sub> | fi22pdu-a, fi22pdu-b<sub> PDU</sub> | fi23pdu-a, fi23pdu-b<sub> PDU</sub> |  |
 
 </details>
 

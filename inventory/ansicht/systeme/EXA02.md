@@ -88,10 +88,10 @@ Datenbanken: [FINPRD_DC1](#db-finprd_dc1), [HRPRD_DC1](#db-hrprd_dc1), [CRMPRD_D
 
 | Hostname | Typ | Modell | Rack | HE | Mgmt IP | Seriennummer | Bemerkungen |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| <a id="fi12sw-adm01"></a>**fi12sw-adm01** | Mgmt Switch | Cisco Nexus 9348GC-FX3 | [fi12](../racks/fi12.md#fi12sw-adm01) | 21 | 10.10.2.50 | FDO22A03 | Managementnetz |
-| <a id="fi12pdu-a"></a>**fi12pdu-a** | PDU | PDU 22 kW, 3-phasig | [fi12](../racks/fi12.md#fi12pdu-a) | 0 | 10.10.2.61 |  | Stromkreis A |
 | <a id="fi12sw-rocea01"></a>**fi12sw-rocea01** | RoCE Switch | Cisco Nexus 9336C-FX2 | [fi12](../racks/fi12.md#fi12sw-rocea01) | 20 | 10.10.2.51 | FDO22A01 | Leaf A, 100 Gb/s |
+| <a id="fi12sw-adm01"></a>**fi12sw-adm01** | Mgmt Switch | Cisco Nexus 9348GC-FX3 | [fi12](../racks/fi12.md#fi12sw-adm01) | 21 | 10.10.2.50 | FDO22A03 | Managementnetz |
 | <a id="fi12sw-roceb01"></a>**fi12sw-roceb01** | RoCE Switch | Cisco Nexus 9336C-FX2 | [fi12](../racks/fi12.md#fi12sw-roceb01) | 22 | 10.10.2.52 | FDO22A02 | Leaf B, 100 Gb/s |
+| <a id="fi12pdu-a"></a>**fi12pdu-a** | PDU | PDU 22 kW, 3-phasig | [fi12](../racks/fi12.md#fi12pdu-a) | 0 | 10.10.2.61 |  | Stromkreis A |
 | <a id="fi12pdu-b"></a>**fi12pdu-b** | PDU | PDU 22 kW, 3-phasig | [fi12](../racks/fi12.md#fi12pdu-b) | 0 | 10.10.2.62 |  | Stromkreis B |
 
 [↑ Seitenanfang](#exa02) · [Rack-Ansicht](../README.md#rack-ansicht) · Rack [fi12](../racks/fi12.md)

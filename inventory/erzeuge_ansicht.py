@@ -66,6 +66,20 @@ def ergaenzen(D):
             if m: c['Host'] = m.group(1)
         if c.get('Typ') != 'KVM Guest' and leer(c.get('Rack')):
             c['Rack'] = st['rackname']
+    # Cluster-Knoten ohne eigene Zeile (z. B. VMs, für die es keine Komponentenliste gibt)
+    # als Komponenten anlegen; Typ und Host folgen dann aus dem Namen
+    bekannt = {c['Hostname'].upper() for c in D['comps']}
+    for cl in D['clus']:
+        for k in liste(cl.get('Knoten')):
+            if k.upper() in bekannt: continue
+            c = {'Hostname': k, 'System': cl.get('System', '')}
+            st = standort(k)
+            if st:
+                for rx, typ in TYP_REGELN:
+                    if re.match(rx, st['rest'], re.I): c['Typ'] = typ; break
+                m = VM_HOST.match(k)
+                if c.get('Typ') == 'KVM Guest' and m: c['Host'] = m.group(1)
+            D['comps'].append(c); bekannt.add(k.upper())
     racks = {r['Rack'].lower(): r for r in D['racks']}
     for c in D['comps']:
         r = c.get('Rack') or ''
@@ -136,7 +150,8 @@ def laden():
     hinweise, dateien = [], []
     for wurzel, _, namen in os.walk(DATEN):
         for n in namen:
-            if n.lower().endswith('.md'):
+            # Beschreibungen (README, LIESMICH) sind keine Daten, auch wenn sie Beispieltabellen enthalten
+            if n.lower().endswith('.md') and not re.match(r'(readme|liesmich)', n, re.I):
                 dateien.append(os.path.relpath(os.path.join(wurzel, n), WURZEL).replace(os.sep, '/'))
     dateien.sort(key=lambda r: (ist_manuell(r), r.lower()))
     for rel in dateien:
@@ -149,6 +164,9 @@ def laden():
             for z in t['zeilen']:
                 v = {h: (z[i] if i < len(z) else '') for i, h in enumerate(t['kopf'])}
                 if leer(v.get(key)): continue
+                if not re.fullmatch(r'[\w.\-]+', v[key].strip()):
+                    # Schlüssel mit Leer- oder Sonderzeichen (z. B. „`fi12` (2. Rack …)“) sind keine Gerätenamen
+                    hinweise.append(f'Zeile „{v[key][:40]}“ in `{rel}` übersprungen (ungültiger {key})'); continue
                 o = D[k].setdefault(v[key].upper(), {})
                 for h, w in v.items():
                     if w or h not in o: o[h] = w
@@ -158,7 +176,6 @@ def laden():
     pfad = os.path.join(DATEN, 'systeme.txt')
     if os.path.exists(pfad):
         systeme = [z.split('#')[0].strip() for z in open(pfad, encoding='utf-8') if z.split('#')[0].strip()]
-    if not D['racks']: hinweise.append('keine Rack-Tabelle gefunden (z. B. `daten/manuell_racks.md`)')
     return {k: list(v.values()) for k, v in D.items()}, systeme, hinweise, dateien
 
 
@@ -588,6 +605,7 @@ def rackseite(M, r):
 def main():
     D, systeme, fehlt, dateien = laden()
     ergaenzen(D)
+    if not D['racks']: fehlt.append('keine Racks gefunden (weder aus Hostnamen nach der Namensregel noch aus `manuell_racks.md`)')
     M = Modell(D)
     namen = M.systeme(systeme)
     if os.path.isdir(ZIEL): shutil.rmtree(ZIEL)

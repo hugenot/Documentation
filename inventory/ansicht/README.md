@@ -4,7 +4,7 @@
 
 | Systeme | DB-Server | CPU-Kerne | RAM | VMs | Datenbanken | davon PROD | Daten |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 11 | 38 | 6.368 | 66,8 TB | 21 | 31 | 0 | 701,3 TB |
+| 11 | 38 | 6.368 | 66,8 TB | 21 | 28 | 0 | 673 TB |
 
 [Rack-Ansicht](#rack-ansicht) · [Raumplan](#raumplan) · [Systeme](#systeme) · [Datenbanken](#datenbanken) · [Data Guard](#data-guard)
 
@@ -165,7 +165,6 @@ Frontansicht aller Racks je Serverraum. Klick auf ein Rack öffnet seine Seite m
 | [BILLPRD_DC2](systeme/EXA05.md#db-billprd_dc2) | RAC | 19.25 | Physical Standby |  | [EXA05](systeme/EXA05.md) | fi22clu01 | 24,3 TB |  |
 | [BWPRD](systeme/EXA09.md#db-bwprd) | RAC | 19.25 | Primary |  | [EXA09](systeme/EXA09.md) | fi25clu01 | 121,0 TB |  |
 | [BWQAS](systeme/EXA09.md#db-bwqas) | RAC One Node | 19.25 | Primary |  | [EXA09](systeme/EXA09.md) | fi25clu02 | 18,2 TB |  |
-| CRMPRD_DC1 | RAC | 19.25 | Primary |  |  | fi12clu01 | 7,8 TB |  |
 | [CRMPRD_DC2](systeme/EXA05.md#db-crmprd_dc2) | RAC | 19.25 | Physical Standby |  | [EXA05](systeme/EXA05.md) | fi22clu01 | 7,8 TB |  |
 | [CRMTST](systeme/ODA01.md#db-crmtst) | RAC One Node | 19.25 | Primary |  | [ODA01](systeme/ODA01.md) | fi16clu01 | 3,2 TB |  |
 | [DEVCDB](systeme/ODA01.md#db-devcdb) | Single Instance | 19.25 | Primary |  | [ODA01](systeme/ODA01.md) | fi16clu01 | 0,8 TB |  |
@@ -174,10 +173,8 @@ Frontansicht aller Racks je Serverraum. Klick auf ein Rack öffnet seine Seite m
 | [ERPPRD](systeme/EXA01.md#db-erpprd) | RAC | 19.25 | Primary |  | [EXA01](systeme/EXA01.md) | fi11clu01 | 12,6 TB |  |
 | [ERPTST](systeme/EXA01.md#db-erptst) | RAC | 19.25 | Primary |  | [EXA01](systeme/EXA01.md) | fi11clu02 | 6,1 TB |  |
 | [FACHPRD](systeme/ODA02.md#db-fachprd) | Single Instance | 19.25 | Primary |  | [ODA02](systeme/ODA02.md) | fi24n01-has | 3,6 TB |  |
-| FINPRD_DC1 | RAC | 19.25 | Primary |  |  | fi12clu01 | 18,4 TB |  |
 | [FINPRD_DC2](systeme/EXA04.md#db-finprd_dc2) | RAC | 19.25 | Physical Standby |  | [EXA04](systeme/EXA04.md) | fi21clu01 | 18,4 TB |  |
 | [FINTST](systeme/ODA01.md#db-fintst) | RAC | 19.25 | Primary |  | [ODA01](systeme/ODA01.md) | fi16clu01 | 4,5 TB |  |
-| HRPRD_DC1 | RAC | 19.25 | Primary |  |  | fi12clu01 | 2,1 TB |  |
 | [HRPRD_DC2](systeme/EXA04.md#db-hrprd_dc2) | RAC | 19.25 | Physical Standby |  | [EXA04](systeme/EXA04.md) | fi21clu01 | 2,1 TB |  |
 | [LAGPRD](systeme/EXA08.md#db-lagprd) | RAC | 23.6 | Primary |  | [EXA08](systeme/EXA08.md) | fi17clu01 | 14,8 TB |  |
 | [LAGTST](systeme/EXA08.md#db-lagtst) | RAC One Node | 23.6 | Primary |  | [EXA08](systeme/EXA08.md) | fi17clu01 | 3,1 TB |  |
@@ -196,17 +193,8 @@ Frontansicht aller Racks je Serverraum. Klick auf ein Rack öffnet seine Seite m
 
 ```mermaid
 flowchart LR
-  D1[("FINPRD_DC1<br/> · fi12clu01")]
-  D2[("FINPRD_DC2<br/>EXA04 · fi21clu01")]
+  D1[("BILLPRD_DC1<br/>EXA03 · fi13clu01")]
+  D2[("BILLPRD_DC2<br/>EXA05 · fi22clu01")]
   D1 == Redo ==> D2
-  D3[("HRPRD_DC1<br/> · fi12clu01")]
-  D4[("HRPRD_DC2<br/>EXA04 · fi21clu01")]
-  D3 == Redo ==> D4
-  D5[("CRMPRD_DC1<br/> · fi12clu01")]
-  D6[("CRMPRD_DC2<br/>EXA05 · fi22clu01")]
-  D5 == Redo ==> D6
-  D7[("BILLPRD_DC1<br/>EXA03 · fi13clu01")]
-  D8[("BILLPRD_DC2<br/>EXA05 · fi22clu01")]
-  D7 == Redo ==> D8
 ```
 

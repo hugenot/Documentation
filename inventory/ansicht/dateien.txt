@@ -7,7 +7,6 @@ daten/EXA01_standort.md
 daten/EXA01_systeme.md
 daten/EXA02_datenbanken_fi12clu01.md
 daten/EXA02_komponenten.md
-daten/EXA02_standort.md
 daten/EXA02_systeme.md
 daten/EXA03_cluster_fi13clu01.md
 daten/EXA03_datenbanken_fi13clu01.md

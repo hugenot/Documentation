@@ -10,9 +10,15 @@
 
 ## Rack-Ansicht
 
-Frontansicht aller Racks je Serverraum. Gerätenamen führen zur Systemseite, Rack-Namen zur Rack-Seite. `┃` = weitere HE desselben Geräts, `·` = frei.
+Frontansicht aller Racks je Serverraum. Klick auf ein Rack öffnet seine Seite mit allen Geräten und Links.
+
+![Legende](bilder/legende.svg)
 
 ### DC1 Raum A
+
+<p><a href='racks/DC1-A03.md'><img src='bilder/DC1-A03.svg' width='150' alt='Rack DC1-A03'></a>&nbsp;&nbsp;&nbsp;<a href='racks/DC1-A04.md'><img src='bilder/DC1-A04.svg' width='150' alt='Rack DC1-A04'></a>&nbsp;&nbsp;&nbsp;<a href='racks/DC1-A05.md'><img src='bilder/DC1-A05.svg' width='150' alt='Rack DC1-A05'></a>&nbsp;&nbsp;&nbsp;<a href='racks/DC1-A06.md'><img src='bilder/DC1-A06.svg' width='150' alt='Rack DC1-A06'></a>&nbsp;&nbsp;&nbsp;<a href='racks/DC1-B03.md'><img src='bilder/DC1-B03.svg' width='150' alt='Rack DC1-B03'></a>&nbsp;&nbsp;&nbsp;<a href='racks/DC1-B05.md'><img src='bilder/DC1-B05.svg' width='150' alt='Rack DC1-B05'></a></p>
+
+<details><summary>Als Tabelle (eine Zeile je HE, mit Links zu den Geräten)</summary>
 
 | HE | [DC1-A03](racks/DC1-A03.md)<br>Exadata EXA01 | [DC1-A04](racks/DC1-A04.md)<br>Exadata EXA02 | [DC1-A05](racks/DC1-A05.md)<br>Exadata EXA03 | [DC1-A06](racks/DC1-A06.md)<br>ZFS Storage für EXA03 | [DC1-B03](racks/DC1-B03.md)<br>Exadata EXA06 | [DC1-B05](racks/DC1-B05.md)<br>ODA01 (Test/Entwicklung) |
 | ---: | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -59,7 +65,13 @@ Frontansicht aller Racks je Serverraum. Gerätenamen führen zur Systemseite, Ra
 | 1 | · | · | · | · | · | · |
 | 0 | exa01-pdua, exa01-pdub<sub> PDU</sub> | exa02-pdua, exa02-pdub<sub> PDU</sub> | exa03-pdua, exa03-pdub<sub> PDU</sub> |  | exa06-pdua, exa06-pdub<sub> PDU</sub> |  |
 
+</details>
+
 ### DC2 Raum 1
+
+<p><a href='racks/DC2-B02.md'><img src='bilder/DC2-B02.svg' width='150' alt='Rack DC2-B02'></a>&nbsp;&nbsp;&nbsp;<a href='racks/DC2-B03.md'><img src='bilder/DC2-B03.svg' width='150' alt='Rack DC2-B03'></a>&nbsp;&nbsp;&nbsp;<a href='racks/DC2-A04.md'><img src='bilder/DC2-A04.svg' width='150' alt='Rack DC2-A04'></a>&nbsp;&nbsp;&nbsp;<a href='racks/DC2-B06.md'><img src='bilder/DC2-B06.svg' width='150' alt='Rack DC2-B06'></a></p>
+
+<details><summary>Als Tabelle (eine Zeile je HE, mit Links zu den Geräten)</summary>
 
 | HE | [DC2-B02](racks/DC2-B02.md)<br>Exadata EXA04 | [DC2-B03](racks/DC2-B03.md)<br>Exadata EXA05 | [DC2-A04](racks/DC2-A04.md)<br>Exadata EXA07 | [DC2-B06](racks/DC2-B06.md)<br>ODA02 |
 | ---: | :---: | :---: | :---: | :---: |
@@ -92,6 +104,8 @@ Frontansicht aller Racks je Serverraum. Gerätenamen führen zur Systemseite, Ra
 | **2** | ┃ | ┃ | ┃ |  |
 | 1 | · | · | · | · |
 | 0 | exa04-pdua, exa04-pdub<sub> PDU</sub> | exa05-pdua, exa05-pdub<sub> PDU</sub> | exa07-pdua, exa07-pdub<sub> PDU</sub> |  |
+
+</details>
 
 ## Raumplan
 

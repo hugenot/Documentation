@@ -1,4 +1,4 @@
-[↑ Zurück zur Rack-Ansicht](../README.md#rack-ansicht)
+[Rack-Ansicht](../README.md#rack-ansicht) › [DC1-B05](../racks/DC1-B05.md) › **ODA01**
 
 # ODA01
 
@@ -35,12 +35,12 @@ flowchart TB
 
 | Knoten | Host | Rack | HE | Client IP | CPU | RAM |
 | --- | --- | --- | --- | --- | --- | --- |
-| [oda01n0](#oda01n0) |  | [DC1-B05](../racks/DC1-B05.md) | 12–13 | 10.20.2.11 | 2× AMD EPYC 9334, 64 Kerne | 512 GB |
-| [oda01n1](#oda01n1) |  | [DC1-B05](../racks/DC1-B05.md) | 14–15 | 10.20.2.12 | 2× AMD EPYC 9334, 64 Kerne | 512 GB |
+| [oda01n0](#oda01n0) |  | [DC1-B05](../racks/DC1-B05.md#oda01n0) | 12–13 | 10.20.2.11 | 2× AMD EPYC 9334, 64 Kerne | 512 GB |
+| [oda01n1](#oda01n1) |  | [DC1-B05](../racks/DC1-B05.md#oda01n1) | 14–15 | 10.20.2.12 | 2× AMD EPYC 9334, 64 Kerne | 512 GB |
 
 Datenbanken: [CRMTST](#db-crmtst), [FINTST](#db-fintst), [DEVCDB](#db-devcdb)
 
-[↑ Zurück zur Rack-Ansicht](../README.md#rack-ansicht)
+[↑ Seitenanfang](#oda01) · [Rack-Ansicht](../README.md#rack-ansicht) · Rack [DC1-B05](../racks/DC1-B05.md)
 
 ## Datenbanken
 
@@ -50,22 +50,22 @@ Datenbanken: [CRMTST](#db-crmtst), [FINTST](#db-fintst), [DEVCDB](#db-devcdb)
 | <a id="db-fintst"></a>**FINTST** | FINTST | RAC | 19.25 | Primary | oda01-clu | FINPDB1 | 4,5 TB | 64 GB | TEST | RMAN auf NFS, wöchentlich | Team Finanzen |
 | <a id="db-devcdb"></a>**DEVCDB** | DEVCDB | Single Instance | 19.25 | Primary | oda01-clu | APPDEV1, APPDEV2, APPDEV3 | 0,8 TB | 32 GB | DEV | Keins | Team Anwendungen |
 
-[↑ Zurück zur Rack-Ansicht](../README.md#rack-ansicht)
+[↑ Seitenanfang](#oda01) · [Rack-Ansicht](../README.md#rack-ansicht) · Rack [DC1-B05](../racks/DC1-B05.md)
 
 ## Server
 
 | Hostname | Typ | Modell | Rack | HE | ILOM IP | Client IP | Backup IP | CPU | RAM | Festplatten | Seriennummer |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| <a id="oda01n0"></a>**oda01n0** | ODA Node | ODA X11-HA Server | DC1-B05 | 12-13 | 10.10.2.11 | 10.20.2.11 | 10.30.2.11 | 2× AMD EPYC 9334, 64 Kerne | 512 GB | 2× 480 GB SATA | OD11HA0001 |
-| <a id="oda01n1"></a>**oda01n1** | ODA Node | ODA X11-HA Server | DC1-B05 | 14-15 | 10.10.2.12 | 10.20.2.12 | 10.30.2.12 | 2× AMD EPYC 9334, 64 Kerne | 512 GB | 2× 480 GB SATA | OD11HA0002 |
+| <a id="oda01n0"></a>**oda01n0** | ODA Node | ODA X11-HA Server | [DC1-B05](../racks/DC1-B05.md#oda01n0) | 12-13 | 10.10.2.11 | 10.20.2.11 | 10.30.2.11 | 2× AMD EPYC 9334, 64 Kerne | 512 GB | 2× 480 GB SATA | OD11HA0001 |
+| <a id="oda01n1"></a>**oda01n1** | ODA Node | ODA X11-HA Server | [DC1-B05](../racks/DC1-B05.md#oda01n1) | 14-15 | 10.10.2.12 | 10.20.2.12 | 10.30.2.12 | 2× AMD EPYC 9334, 64 Kerne | 512 GB | 2× 480 GB SATA | OD11HA0002 |
 
-[↑ Zurück zur Rack-Ansicht](../README.md#rack-ansicht)
+[↑ Seitenanfang](#oda01) · [Rack-Ansicht](../README.md#rack-ansicht) · Rack [DC1-B05](../racks/DC1-B05.md)
 
 ## Storage
 
 | Hostname | Typ | Modell | Rack | HE | Seriennummer | Bemerkungen |
 | --- | --- | --- | --- | --- | --- | --- |
-| <a id="oda01-shelf"></a>**oda01-shelf** | Storage Shelf | ODA X11-HA Storage Shelf | DC1-B05 | 10-11 | OD11SH0001 | SAS-Anbindung an beide Knoten |
+| <a id="oda01-shelf"></a>**oda01-shelf** | Storage Shelf | ODA X11-HA Storage Shelf | [DC1-B05](../racks/DC1-B05.md#oda01-shelf) | 10-11 | OD11SH0001 | SAS-Anbindung an beide Knoten |
 
-[↑ Zurück zur Rack-Ansicht](../README.md#rack-ansicht)
+[↑ Seitenanfang](#oda01) · [Rack-Ansicht](../README.md#rack-ansicht) · Rack [DC1-B05](../racks/DC1-B05.md)
 

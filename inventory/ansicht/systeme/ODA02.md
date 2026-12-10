@@ -1,4 +1,4 @@
-[↑ Zurück zur Rack-Ansicht](../README.md#rack-ansicht)
+[Rack-Ansicht](../README.md#rack-ansicht) › [DC2-B06](../racks/DC2-B06.md) › **ODA02**
 
 # ODA02
 
@@ -30,11 +30,11 @@ flowchart TB
 
 | Knoten | Host | Rack | HE | Client IP | CPU | RAM |
 | --- | --- | --- | --- | --- | --- | --- |
-| [oda02](#oda02) |  | [DC2-B06](../racks/DC2-B06.md) | 20–21 | 10.21.2.11 | 2× AMD EPYC 9334, 64 Kerne | 768 GB |
+| [oda02](#oda02) |  | [DC2-B06](../racks/DC2-B06.md#oda02) | 20–21 | 10.21.2.11 | 2× AMD EPYC 9334, 64 Kerne | 768 GB |
 
 Datenbanken: [FACHPRD](#db-fachprd)
 
-[↑ Zurück zur Rack-Ansicht](../README.md#rack-ansicht)
+[↑ Seitenanfang](#oda02) · [Rack-Ansicht](../README.md#rack-ansicht) · Rack [DC2-B06](../racks/DC2-B06.md)
 
 ## Datenbanken
 
@@ -42,13 +42,13 @@ Datenbanken: [FACHPRD](#db-fachprd)
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | <a id="db-fachprd"></a>**FACHPRD** | FACHPRD | Single Instance | 19.25 | Primary | oda02-has | FACH1, FACH2 | 3,6 TB | 128 GB | PROD | RMAN auf NFS, L1 täglich | Team Fachanwendungen |
 
-[↑ Zurück zur Rack-Ansicht](../README.md#rack-ansicht)
+[↑ Seitenanfang](#oda02) · [Rack-Ansicht](../README.md#rack-ansicht) · Rack [DC2-B06](../racks/DC2-B06.md)
 
 ## Server
 
 | Hostname | Typ | Modell | Rack | HE | ILOM IP | Client IP | Backup IP | CPU | RAM | Festplatten | Seriennummer |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| <a id="oda02"></a>**oda02** | ODA Node | ODA X11-L | DC2-B06 | 20-21 | 10.11.2.11 | 10.21.2.11 | 10.31.2.11 | 2× AMD EPYC 9334, 64 Kerne | 768 GB | 8× 7,68 TB NVMe | OD11L00001 |
+| <a id="oda02"></a>**oda02** | ODA Node | ODA X11-L | [DC2-B06](../racks/DC2-B06.md#oda02) | 20-21 | 10.11.2.11 | 10.21.2.11 | 10.31.2.11 | 2× AMD EPYC 9334, 64 Kerne | 768 GB | 8× 7,68 TB NVMe | OD11L00001 |
 
-[↑ Zurück zur Rack-Ansicht](../README.md#rack-ansicht)
+[↑ Seitenanfang](#oda02) · [Rack-Ansicht](../README.md#rack-ansicht) · Rack [DC2-B06](../racks/DC2-B06.md)
 

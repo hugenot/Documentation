@@ -2,11 +2,11 @@
 
 > Automatisch erzeugt aus `daten/` (GitHub Actions). Nicht von Hand bearbeiten: Änderungen gehören in die Dateien unter `daten/`.
 
-> **Fehlende Dateien:** `daten/EXA02/systeme.md`, `daten/EXA02/komponenten.md`, `daten/EXA02/cluster.md`, `daten/EXA02/datenbanken.md`, `daten/EXA03/systeme.md`, `daten/EXA03/komponenten.md`, `daten/EXA03/cluster.md`, `daten/EXA03/datenbanken.md`, `daten/EXA04/systeme.md`, `daten/EXA04/komponenten.md`, `daten/EXA04/cluster.md`, `daten/EXA04/datenbanken.md`, `daten/EXA05/systeme.md`, `daten/EXA05/komponenten.md`, `daten/EXA05/cluster.md`, `daten/EXA05/datenbanken.md`, `daten/EXA06/systeme.md`, `daten/EXA06/komponenten.md`, `daten/EXA06/cluster.md`, `daten/EXA06/datenbanken.md`, `daten/EXA07/systeme.md`, `daten/EXA07/komponenten.md`, `daten/EXA07/cluster.md`, `daten/EXA07/datenbanken.md`, `daten/ODA01/systeme.md`, `daten/ODA01/komponenten.md`, `daten/ODA01/cluster.md`, `daten/ODA01/datenbanken.md`, `daten/ODA02/systeme.md`, `daten/ODA02/komponenten.md`, `daten/ODA02/cluster.md`, `daten/ODA02/datenbanken.md`, `daten/manuell/racks.md`, `daten/manuell/systeme.md`, `daten/manuell/komponenten.md`, `daten/manuell/datenbanken.md`
+> **Fehlende Dateien:** `daten/EXA01/systeme.md`, `daten/EXA01/komponenten.md`, `daten/EXA01/cluster.md`, `daten/EXA01/datenbanken.md`, `daten/EXA02/systeme.md`, `daten/EXA02/komponenten.md`, `daten/EXA02/cluster.md`, `daten/EXA02/datenbanken.md`, `daten/EXA03/systeme.md`, `daten/EXA03/komponenten.md`, `daten/EXA03/cluster.md`, `daten/EXA03/datenbanken.md`, `daten/EXA04/systeme.md`, `daten/EXA04/komponenten.md`, `daten/EXA04/cluster.md`, `daten/EXA04/datenbanken.md`, `daten/EXA05/systeme.md`, `daten/EXA05/komponenten.md`, `daten/EXA05/cluster.md`, `daten/EXA05/datenbanken.md`, `daten/EXA06/systeme.md`, `daten/EXA06/komponenten.md`, `daten/EXA06/cluster.md`, `daten/EXA06/datenbanken.md`, `daten/EXA07/systeme.md`, `daten/EXA07/komponenten.md`, `daten/EXA07/cluster.md`, `daten/EXA07/datenbanken.md`, `daten/ODA01/systeme.md`, `daten/ODA01/komponenten.md`, `daten/ODA01/cluster.md`, `daten/ODA01/datenbanken.md`, `daten/ODA02/systeme.md`, `daten/ODA02/komponenten.md`, `daten/ODA02/cluster.md`, `daten/ODA02/datenbanken.md`, `daten/manuell/racks.md`, `daten/manuell/systeme.md`, `daten/manuell/komponenten.md`, `daten/manuell/datenbanken.md`
 
 | Systeme | DB-Server | CPU-Kerne | RAM | VMs | Datenbanken | davon PROD | Daten |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 1 | 0 | 0 | 0 TB | 4 | 3 | 0 | 20,1 TB |
+| 0 | 0 | 0 | 0 TB | 0 | 0 | 0 | 0 TB |
 
 [Rack-Ansicht](#rack-ansicht) · [Raumplan](#raumplan) · [Systeme](#systeme) · [Datenbanken](#datenbanken) · [Data Guard](#data-guard)
 
@@ -22,7 +22,7 @@ Frontansicht aller Racks je Serverraum. Gerätenamen führen zur Systemseite, Ra
 
 | System | Modell | Rolle | Racks | DB-Server | Cells | VMs | Cluster | Datenbanken |
 | --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: |
-| [EXA01](systeme/EXA01.md) | Oracle Exadata X11M, Quarter Rack HC (KVM) |  |  | 0 | 0 | 4 | 2 | 3 |
+| [EXA01](systeme/EXA01.md) |  |  |  | 0 | 0 | 0 | 0 | 0 |
 | [EXA02](systeme/EXA02.md) |  |  |  | 0 | 0 | 0 | 0 | 0 |
 | [EXA03](systeme/EXA03.md) |  |  |  | 0 | 0 | 0 | 0 | 0 |
 | [EXA04](systeme/EXA04.md) |  |  |  | 0 | 0 | 0 | 0 | 0 |
@@ -35,12 +35,6 @@ Frontansicht aller Racks je Serverraum. Gerätenamen führen zur Systemseite, Ra
 [↑ Zurück zur Rack-Ansicht](README.md#rack-ansicht)
 
 ## Datenbanken
-
-| DB Unique Name | Typ | Version | Rolle | Umgebung | System | Cluster | Größe | Data Guard |
-| --- | --- | --- | --- | --- | --- | --- | ---: | --- |
-| [ERPDEV](systeme/EXA01.md#db-erpdev) | Single Instance | 23.6 | Primary |  | [EXA01](systeme/EXA01.md) | exa01clu02 | 1,4 TB |  |
-| [ERPPRD](systeme/EXA01.md#db-erpprd) | RAC | 19.25 | Primary |  | [EXA01](systeme/EXA01.md) | exa01clu01 | 12,6 TB |  |
-| [ERPTST](systeme/EXA01.md#db-erptst) | RAC | 19.25 | Primary |  | [EXA01](systeme/EXA01.md) | exa01clu02 | 6,1 TB |  |
 
 [↑ Zurück zur Rack-Ansicht](README.md#rack-ansicht)
 

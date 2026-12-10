@@ -435,14 +435,17 @@ def systemseite(M, s):
     cs = [c for c in M.D['comps'] if g(c, 'System') == s]
     cl = [c for c in M.D['clus'] if g(c, 'System') == s]
     racks = sorted({g(M.phys(c), 'Rack') for c in cs if not leer(g(M.phys(c), 'Rack'))})
-    zur = ZURUECK.format(pfad=p)
-    o = f'{zur}\n\n# {s}\n\n'
+    # Navigation oben: Rack-Ansicht › Rack(s) dieses Systems › System
+    rlinks = ', '.join(f'[{r}]({p}racks/{dateiname(r)}.md)' for r in racks)
+    o = f"[Rack-Ansicht]({p}README.md#rack-ansicht) › {rlinks or 'ohne Rack'} › **{s}**\n\n# {s}\n\n"
+    zur = f"[↑ Seitenanfang](#{anker(s)}) · [Rack-Ansicht]({p}README.md#rack-ansicht)" + (f" · Rack {rlinks}" if rlinks else '')
     info = [['Modell', g(sy, 'Modell')], ['Software', g(sy, 'Software')], ['Rolle', g(sy, 'Rolle')],
             ['Racks', ', '.join(f'[{r}]({p}racks/{dateiname(r)}.md)' for r in racks)], ['Dokumentation', g(sy, 'Dokumentation')]]
     o += tabelle(['Eigenschaft', 'Wert'], [z for z in info if not leer(z[1])])
     o += '## Topologie\n\n' + topologie(M, s)
     hl = lambda c: f'<a id="{anker(g(c, "Hostname"))}"></a>**{g(c, "Hostname")}**'
-    ort = lambda c: (f"[{g(M.phys(c), 'Rack')}]({p}racks/{dateiname(g(M.phys(c), 'Rack'))}.md)" if not leer(g(M.phys(c), 'Rack')) else '')
+    # Rack-Link führt direkt zum Eintrag des Geräts (bzw. seines KVM-Hosts) auf der Rack-Seite
+    ort = lambda c: (f"[{g(M.phys(c), 'Rack')}]({p}racks/{dateiname(g(M.phys(c), 'Rack'))}.md#{anker(g(M.phys(c), 'Hostname'))})" if not leer(g(M.phys(c), 'Rack')) else '')
     if cl:
         o += '## Cluster\n\n'
         for c in cl:
@@ -467,7 +470,8 @@ def systemseite(M, s):
     for titel, f, sp in gruppen:
         lst = [c for c in cs if f(c)]
         if not lst: continue
-        o += f'## {titel}\n\n' + tabelle_aus(lst, sp, erste=hl)
+        anz = [dict(c, Rack=ort(c)) if rolle(c) != 'v' else dict(c, Host=(f"[{g(c, 'Host')}](#{anker(g(c, 'Host'))}) ({ort(c)})" if not leer(g(c, 'Host')) else '')) for c in lst]
+        o += f'## {titel}\n\n' + tabelle_aus(anz, sp, erste=hl)
         if titel == 'Server' and any(rolle(c) == 'v' for c in cs):
             vm = {g(c, 'Hostname'): [g(v, 'Hostname') for v in cs if g(v, 'Host') == g(c, 'Hostname')] for c in lst}
             o += ''.join(f"- **{h}**: " + ', '.join(f'[{v}](#{anker(v)})' for v in vs) + '\n' for h, vs in vm.items() if vs) + '\n'
@@ -478,8 +482,11 @@ def systemseite(M, s):
 # ------------------------------------------------------------- Rackseite ------
 def rackseite(M, r):
     p = '../'
-    zur = ZURUECK.format(pfad=p)
-    o = f"{zur}\n\n# Rack {r['Rack']}\n\n"
+    raum = g(r, 'Serverraum')
+    systeme = sorted({g(c, 'System') for c in M.im_rack(r['Rack']) if g(c, 'System')})
+    o = f"[Rack-Ansicht]({p}README.md#rack-ansicht) › {raum} › **Rack {r['Rack']}**\n\n# Rack {r['Rack']}\n\n"
+    if systeme: o += 'Systeme in diesem Rack: ' + ', '.join(M.sys_link(s, p) for s in systeme) + '\n\n'
+    zur = f"[↑ Seitenanfang](#rack-{anker(r['Rack'])}) · [Rack-Ansicht]({p}README.md#rack-ansicht)"
     o += tabelle(['Eigenschaft', 'Wert'], [z for z in [['Serverraum', g(r, 'Serverraum')], ['Reihe / Position', f"{g(r, 'Reihe')} / {g(r, 'Position')}"],
                  ['Höhe', g(r, 'Höhe (HE)') + ' HE'], ['Stromversorgung', g(r, 'Stromversorgung')], ['Beschreibung', g(r, 'Beschreibung')],
                  ['Dokumentation', g(r, 'Dokumentation')]] if not leer(z[1])])
@@ -493,14 +500,14 @@ def rackseite(M, r):
         if x[1] < oben: zeilen.append([f'{x[1] + 1}–{oben}' if x[1] + 1 != oben else str(oben), f'*frei ({oben - x[1]} HE)*', '', '', '', ''])
         vms = [v for v in M.D['comps'] if g(v, 'Host') == g(c, 'Hostname')]
         zus = (' – VMs: ' + ', '.join(g(v, 'Hostname') for v in vms)) if vms else ''
-        zeilen.append([he_txt(x), f"{M.host_link(c, p)}{zus}", g(c, 'Typ'), M.sys_link(g(c, 'System'), p), g(c, 'Modell'), g(c, 'Mgmt IP')])
+        zeilen.append([he_txt(x), f"<a id=\"{anker(g(c, 'Hostname'))}\"></a>{M.host_link(c, p)}{zus}", g(c, 'Typ'), M.sys_link(g(c, 'System'), p), g(c, 'Modell'), g(c, 'Mgmt IP')])
         oben = x[0] - 1
     if oben >= 1: zeilen.append([f'1–{oben}' if oben > 1 else '1', f'*frei ({oben} HE)*', '', '', '', ''])
     o += tabelle(['HE', 'Gerät', 'Typ', 'System', 'Modell', 'Mgmt IP'], zeilen)
     pdus = [c for c in M.im_rack(r['Rack']) if rolle(c) == 'p' or (he(g(c, 'HE')) or (1,))[0] == 0]
     if pdus:
         o += '## Ohne Höheneinheit (PDUs)\n\n' + tabelle(['Gerät', 'Typ', 'Modell', 'Mgmt IP', 'Bemerkungen'],
-                                                      [[M.host_link(c, p), g(c, 'Typ'), g(c, 'Modell'), g(c, 'Mgmt IP'), g(c, 'Bemerkungen')] for c in pdus])
+                                                      [[f"<a id=\"{anker(g(c, 'Hostname'))}\"></a>{M.host_link(c, p)}", g(c, 'Typ'), g(c, 'Modell'), g(c, 'Mgmt IP'), g(c, 'Bemerkungen')] for c in pdus])
     return o + zur + '\n'
 
 

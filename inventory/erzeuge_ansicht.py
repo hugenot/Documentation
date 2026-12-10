@@ -174,6 +174,86 @@ class Modell:
         return f'[{h}]({pfad}systeme/{dateiname(s)}.md#{anker(h)})' if s else h
 
 
+
+# ---------------------------------------------------------- Rack als SVG ------
+# Farben je Gerätetyp (Füllung, Schrift)
+FARBE = OrderedDict([
+    ('DB-Server / ODA-Knoten', ('#1f4e79', '#ffffff')),
+    ('Storage Cell',           ('#2e7d32', '#ffffff')),
+    ('ZFS Controller',         ('#6a1b9a', '#ffffff')),
+    ('Disk / Storage Shelf',   ('#b39ddb', '#1b1b1b')),
+    ('RoCE Switch',            ('#e65100', '#ffffff')),
+    ('Mgmt Switch',            ('#f9a825', '#1b1b1b')),
+    ('PDU',                    ('#9e9e9e', '#1b1b1b')),
+    ('Sonstiges',              ('#607d8b', '#ffffff')),
+])
+def farbe(c):
+    t = g(c, 'Typ')
+    if t in ('DB Server', 'ODA Node'): return FARBE['DB-Server / ODA-Knoten']
+    if t == 'Storage Cell': return FARBE['Storage Cell']
+    if t == 'ZFS Controller': return FARBE['ZFS Controller']
+    if t in ('Disk Shelf', 'Storage Shelf'): return FARBE['Disk / Storage Shelf']
+    if t == 'RoCE Switch': return FARBE['RoCE Switch']
+    if t == 'Mgmt Switch': return FARBE['Mgmt Switch']
+    if t == 'PDU': return FARBE['PDU']
+    return FARBE['Sonstiges']
+
+def xml(s): return (s or '').replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;').replace('"', '&quot;')
+
+SCHRIFT = "font-family='Segoe UI, Helvetica, Arial, sans-serif'"
+
+def rack_svg(M, r, uh=11, breite=150):
+    """Frontansicht eines Racks als eigenständiges SVG (eigener Hintergrund, auch im Dark Mode lesbar)."""
+    hoehe = int(zahl(g(r, 'Höhe (HE)')) or 42)
+    kopf, x0, rand = 40, 22, 6
+    rw = breite - x0 - rand
+    H = kopf + hoehe * uh + 14
+    teile = M.im_rack(r['Rack'])
+    pdus = [c for c in teile if rolle(c) == 'p' or (he(g(c, 'HE')) or (1,))[0] == 0]
+    pw = 5 if pdus else 0
+    xi, wi = x0 + (pw + 3 if pdus else 2), rw - 2 * ((pw + 3) if pdus else 2)
+    belegt = sum(x[1] - x[0] + 1 for x in (he(g(c, 'HE')) for c in teile) if x and x[0] >= 1)
+    o = [f"<svg xmlns='http://www.w3.org/2000/svg' width='{breite}' height='{H}' viewBox='0 0 {breite} {H}' {SCHRIFT}>",
+         f"<rect width='{breite}' height='{H}' rx='6' fill='#ffffff'/>",
+         f"<text x='{x0}' y='15' font-size='12' font-weight='700' fill='#1b1b1b'>{xml(r['Rack'])}</text>",
+         f"<text x='{x0}' y='27' font-size='8.5' fill='#555'>{xml(g(r, 'Beschreibung'))[:28]}</text>",
+         f"<text x='{x0}' y='36' font-size='8' fill='#888'>{belegt}/{hoehe} HE belegt</text>",
+         f"<rect x='{x0}' y='{kopf}' width='{rw}' height='{hoehe * uh}' rx='2' fill='#f3f4f6' stroke='#4a4a4a' stroke-width='1.2'/>"]
+    for u in range(1, hoehe + 1):
+        y = kopf + (hoehe - u) * uh
+        o.append(f"<line x1='{x0 + 1}' x2='{x0 + rw - 1}' y1='{y + uh}' y2='{y + uh}' stroke='#e1e3e6' stroke-width='0.6'/>")
+        if u == 1 or u % 5 == 0:
+            o.append(f"<text x='{x0 - 4}' y='{y + uh - 2.5}' font-size='7.5' text-anchor='end' fill='#888'>{u}</text>")
+    for i, c in enumerate(pdus[:2]):
+        x = x0 + rw - pw - 1.5 if i % 2 else x0 + 1.5
+        o.append(f"<rect x='{x}' y='{kopf + 2}' width='{pw}' height='{hoehe * uh - 4}' rx='1' fill='{FARBE['PDU'][0]}'><title>{xml(g(c, 'Hostname'))}</title></rect>")
+    for c in teile:
+        x = he(g(c, 'HE'))
+        if not x or x[0] < 1: continue
+        y = kopf + (hoehe - x[1]) * uh; hh = (x[1] - x[0] + 1) * uh
+        f, t = farbe(c)
+        o.append(f"<rect x='{xi}' y='{y + 0.8}' width='{wi}' height='{hh - 1.6}' rx='1.5' fill='{f}'><title>{xml(g(c, 'Hostname'))} – {xml(g(c, 'Typ'))}, HE {he_txt(x)}</title></rect>")
+        o.append(f"<text x='{xi + 4}' y='{y + hh / 2 + 3}' font-size='8.5' fill='{t}'>{xml(g(c, 'Hostname'))[:22]}</text>")
+    if pdus:
+        o.append(f"<text x='{x0}' y='{H - 4}' font-size='7.5' fill='#888'>PDU: {xml(', '.join(g(c, 'Hostname') for c in pdus))[:40]}</text>")
+    o.append('</svg>')
+    return '\n'.join(o) + '\n'
+
+def legende_svg():
+    w, o, x = 860, [], 8
+    for name, (f, _) in FARBE.items():
+        if name == 'Sonstiges': continue
+        o.append(f"<rect x='{x}' y='6' width='12' height='12' rx='2' fill='{f}'/><text x='{x + 17}' y='16' font-size='11' fill='#1b1b1b'>{xml(name)}</text>")
+        x += 20 + int(len(name) * 6.2) + 14
+    return (f"<svg xmlns='http://www.w3.org/2000/svg' width='{x}' height='24' viewBox='0 0 {x} 24' {SCHRIFT}>"
+            f"<rect width='{x}' height='24' rx='4' fill='#ffffff'/>" + ''.join(o) + '</svg>\n')
+
+def rack_bilder(racks, pfad=''):
+    """Racks eines Raums nebeneinander; jede Zelle ist ein eigenes Rack mit Abstand, Klick öffnet die Rack-Seite."""
+    # Bilder in Originalgröße nebeneinander (bei Platzmangel Umbruch in die nächste Zeile)
+    bilder = '&nbsp;&nbsp;&nbsp;'.join(f"<a href='{pfad}racks/{dateiname(r['Rack'])}.md'><img src='{pfad}bilder/{dateiname(r['Rack'])}.svg' width='150' alt='Rack {xml(r['Rack'])}'></a>" for r in racks)
+    return f'<p>{bilder}</p>\n\n'
+
 # ------------------------------------------------------------ Übersicht -------
 def rack_spalte(M, r):
     belegt = {}
@@ -270,11 +350,12 @@ def uebersicht(M, namen, fehlt):
     if fehlt: o += '> **Hinweise:** ' + '; '.join(fehlt) + '\n\n'
     o += kennzahlen(M)
     o += '[Rack-Ansicht](#rack-ansicht) · [Raumplan](#raumplan) · [Systeme](#systeme) · [Datenbanken](#datenbanken) · [Data Guard](#data-guard)\n\n'
-    o += '## Rack-Ansicht\n\nFrontansicht aller Racks je Serverraum. Gerätenamen führen zur Systemseite, Rack-Namen zur Rack-Seite. `┃` = weitere HE desselben Geräts, `·` = frei.\n\n'
+    o += '## Rack-Ansicht\n\nFrontansicht aller Racks je Serverraum. Klick auf ein Rack öffnet seine Seite mit allen Geräten und Links.\n\n![Legende](bilder/legende.svg)\n\n'
     raeume = OrderedDict()
     for r in M.D['racks']: raeume.setdefault(g(r, 'Serverraum') or 'Ohne Serverraum', []).append(r)
     for raum, rs in raeume.items():
-        o += f'### {raum}\n\n' + rack_ansicht(M, rs)
+        o += f'### {raum}\n\n' + rack_bilder(rs)
+        o += '<details><summary>Als Tabelle (eine Zeile je HE, mit Links zu den Geräten)</summary>\n\n' + rack_ansicht(M, rs) + '</details>\n\n'
     o += '## Raumplan\n\n'
     for raum, rs in raeume.items():
         o += f'### Grundriss {raum}\n\n' + raumplan(M, raum, rs)
@@ -406,6 +487,7 @@ def rackseite(M, r):
     geraete = sorted([(he(g(c, 'HE')), c) for c in M.im_rack(r['Rack']) if he(g(c, 'HE')) and he(g(c, 'HE'))[0] >= 1], key=lambda x: -x[0][1])
     belegt = sum(x[1] - x[0] + 1 for x, _ in geraete)
     o += f'## Frontansicht\n\nBelegt: {belegt} von {hoehe} HE.\n\n'
+    o += f"<img src='{p}bilder/{dateiname(r['Rack'])}.svg' width='200' alt='Rack {xml(r['Rack'])}'>\n\n![Legende]({p}bilder/legende.svg)\n\n"
     zeilen, oben = [], hoehe
     for x, c in geraete:
         if x[1] < oben: zeilen.append([f'{x[1] + 1}–{oben}' if x[1] + 1 != oben else str(oben), f'*frei ({oben - x[1]} HE)*', '', '', '', ''])
@@ -428,12 +510,15 @@ def main():
     M = Modell(D)
     namen = M.systeme(systeme)
     if os.path.isdir(ZIEL): shutil.rmtree(ZIEL)
-    os.makedirs(os.path.join(ZIEL, 'systeme')); os.makedirs(os.path.join(ZIEL, 'racks'))
+    for d in ('systeme', 'racks', 'bilder'): os.makedirs(os.path.join(ZIEL, d))
     def schreiben(rel, text):
         with open(os.path.join(ZIEL, rel), 'w', encoding='utf-8') as f: f.write(text)
     schreiben('README.md', uebersicht(M, namen, fehlt))
     for s in namen: schreiben(f'systeme/{dateiname(s)}.md', systemseite(M, s))
-    for r in D['racks']: schreiben(f'racks/{dateiname(r["Rack"])}.md', rackseite(M, r))
+    for r in D['racks']:
+        schreiben(f'racks/{dateiname(r["Rack"])}.md', rackseite(M, r))
+        schreiben(f'bilder/{dateiname(r["Rack"])}.svg', rack_svg(M, r))
+    schreiben('bilder/legende.svg', legende_svg())
     # Dateiliste für die interaktive Ansicht (index.html kann auf GitHub keine Ordner auflisten)
     schreiben('dateien.txt', ''.join(d + '\n' for d in dateien))
     print(f'Ansicht erzeugt: {len(namen)} Systeme, {len(D["racks"])} Racks, {len(D["dbs"])} Datenbanken.')

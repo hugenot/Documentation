@@ -1,0 +1,438 @@
+#!/usr/bin/env python3
+# =============================================================================
+# erzeuge_ansicht.py – erzeugt aus den Tabellen in daten/ die Markdown-Ansicht
+# in ansicht/ (Rack-Ansicht, Raumplan, Systeme, Datenbanken, Data Guard).
+#
+# Läuft automatisch per GitHub Actions (.github/workflows/ansicht.yml) nach jeder
+# Änderung in daten/, kann aber auch lokal gestartet werden:
+#     python3 erzeuge_ansicht.py
+# Benötigt nur Python 3 (keine Zusatzpakete). Die Dateien in ansicht/ werden
+# bei jedem Lauf komplett neu geschrieben – nicht von Hand bearbeiten.
+# =============================================================================
+import os, re, shutil, sys
+from collections import OrderedDict
+
+WURZEL = os.path.dirname(os.path.abspath(__file__))
+DATEN = os.path.join(WURZEL, 'daten')
+ZIEL = os.path.join(WURZEL, 'ansicht')
+
+SYS_DATEIEN = ['systeme', 'komponenten', 'vms', 'cluster', 'datenbanken']
+MAN_DATEIEN = ['racks', 'systeme', 'komponenten', 'datenbanken']
+SCHLUESSEL = {'racks': 'Rack', 'sys': 'System', 'comps': 'Hostname', 'clus': 'Cluster', 'dbs': 'DB Unique Name'}
+ROLLE = {'DB Server': 'c', 'ODA Node': 'c', 'KVM Guest': 'v', 'Storage Cell': 's', 'Storage Shelf': 's',
+         'ZFS Controller': 's', 'Disk Shelf': 's', 'RoCE Switch': 'n', 'Mgmt Switch': 'n', 'PDU': 'p'}
+KURZ = {'DB Server': 'DB', 'ODA Node': 'ODA', 'Storage Cell': 'Cell', 'Storage Shelf': 'Shelf', 'ZFS Controller': 'ZFS',
+        'Disk Shelf': 'Shelf', 'RoCE Switch': 'RoCE', 'Mgmt Switch': 'Mgmt', 'PDU': 'PDU'}
+ZURUECK = '[↑ Zurück zur Rack-Ansicht]({pfad}README.md#rack-ansicht)'
+
+
+# ------------------------------------------------------------------ Einlesen --
+def zellen(z):
+    """Markdown-Tabellenzeile in Zellen zerlegen (\\| = Pipe im Text)."""
+    z = z.strip()
+    if z.startswith('|'): z = z[1:]
+    if z.endswith('|') and not z.endswith('\\|'): z = z[:-1]
+    out, cur, i = [], '', 0
+    while i < len(z):
+        if z[i] == '\\' and i + 1 < len(z) and z[i + 1] == '|': cur += '|'; i += 2; continue
+        if z[i] == '|': out.append(cur.strip()); cur = ''; i += 1; continue
+        cur += z[i]; i += 1
+    out.append(cur.strip())
+    return out
+
+def tabellen(text):
+    tabs, cur = [], None
+    for zeile in text.splitlines():
+        l = zeile.strip()
+        if l.startswith('|'):
+            z = zellen(l)
+            if z and all(re.fullmatch(r':?-{3,}:?', x) for x in z): continue
+            if cur is None: cur = {'kopf': z, 'zeilen': []}; tabs.append(cur)
+            else: cur['zeilen'].append(z)
+        else:
+            cur = None
+    return tabs
+
+def art(kopf):
+    h = set(kopf)
+    if 'Hostname' in h: return 'comps'
+    if 'DB Unique Name' in h: return 'dbs'
+    if {'Cluster', 'Knoten'} <= h: return 'clus'
+    if {'Rack', 'Serverraum'} <= h: return 'racks'
+    if 'System' in h: return 'sys'
+    return None
+
+def laden():
+    D = {k: OrderedDict() for k in SCHLUESSEL}
+    fehlt = []
+    pfad = os.path.join(DATEN, 'systeme.txt')
+    systeme = []
+    if os.path.exists(pfad):
+        for z in open(pfad, encoding='utf-8'):
+            z = z.split('#')[0].strip()
+            if z: systeme.append(z)
+    else:
+        fehlt.append('daten/systeme.txt')
+    dateien = [(f'daten/{s}/{d}.md', d == 'vms') for s in systeme for d in SYS_DATEIEN]
+    dateien += [(f'daten/manuell/{d}.md', False) for d in MAN_DATEIEN]
+    for rel, optional in dateien:
+        p = os.path.join(WURZEL, rel)
+        if not os.path.exists(p):
+            if not optional: fehlt.append(rel)
+            continue
+        for t in tabellen(open(p, encoding='utf-8').read()):
+            k = art(t['kopf'])
+            if not k: continue
+            key = SCHLUESSEL[k]
+            for z in t['zeilen']:
+                v = {h: (z[i] if i < len(z) else '') for i, h in enumerate(t['kopf'])}
+                if leer(v.get(key)): continue
+                o = D[k].setdefault(v[key].upper(), {})
+                for h, w in v.items():
+                    if w or h not in o: o[h] = w
+    return {k: list(v.values()) for k, v in D.items()}, systeme, fehlt
+
+
+# ------------------------------------------------------------------ Helfer ----
+def leer(v): return not v or v.strip() in ('', '-', '–', '—')
+def g(o, k): return (o or {}).get(k, '') or ''
+def rolle(c): return ROLLE.get(g(c, 'Typ'), 'n')
+def he(s):
+    m = re.fullmatch(r'\s*(\d+)\s*(?:[-–]\s*(\d+))?\s*', s or '')
+    if not m: return None
+    a, b = int(m.group(1)), int(m.group(2) or m.group(1))
+    return (min(a, b), max(a, b))
+def he_txt(r): return '' if not r else (str(r[0]) if r[0] == r[1] else f'{r[0]}–{r[1]}')
+def zahl(s):
+    m = re.search(r'\d+(?:[.,]\d+)?', (s or '').replace(' ', ''))
+    return float(m.group(0).replace(',', '.')) if m else 0.0
+def gb(s): return zahl(s) * 1024 if 'TB' in (s or '').upper() else zahl(s)
+def tb(s): return zahl(s) / 1024 if 'GB' in (s or '').upper() else zahl(s)
+def kerne(s):
+    m = re.search(r'(\d+)\s*(Kerne|Cores)', s or '', re.I)
+    return int(m.group(1)) if m else 0
+def de(x, n=1):
+    s = f'{x:,.{n}f}'.replace(',', 'X').replace('.', ',').replace('X', '.')
+    return s[:-2] if n == 1 and s.endswith(',0') else s
+def liste(s): return [x.strip() for x in re.split(r'[,;]', s or '') if x.strip()]
+def dateiname(s): return re.sub(r'[^\w.-]', '_', s)
+def anker(s): return re.sub(r'[^a-z0-9_-]', '-', s.lower())
+def zelle(s): return (s or '').replace('|', '\\|').replace('\n', ' ')
+def env(d):
+    u = g(d, 'Umgebung').upper()
+    return 'PROD' if u.startswith('PROD') else ('TEST' if u.startswith('TEST') else ('DEV' if u else ''))
+def mm(s):
+    """Text für Mermaid-Beschriftungen entschärfen."""
+    return re.sub(r'[<>"`]', '', s or '').replace('#', '')
+
+def tabelle(kopf, zeilen, rechts=()):
+    if not zeilen: return ''
+    o = '| ' + ' | '.join(kopf) + ' |\n|' + ''.join(' ---: |' if k in rechts else ' --- |' for k in kopf) + '\n'
+    for z in zeilen: o += '| ' + ' | '.join(zelle(x) for x in z) + ' |\n'
+    return o + '\n'
+
+def tabelle_aus(objekte, spalten, erste=None):
+    """Tabelle nur mit Spalten, die mindestens einen Wert haben."""
+    sp = [s for s in spalten if any(not leer(g(o, s)) for o in objekte)]
+    zeilen = []
+    for o in objekte:
+        z = [g(o, s) for s in sp]
+        if erste: z[0] = erste(o)
+        zeilen.append(z)
+    return tabelle(sp, zeilen)
+
+
+# ------------------------------------------------------------- Auswertung ---
+class Modell:
+    def __init__(self, D):
+        self.D = D
+        self.comp = {c['Hostname']: c for c in D['comps']}
+        self.rack = {r['Rack']: r for r in D['racks']}
+        self.sys = {s['System']: s for s in D['sys']}
+        self.clus = {c['Cluster']: c for c in D['clus']}
+    def phys(self, c):
+        return self.comp.get(g(c, 'Host'), c) if c and not leer(g(c, 'Host')) else c
+    def knoten(self, cl): return [self.comp[h] for h in liste(g(cl, 'Knoten')) if h in self.comp]
+    def dbs(self, cl): return [d for d in self.D['dbs'] if g(d, 'Cluster') == g(cl, 'Cluster')]
+    def system_von_db(self, d):
+        cl = self.clus.get(g(d, 'Cluster'))
+        return g(cl, 'System') if cl else ''
+    def im_rack(self, r): return [c for c in self.D['comps'] if g(c, 'Rack') == r]
+    def systeme(self, liste_txt):
+        namen = list(liste_txt)
+        for c in self.D['comps'] + self.D['sys']:
+            s = g(c, 'System')
+            if s and s not in namen: namen.append(s)
+        return namen
+    def sys_link(self, s, pfad=''): return f'[{s}]({pfad}systeme/{dateiname(s)}.md)' if s else ''
+    def host_link(self, c, pfad=''):
+        h = g(c, 'Hostname'); s = g(c, 'System')
+        return f'[{h}]({pfad}systeme/{dateiname(s)}.md#{anker(h)})' if s else h
+
+
+# ------------------------------------------------------------ Übersicht -------
+def rack_spalte(M, r):
+    belegt = {}
+    for c in M.im_rack(r['Rack']):
+        x = he(g(c, 'HE'))
+        if not x or x[0] < 1: continue
+        for u in range(x[0], x[1] + 1): belegt[u] = (c, u == x[1])
+    return belegt
+
+def rack_ansicht(M, racks, pfad=''):
+    """Racks eines Raums nebeneinander, eine Zeile je Höheneinheit; leere Bereiche zusammengefasst."""
+    hoehe = max([int(zahl(g(r, 'Höhe (HE)')) or 42) for r in racks] + [42])
+    spalten = [rack_spalte(M, r) for r in racks]
+    kopf = ['HE'] + [f"[{r['Rack']}]({pfad}racks/{dateiname(r['Rack'])}.md)<br>{zelle(g(r, 'Beschreibung'))}" for r in racks]
+    zeilen, frei_von = [], None
+    def frei_ende(bis):
+        nonlocal frei_von
+        if frei_von is None: return
+        zeilen.append([f'{bis}–{frei_von}' if frei_von != bis else str(bis)] + ['·'] * len(racks))
+        frei_von = None
+    for u in range(hoehe, 0, -1):
+        if all(u not in s for s in spalten):
+            if frei_von is None: frei_von = u
+            continue
+        frei_ende(u + 1)
+        z = [f'**{u}**']
+        for s in spalten:
+            if u not in s: z.append(''); continue
+            c, oben = s[u]
+            z.append(f"{M.host_link(c, pfad)}<sub> {KURZ.get(g(c, 'Typ'), g(c, 'Typ'))}</sub>" if oben else '┃')
+        zeilen.append(z)
+    frei_ende(1)
+    pdus = [', '.join(g(c, 'Hostname') for c in M.im_rack(r['Rack']) if rolle(c) == 'p') for r in racks]
+    if any(pdus): zeilen.append(['0'] + [p + ('<sub> PDU</sub>' if p else '') for p in pdus])
+    o = '| ' + ' | '.join(kopf) + ' |\n| ---: |' + ' :---: |' * len(racks) + '\n'
+    for z in zeilen: o += '| ' + ' | '.join(z) + ' |\n'
+    return o + '\n'
+
+def raumplan(M, raum, racks):
+    reihen = sorted({g(r, 'Reihe').upper() for r in racks if g(r, 'Reihe')} | {'A', 'B', 'C'})
+    reihen = [chr(c) for c in range(ord('A'), ord(max(reihen)) + 1)]
+    n = max([int(zahl(g(r, 'Position'))) for r in racks] + [8])
+    kopf = ['Reihe'] + [str(p) for p in range(1, n + 1)]
+    zeilen = []
+    for i, re_ in enumerate(reihen):
+        z = [f'**{re_}**']
+        for p in range(1, n + 1):
+            r = next((r for r in racks if g(r, 'Reihe').upper() == re_ and int(zahl(g(r, 'Position'))) == p), None)
+            z.append(f"[**{r['Rack']}**](racks/{dateiname(r['Rack'])}.md)<br>{zelle(g(r, 'Beschreibung'))}" if r else '·')
+        zeilen.append(z)
+        if i < len(reihen) - 1:
+            zeilen.append([''] + [('<sub>' + ('Warmgang' if i % 2 else 'Kaltgang') + '</sub>') if p == 1 else '' for p in range(1, n + 1)])
+    o = '| ' + ' | '.join(kopf) + ' |\n|' + ' :---: |' * len(kopf) + '\n'
+    for z in zeilen: o += '| ' + ' | '.join(z) + ' |\n'
+    return o + '\n'
+
+def data_guard(M):
+    gruppen = OrderedDict()
+    for d in M.D['dbs']:
+        gruppen.setdefault(g(d, 'DB Name') or g(d, 'DB Unique Name'), []).append(d)
+    paare = []
+    for name, ds in gruppen.items():
+        prim = [d for d in ds if 'standby' not in (g(d, 'Rolle') + g(d, 'Data Guard')).lower()]
+        stb = [d for d in ds if 'standby' in (g(d, 'Rolle') + g(d, 'Data Guard')).lower()]
+        for p in prim:
+            for s in stb: paare.append((p, s))
+    if not paare: return ''
+    o = '```mermaid\nflowchart LR\n'
+    ids = {}
+    def node(d):
+        u = g(d, 'DB Unique Name')
+        if u not in ids:
+            ids[u] = f'D{len(ids) + 1}'
+            o_ = f'  {ids[u]}[("{mm(u)}<br/>{mm(M.system_von_db(d))} · {mm(g(d, "Cluster"))}")]\n'
+            return o_
+        return ''
+    for p, s in paare:
+        o += node(p) + node(s)
+        o += f'  {ids[g(p, "DB Unique Name")]} == Redo ==> {ids[g(s, "DB Unique Name")]}\n'
+    return o + '```\n\n'
+
+def kennzahlen(M):
+    c = [x for x in M.D['comps'] if rolle(x) == 'c']
+    v = [x for x in M.D['comps'] if rolle(x) == 'v']
+    prod = sum(1 for d in M.D['dbs'] if env(d) == 'PROD')
+    kopf = ['Systeme', 'DB-Server', 'CPU-Kerne', 'RAM', 'VMs', 'Datenbanken', 'davon PROD', 'Daten']
+    werte = [len(M.D['sys']), len(c), de(sum(kerne(g(x, 'CPU')) for x in c), 0), de(sum(gb(g(x, 'RAM')) for x in c) / 1024) + ' TB',
+             len(v), len(M.D['dbs']), prod, de(sum(tb(g(d, 'Größe')) for d in M.D['dbs'])) + ' TB']
+    return tabelle(kopf, [[str(w) for w in werte]], rechts=kopf)
+
+def uebersicht(M, namen, fehlt):
+    o = '# Infrastrukturkarte EXA und ODA\n\n'
+    o += '> Automatisch erzeugt aus `daten/` (GitHub Actions). Nicht von Hand bearbeiten: Änderungen gehören in die Dateien unter `daten/`.\n\n'
+    if fehlt: o += '> **Fehlende Dateien:** ' + ', '.join(f'`{f}`' for f in fehlt) + '\n\n'
+    o += kennzahlen(M)
+    o += '[Rack-Ansicht](#rack-ansicht) · [Raumplan](#raumplan) · [Systeme](#systeme) · [Datenbanken](#datenbanken) · [Data Guard](#data-guard)\n\n'
+    o += '## Rack-Ansicht\n\nFrontansicht aller Racks je Serverraum. Gerätenamen führen zur Systemseite, Rack-Namen zur Rack-Seite. `┃` = weitere HE desselben Geräts, `·` = frei.\n\n'
+    raeume = OrderedDict()
+    for r in M.D['racks']: raeume.setdefault(g(r, 'Serverraum') or 'Ohne Serverraum', []).append(r)
+    for raum, rs in raeume.items():
+        o += f'### {raum}\n\n' + rack_ansicht(M, rs)
+    o += '## Raumplan\n\n'
+    for raum, rs in raeume.items():
+        o += f'### Grundriss {raum}\n\n' + raumplan(M, raum, rs)
+    o += ZURUECK.format(pfad='') + '\n\n## Systeme\n\n'
+    z = []
+    for s in namen:
+        cs = [c for c in M.D['comps'] if g(c, 'System') == s]
+        racks = sorted({g(c, 'Rack') for c in cs if not leer(g(c, 'Rack'))})
+        cl = [c for c in M.D['clus'] if g(c, 'System') == s]
+        dbs = [d for c in cl for d in M.dbs(c)]
+        z.append([M.sys_link(s), g(M.sys.get(s), 'Modell'), g(M.sys.get(s), 'Rolle'),
+                  ', '.join(f'[{r}](racks/{dateiname(r)}.md)' for r in racks),
+                  str(sum(1 for c in cs if rolle(c) == 'c')), str(sum(1 for c in cs if g(c, 'Typ') == 'Storage Cell')),
+                  str(sum(1 for c in cs if rolle(c) == 'v')), str(len(cl)), str(len(dbs))])
+    o += tabelle(['System', 'Modell', 'Rolle', 'Racks', 'DB-Server', 'Cells', 'VMs', 'Cluster', 'Datenbanken'], z, rechts=('DB-Server', 'Cells', 'VMs', 'Cluster', 'Datenbanken'))
+    o += ZURUECK.format(pfad='') + '\n\n## Datenbanken\n\n'
+    z = []
+    for d in sorted(M.D['dbs'], key=lambda d: (env(d) != 'PROD', g(d, 'DB Name'), g(d, 'DB Unique Name'))):
+        s = M.system_von_db(d)
+        z.append([f"[{g(d, 'DB Unique Name')}](systeme/{dateiname(s)}.md#db-{anker(g(d, 'DB Unique Name'))})" if s else g(d, 'DB Unique Name'),
+                  g(d, 'Typ'), g(d, 'Version'), g(d, 'Rolle'), g(d, 'Umgebung'), M.sys_link(s), g(d, 'Cluster'), g(d, 'Größe'), g(d, 'Data Guard')])
+    o += tabelle(['DB Unique Name', 'Typ', 'Version', 'Rolle', 'Umgebung', 'System', 'Cluster', 'Größe', 'Data Guard'], z, rechts=('Größe',))
+    o += ZURUECK.format(pfad='') + '\n\n## Data Guard\n\n' + (data_guard(M) or 'Keine Primary/Standby-Paare gefunden.\n\n')
+    return o
+
+
+# ----------------------------------------------------------- Systemseite ------
+def topologie(M, s):
+    cs = [c for c in M.D['comps'] if g(c, 'System') == s]
+    cl = [c for c in M.D['clus'] if g(c, 'System') == s]
+    if not cs and not cl: return ''
+    o = '```mermaid\nflowchart TB\n'
+    roce = any(g(c, 'Typ') == 'RoCE Switch' for c in cs)
+    in_cl = {h for c in cl for h in liste(g(c, 'Knoten'))}
+    vms = [c for c in cs if rolle(c) == 'v']
+    host_id = {}
+    for i, c in enumerate(cl, 1):
+        o += f'  subgraph C{i}["{mm(g(c, "Cluster"))} · GI {mm(g(c, "Grid Infrastructure"))}"]\n    direction LR\n'
+        for j, n in enumerate(M.knoten(c), 1):
+            zus = f"auf {g(n, 'Host')}" if not leer(g(n, 'Host')) else (g(n, 'Client IP') or g(n, 'Typ'))
+            o += f'    C{i}N{j}["{mm(g(n, "Hostname"))}<br/>{mm(zus)}"]\n'
+            host_id[g(n, 'Hostname')] = f'C{i}N{j}'
+        o += '  end\n'
+        for k, d in enumerate(M.dbs(c), 1):
+            o += f'  C{i} --> C{i}D{k}[("{mm(g(d, "DB Unique Name"))}<br/>{mm(g(d, "Version"))} · {mm(g(d, "Typ"))}<br/>{mm(g(d, "Rolle"))}")]\n'
+    hosts = [c for c in cs if rolle(c) == 'c' and g(c, 'Hostname') not in in_cl]
+    if hosts:
+        o += f'  subgraph H["{"KVM-Hosts" if vms else "Weitere Server"}"]\n    direction LR\n'
+        for j, c in enumerate(hosts, 1):
+            o += f'    H{j}["{mm(g(c, "Hostname"))}<br/>{mm(g(c, "Typ"))}"]\n'
+            host_id['phys:' + g(c, 'Hostname')] = f'H{j}'
+        o += '  end\n'
+        for v in vms:
+            a, b = host_id.get(g(v, 'Hostname')), host_id.get('phys:' + g(v, 'Host'))
+            if a and b: o += f'  {a} -.- {b}\n'
+    # Storage nach Modell gruppiert
+    sto = OrderedDict()
+    for c in cs:
+        if rolle(c) == 's': sto.setdefault((g(c, 'Typ'), g(c, 'Modell')), []).append(c)
+    # virtualisiert: nur die KVM-Hosts hängen am RoCE-Netz, die VMs am jeweiligen Host
+    oben = ['H'] if (vms and hosts) else ['C%d' % i for i in range(1, len(cl) + 1)] + (['H'] if hosts else [])
+    if roce: o += '  NET{{"RoCE 100 Gb/s"}}\n' + ''.join(f'  {x} --- NET\n' for x in oben)
+    for k, ((typ, mod), lst) in enumerate(sto.items(), 1):
+        o += f'  S{k}["{len(lst)}× {mm(typ)}<br/>{mm(mod)}"]\n'
+        if typ in ('ZFS Controller', 'Disk Shelf'):
+            if typ == 'ZFS Controller': o += ''.join(f'  {x} -. Backup .-> S{k}\n' for x in oben[:1])
+        elif roce: o += f'  NET --- S{k}\n'
+        else: o += ''.join(f'  {x} -- SAS --- S{k}\n' for x in oben[:1])
+    zfs = [k for k, ((t, _), _) in enumerate(sto.items(), 1) if t == 'ZFS Controller']
+    for k, ((t, _), _) in enumerate(sto.items(), 1):
+        if t == 'Disk Shelf' and zfs: o += f'  S{zfs[0]} --- S{k}\n'
+    return o + '```\n\n'
+
+def systemseite(M, s):
+    p = '../'
+    sy = M.sys.get(s, {})
+    cs = [c for c in M.D['comps'] if g(c, 'System') == s]
+    cl = [c for c in M.D['clus'] if g(c, 'System') == s]
+    racks = sorted({g(M.phys(c), 'Rack') for c in cs if not leer(g(M.phys(c), 'Rack'))})
+    zur = ZURUECK.format(pfad=p)
+    o = f'{zur}\n\n# {s}\n\n'
+    info = [['Modell', g(sy, 'Modell')], ['Software', g(sy, 'Software')], ['Rolle', g(sy, 'Rolle')],
+            ['Racks', ', '.join(f'[{r}]({p}racks/{dateiname(r)}.md)' for r in racks)], ['Dokumentation', g(sy, 'Dokumentation')]]
+    o += tabelle(['Eigenschaft', 'Wert'], [z for z in info if not leer(z[1])])
+    o += '## Topologie\n\n' + topologie(M, s)
+    hl = lambda c: f'<a id="{anker(g(c, "Hostname"))}"></a>**{g(c, "Hostname")}**'
+    ort = lambda c: (f"[{g(M.phys(c), 'Rack')}]({p}racks/{dateiname(g(M.phys(c), 'Rack'))}.md)" if not leer(g(M.phys(c), 'Rack')) else '')
+    if cl:
+        o += '## Cluster\n\n'
+        for c in cl:
+            o += f"### {g(c, 'Cluster')}\n\n"
+            o += tabelle(['SCAN', 'SCAN IP', 'VIP', 'Grid Infrastructure', 'OS / Image'], [[g(c, 'SCAN'), g(c, 'SCAN IP'), g(c, 'VIP'), g(c, 'Grid Infrastructure'), g(c, 'OS / Image')]])
+            ks = M.knoten(c)
+            o += tabelle(['Knoten', 'Host', 'Rack', 'HE', 'Client IP', 'CPU', 'RAM'],
+                         [[f'[{g(n, "Hostname")}](#{anker(g(n, "Hostname"))})', g(n, 'Host'), ort(n), he_txt(he(g(M.phys(n), 'HE'))), g(n, 'Client IP'), g(n, 'CPU'), g(n, 'RAM')] for n in ks])
+            ds = M.dbs(c)
+            if ds: o += 'Datenbanken: ' + ', '.join(f"[{g(d, 'DB Unique Name')}](#db-{anker(g(d, 'DB Unique Name'))})" for d in ds) + '\n\n'
+        o += zur + '\n\n'
+    dbs = [d for c in cl for d in M.dbs(c)]
+    if dbs:
+        o += '## Datenbanken\n\n'
+        o += tabelle_aus(dbs, ['DB Unique Name', 'DB Name', 'Typ', 'Version', 'Rolle', 'Cluster', 'PDB', 'Größe', 'SGA', 'Umgebung', 'Data Guard', 'Backup', 'Verantwortlich', 'Dokumentation'],
+                         erste=lambda d: f'<a id="db-{anker(g(d, "DB Unique Name"))}"></a>**{g(d, "DB Unique Name")}**')
+        o += zur + '\n\n'
+    gruppen = [('Server', lambda c: rolle(c) == 'c', ['Hostname', 'Typ', 'Modell', 'Rack', 'HE', 'ILOM IP', 'Mgmt IP', 'Client IP', 'Backup IP', 'CPU', 'RAM', 'Festplatten', 'Seriennummer', 'Bemerkungen', 'Dokumentation']),
+               ('Virtuelle Maschinen (KVM)', lambda c: rolle(c) == 'v', ['Hostname', 'Host', 'Mgmt IP', 'Client IP', 'Backup IP', 'CPU', 'RAM', 'Bemerkungen', 'Dokumentation']),
+               ('Storage', lambda c: rolle(c) == 's', ['Hostname', 'Typ', 'Modell', 'Rack', 'HE', 'ILOM IP', 'Mgmt IP', 'CPU', 'RAM', 'Festplatten', 'Seriennummer', 'Bemerkungen', 'Dokumentation']),
+               ('Netzwerk und Stromversorgung', lambda c: rolle(c) in 'np', ['Hostname', 'Typ', 'Modell', 'Rack', 'HE', 'Mgmt IP', 'Seriennummer', 'Bemerkungen', 'Dokumentation'])]
+    for titel, f, sp in gruppen:
+        lst = [c for c in cs if f(c)]
+        if not lst: continue
+        o += f'## {titel}\n\n' + tabelle_aus(lst, sp, erste=hl)
+        if titel == 'Server' and any(rolle(c) == 'v' for c in cs):
+            vm = {g(c, 'Hostname'): [g(v, 'Hostname') for v in cs if g(v, 'Host') == g(c, 'Hostname')] for c in lst}
+            o += ''.join(f"- **{h}**: " + ', '.join(f'[{v}](#{anker(v)})' for v in vs) + '\n' for h, vs in vm.items() if vs) + '\n'
+        o += zur + '\n\n'
+    return o
+
+
+# ------------------------------------------------------------- Rackseite ------
+def rackseite(M, r):
+    p = '../'
+    zur = ZURUECK.format(pfad=p)
+    o = f"{zur}\n\n# Rack {r['Rack']}\n\n"
+    o += tabelle(['Eigenschaft', 'Wert'], [z for z in [['Serverraum', g(r, 'Serverraum')], ['Reihe / Position', f"{g(r, 'Reihe')} / {g(r, 'Position')}"],
+                 ['Höhe', g(r, 'Höhe (HE)') + ' HE'], ['Stromversorgung', g(r, 'Stromversorgung')], ['Beschreibung', g(r, 'Beschreibung')],
+                 ['Dokumentation', g(r, 'Dokumentation')]] if not leer(z[1])])
+    hoehe = int(zahl(g(r, 'Höhe (HE)')) or 42)
+    geraete = sorted([(he(g(c, 'HE')), c) for c in M.im_rack(r['Rack']) if he(g(c, 'HE')) and he(g(c, 'HE'))[0] >= 1], key=lambda x: -x[0][1])
+    belegt = sum(x[1] - x[0] + 1 for x, _ in geraete)
+    o += f'## Frontansicht\n\nBelegt: {belegt} von {hoehe} HE.\n\n'
+    zeilen, oben = [], hoehe
+    for x, c in geraete:
+        if x[1] < oben: zeilen.append([f'{x[1] + 1}–{oben}' if x[1] + 1 != oben else str(oben), f'*frei ({oben - x[1]} HE)*', '', '', '', ''])
+        vms = [v for v in M.D['comps'] if g(v, 'Host') == g(c, 'Hostname')]
+        zus = (' – VMs: ' + ', '.join(g(v, 'Hostname') for v in vms)) if vms else ''
+        zeilen.append([he_txt(x), f"{M.host_link(c, p)}{zus}", g(c, 'Typ'), M.sys_link(g(c, 'System'), p), g(c, 'Modell'), g(c, 'Mgmt IP')])
+        oben = x[0] - 1
+    if oben >= 1: zeilen.append([f'1–{oben}' if oben > 1 else '1', f'*frei ({oben} HE)*', '', '', '', ''])
+    o += tabelle(['HE', 'Gerät', 'Typ', 'System', 'Modell', 'Mgmt IP'], zeilen)
+    pdus = [c for c in M.im_rack(r['Rack']) if rolle(c) == 'p' or (he(g(c, 'HE')) or (1,))[0] == 0]
+    if pdus:
+        o += '## Ohne Höheneinheit (PDUs)\n\n' + tabelle(['Gerät', 'Typ', 'Modell', 'Mgmt IP', 'Bemerkungen'],
+                                                      [[M.host_link(c, p), g(c, 'Typ'), g(c, 'Modell'), g(c, 'Mgmt IP'), g(c, 'Bemerkungen')] for c in pdus])
+    return o + zur + '\n'
+
+
+# ------------------------------------------------------------------ Start -----
+def main():
+    D, systeme, fehlt = laden()
+    M = Modell(D)
+    namen = M.systeme(systeme)
+    if os.path.isdir(ZIEL): shutil.rmtree(ZIEL)
+    os.makedirs(os.path.join(ZIEL, 'systeme')); os.makedirs(os.path.join(ZIEL, 'racks'))
+    def schreiben(rel, text):
+        with open(os.path.join(ZIEL, rel), 'w', encoding='utf-8') as f: f.write(text)
+    schreiben('README.md', uebersicht(M, namen, fehlt))
+    for s in namen: schreiben(f'systeme/{dateiname(s)}.md', systemseite(M, s))
+    for r in D['racks']: schreiben(f'racks/{dateiname(r["Rack"])}.md', rackseite(M, r))
+    print(f'Ansicht erzeugt: {len(namen)} Systeme, {len(D["racks"])} Racks, {len(D["dbs"])} Datenbanken.')
+    if fehlt:
+        print('Fehlende Dateien: ' + ', '.join(fehlt), file=sys.stderr)
+
+if __name__ == '__main__':
+    main()

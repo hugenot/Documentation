@@ -4,7 +4,7 @@
 
 | Systeme | DB-Server | CPU-Kerne | RAM | VMs | Datenbanken | davon PROD | Daten |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 9 | 26 | 4.064 | 33,8 TB | 9 | 23 | 0 | 442,2 TB |
+| 10 | 30 | 4.832 | 42,8 TB | 9 | 26 | 0 | 469,7 TB |
 
 [Rack-Ansicht](#rack-ansicht) · [Raumplan](#raumplan) · [Systeme](#systeme) · [Datenbanken](#datenbanken) · [Data Guard](#data-guard)
 
@@ -16,54 +16,54 @@ Frontansicht aller Racks je Serverraum. Klick auf ein Rack öffnet seine Seite m
 
 ### Serverraum 1
 
-<p><a href='racks/fi11.md'><img src='bilder/fi11.svg' width='150' alt='Rack fi11'></a>&nbsp;&nbsp;&nbsp;<a href='racks/fi12.md'><img src='bilder/fi12.svg' width='150' alt='Rack fi12'></a>&nbsp;&nbsp;&nbsp;<a href='racks/fi13.md'><img src='bilder/fi13.svg' width='150' alt='Rack fi13'></a>&nbsp;&nbsp;&nbsp;<a href='racks/fi15.md'><img src='bilder/fi15.svg' width='150' alt='Rack fi15'></a>&nbsp;&nbsp;&nbsp;<a href='racks/fi16.md'><img src='bilder/fi16.svg' width='150' alt='Rack fi16'></a></p>
+<p><a href='racks/fi11.md'><img src='bilder/fi11.svg' width='150' alt='Rack fi11'></a>&nbsp;&nbsp;&nbsp;<a href='racks/fi12.md'><img src='bilder/fi12.svg' width='150' alt='Rack fi12'></a>&nbsp;&nbsp;&nbsp;<a href='racks/fi13.md'><img src='bilder/fi13.svg' width='150' alt='Rack fi13'></a>&nbsp;&nbsp;&nbsp;<a href='racks/fi15.md'><img src='bilder/fi15.svg' width='150' alt='Rack fi15'></a>&nbsp;&nbsp;&nbsp;<a href='racks/fi16.md'><img src='bilder/fi16.svg' width='150' alt='Rack fi16'></a>&nbsp;&nbsp;&nbsp;<a href='racks/fi17.md'><img src='bilder/fi17.svg' width='150' alt='Rack fi17'></a></p>
 
 <details><summary>Als Tabelle (eine Zeile je HE, mit Links zu den Geräten)</summary>
 
-| HE | [fi11](racks/fi11.md)<br>EXA01 | [fi12](racks/fi12.md)<br>EXA02 | [fi13](racks/fi13.md)<br>EXA03 | [fi15](racks/fi15.md)<br>EXA06 | [fi16](racks/fi16.md)<br>ODA01 |
-| ---: | :---: | :---: | :---: | :---: | :---: |
-| 41–42 | · | · | · | · | · |
-| **40** |  |  | [fi13n08](systeme/EXA03.md#fi13n08)<sub> DB</sub> |  |  |
-| **39** |  |  | [fi13n07](systeme/EXA03.md#fi13n07)<sub> DB</sub> |  |  |
-| **38** |  |  | [fi13n06](systeme/EXA03.md#fi13n06)<sub> DB</sub> |  |  |
-| **37** |  |  | [fi13n05](systeme/EXA03.md#fi13n05)<sub> DB</sub> |  |  |
-| **36** |  |  | [fi13n04](systeme/EXA03.md#fi13n04)<sub> DB</sub> |  |  |
-| **35** |  |  | [fi13n03](systeme/EXA03.md#fi13n03)<sub> DB</sub> |  |  |
-| **34** |  |  | [fi13n02](systeme/EXA03.md#fi13n02)<sub> DB</sub> |  |  |
-| **33** |  |  | [fi13n01](systeme/EXA03.md#fi13n01)<sub> DB</sub> |  |  |
-| **32** |  |  | [fi13c14](systeme/EXA03.md#fi13c14)<sub> Cell</sub> |  |  |
-| **31** |  |  | ┃ |  |  |
-| **30** |  |  | [fi13c13](systeme/EXA03.md#fi13c13)<sub> Cell</sub> |  |  |
-| **29** |  |  | ┃ |  |  |
-| **28** |  |  | [fi13c12](systeme/EXA03.md#fi13c12)<sub> Cell</sub> |  |  |
-| **27** |  |  | ┃ |  |  |
-| **26** |  |  | [fi13c11](systeme/EXA03.md#fi13c11)<sub> Cell</sub> |  |  |
-| **25** |  |  | ┃ |  |  |
-| **24** |  |  | [fi13c10](systeme/EXA03.md#fi13c10)<sub> Cell</sub> |  |  |
-| **23** |  |  | ┃ |  |  |
-| **22** | [fi11sw-roceb01](systeme/EXA01.md#fi11sw-roceb01)<sub> RoCE</sub> | [fi12sw-roceb01](systeme/EXA02.md#fi12sw-roceb01)<sub> RoCE</sub> | [fi13sw-roceb01](systeme/EXA03.md#fi13sw-roceb01)<sub> RoCE</sub> | [fi15sw-roceb01](systeme/EXA06.md#fi15sw-roceb01)<sub> RoCE</sub> |  |
-| **21** | [fi11sw-adm01](systeme/EXA01.md#fi11sw-adm01)<sub> Mgmt</sub> | [fi12sw-adm01](systeme/EXA02.md#fi12sw-adm01)<sub> Mgmt</sub> | [fi13sw-adm01](systeme/EXA03.md#fi13sw-adm01)<sub> Mgmt</sub> | [fi15sw-adm01](systeme/EXA06.md#fi15sw-adm01)<sub> Mgmt</sub> |  |
-| **20** | [fi11sw-rocea01](systeme/EXA01.md#fi11sw-rocea01)<sub> RoCE</sub> | [fi12sw-rocea01](systeme/EXA02.md#fi12sw-rocea01)<sub> RoCE</sub> | [fi13sw-rocea01](systeme/EXA03.md#fi13sw-rocea01)<sub> RoCE</sub> | [fi15sw-rocea01](systeme/EXA06.md#fi15sw-rocea01)<sub> RoCE</sub> |  |
-| **19** |  | [fi12n04](systeme/EXA02.md#fi12n04)<sub> DB</sub> | [fi13c09](systeme/EXA03.md#fi13c09)<sub> Cell</sub> |  |  |
-| **18** |  | [fi12n03](systeme/EXA02.md#fi12n03)<sub> DB</sub> | ┃ | [fi15n03](systeme/EXA06.md#fi15n03)<sub> DB</sub> |  |
-| **17** | [fi11n02](systeme/EXA01.md#fi11n02)<sub> DB</sub> | [fi12n02](systeme/EXA02.md#fi12n02)<sub> DB</sub> | [fi13c08](systeme/EXA03.md#fi13c08)<sub> Cell</sub> | [fi15n02](systeme/EXA06.md#fi15n02)<sub> DB</sub> |  |
-| **16** | [fi11n01](systeme/EXA01.md#fi11n01)<sub> DB</sub> | [fi12n01](systeme/EXA02.md#fi12n01)<sub> DB</sub> | ┃ | [fi15n01](systeme/EXA06.md#fi15n01)<sub> DB</sub> |  |
-| **15** |  | [fi12c07](systeme/EXA02.md#fi12c07)<sub> Cell</sub> | [fi13c07](systeme/EXA03.md#fi13c07)<sub> Cell</sub> |  |  |
-| **14** |  | ┃ | ┃ |  |  |
-| **13** |  | [fi12c06](systeme/EXA02.md#fi12c06)<sub> Cell</sub> | [fi13c06](systeme/EXA03.md#fi13c06)<sub> Cell</sub> |  |  |
-| **12** |  | ┃ | ┃ |  |  |
-| **11** |  | [fi12c05](systeme/EXA02.md#fi12c05)<sub> Cell</sub> | [fi13c05](systeme/EXA03.md#fi13c05)<sub> Cell</sub> |  |  |
-| **10** |  | ┃ | ┃ |  |  |
-| **9** |  | [fi12c04](systeme/EXA02.md#fi12c04)<sub> Cell</sub> | [fi13c04](systeme/EXA03.md#fi13c04)<sub> Cell</sub> |  |  |
-| **8** |  | ┃ | ┃ |  |  |
-| **7** | [fi11c03](systeme/EXA01.md#fi11c03)<sub> Cell</sub> | [fi12c03](systeme/EXA02.md#fi12c03)<sub> Cell</sub> | [fi13c03](systeme/EXA03.md#fi13c03)<sub> Cell</sub> | [fi15c03](systeme/EXA06.md#fi15c03)<sub> Cell</sub> |  |
-| **6** | ┃ | ┃ | ┃ | ┃ |  |
-| **5** | [fi11c02](systeme/EXA01.md#fi11c02)<sub> Cell</sub> | [fi12c02](systeme/EXA02.md#fi12c02)<sub> Cell</sub> | [fi13c02](systeme/EXA03.md#fi13c02)<sub> Cell</sub> | [fi15c02](systeme/EXA06.md#fi15c02)<sub> Cell</sub> |  |
-| **4** | ┃ | ┃ | ┃ | ┃ |  |
-| **3** | [fi11c01](systeme/EXA01.md#fi11c01)<sub> Cell</sub> | [fi12c01](systeme/EXA02.md#fi12c01)<sub> Cell</sub> | [fi13c01](systeme/EXA03.md#fi13c01)<sub> Cell</sub> | [fi15c01](systeme/EXA06.md#fi15c01)<sub> Cell</sub> |  |
-| **2** | ┃ | ┃ | ┃ | ┃ |  |
-| 1 | · | · | · | · | · |
-| 0 | fi11pdu-a, fi11pdu-b<sub> PDU</sub> | fi12pdu-a, fi12pdu-b<sub> PDU</sub> | fi13pdu-a, fi13pdu-b<sub> PDU</sub> | fi15pdu-a, fi15pdu-b<sub> PDU</sub> |  |
+| HE | [fi11](racks/fi11.md)<br>EXA01 | [fi12](racks/fi12.md)<br>EXA02 | [fi13](racks/fi13.md)<br>EXA03 | [fi15](racks/fi15.md)<br>EXA06 | [fi16](racks/fi16.md)<br>ODA01 | [fi17](racks/fi17.md)<br>EXA08 |
+| ---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| 41–42 | · | · | · | · | · | · |
+| **40** |  |  | [fi13n08](systeme/EXA03.md#fi13n08)<sub> DB</sub> |  |  |  |
+| **39** |  |  | [fi13n07](systeme/EXA03.md#fi13n07)<sub> DB</sub> |  |  |  |
+| **38** |  |  | [fi13n06](systeme/EXA03.md#fi13n06)<sub> DB</sub> |  |  |  |
+| **37** |  |  | [fi13n05](systeme/EXA03.md#fi13n05)<sub> DB</sub> |  |  |  |
+| **36** |  |  | [fi13n04](systeme/EXA03.md#fi13n04)<sub> DB</sub> |  |  |  |
+| **35** |  |  | [fi13n03](systeme/EXA03.md#fi13n03)<sub> DB</sub> |  |  |  |
+| **34** |  |  | [fi13n02](systeme/EXA03.md#fi13n02)<sub> DB</sub> |  |  |  |
+| **33** |  |  | [fi13n01](systeme/EXA03.md#fi13n01)<sub> DB</sub> |  |  |  |
+| **32** |  |  | [fi13c14](systeme/EXA03.md#fi13c14)<sub> Cell</sub> |  |  |  |
+| **31** |  |  | ┃ |  |  |  |
+| **30** |  |  | [fi13c13](systeme/EXA03.md#fi13c13)<sub> Cell</sub> |  |  |  |
+| **29** |  |  | ┃ |  |  |  |
+| **28** |  |  | [fi13c12](systeme/EXA03.md#fi13c12)<sub> Cell</sub> |  |  |  |
+| **27** |  |  | ┃ |  |  |  |
+| **26** |  |  | [fi13c11](systeme/EXA03.md#fi13c11)<sub> Cell</sub> |  |  |  |
+| **25** |  |  | ┃ |  |  |  |
+| **24** |  |  | [fi13c10](systeme/EXA03.md#fi13c10)<sub> Cell</sub> |  |  |  |
+| **23** |  |  | ┃ |  |  |  |
+| **22** | [fi11sw-roceb01](systeme/EXA01.md#fi11sw-roceb01)<sub> RoCE</sub> | [fi12sw-roceb01](systeme/EXA02.md#fi12sw-roceb01)<sub> RoCE</sub> | [fi13sw-roceb01](systeme/EXA03.md#fi13sw-roceb01)<sub> RoCE</sub> | [fi15sw-roceb01](systeme/EXA06.md#fi15sw-roceb01)<sub> RoCE</sub> |  | [fi17sw-roceb01](systeme/EXA08.md#fi17sw-roceb01)<sub> RoCE</sub> |
+| **21** | [fi11sw-adm01](systeme/EXA01.md#fi11sw-adm01)<sub> Mgmt</sub> | [fi12sw-adm01](systeme/EXA02.md#fi12sw-adm01)<sub> Mgmt</sub> | [fi13sw-adm01](systeme/EXA03.md#fi13sw-adm01)<sub> Mgmt</sub> | [fi15sw-adm01](systeme/EXA06.md#fi15sw-adm01)<sub> Mgmt</sub> |  | [fi17sw-adm01](systeme/EXA08.md#fi17sw-adm01)<sub> Mgmt</sub> |
+| **20** | [fi11sw-rocea01](systeme/EXA01.md#fi11sw-rocea01)<sub> RoCE</sub> | [fi12sw-rocea01](systeme/EXA02.md#fi12sw-rocea01)<sub> RoCE</sub> | [fi13sw-rocea01](systeme/EXA03.md#fi13sw-rocea01)<sub> RoCE</sub> | [fi15sw-rocea01](systeme/EXA06.md#fi15sw-rocea01)<sub> RoCE</sub> |  | [fi17sw-rocea01](systeme/EXA08.md#fi17sw-rocea01)<sub> RoCE</sub> |
+| **19** |  | [fi12n04](systeme/EXA02.md#fi12n04)<sub> DB</sub> | [fi13c09](systeme/EXA03.md#fi13c09)<sub> Cell</sub> |  |  | [fi17n04](systeme/EXA08.md#fi17n04)<sub> DB</sub> |
+| **18** |  | [fi12n03](systeme/EXA02.md#fi12n03)<sub> DB</sub> | ┃ | [fi15n03](systeme/EXA06.md#fi15n03)<sub> DB</sub> |  | [fi17n03](systeme/EXA08.md#fi17n03)<sub> DB</sub> |
+| **17** | [fi11n02](systeme/EXA01.md#fi11n02)<sub> DB</sub> | [fi12n02](systeme/EXA02.md#fi12n02)<sub> DB</sub> | [fi13c08](systeme/EXA03.md#fi13c08)<sub> Cell</sub> | [fi15n02](systeme/EXA06.md#fi15n02)<sub> DB</sub> |  | [fi17n02](systeme/EXA08.md#fi17n02)<sub> DB</sub> |
+| **16** | [fi11n01](systeme/EXA01.md#fi11n01)<sub> DB</sub> | [fi12n01](systeme/EXA02.md#fi12n01)<sub> DB</sub> | ┃ | [fi15n01](systeme/EXA06.md#fi15n01)<sub> DB</sub> |  | [fi17n01](systeme/EXA08.md#fi17n01)<sub> DB</sub> |
+| **15** |  | [fi12c07](systeme/EXA02.md#fi12c07)<sub> Cell</sub> | [fi13c07](systeme/EXA03.md#fi13c07)<sub> Cell</sub> |  |  | [fi17c07](systeme/EXA08.md#fi17c07)<sub> Cell</sub> |
+| **14** |  | ┃ | ┃ |  |  | ┃ |
+| **13** |  | [fi12c06](systeme/EXA02.md#fi12c06)<sub> Cell</sub> | [fi13c06](systeme/EXA03.md#fi13c06)<sub> Cell</sub> |  |  | [fi17c06](systeme/EXA08.md#fi17c06)<sub> Cell</sub> |
+| **12** |  | ┃ | ┃ |  |  | ┃ |
+| **11** |  | [fi12c05](systeme/EXA02.md#fi12c05)<sub> Cell</sub> | [fi13c05](systeme/EXA03.md#fi13c05)<sub> Cell</sub> |  |  | [fi17c05](systeme/EXA08.md#fi17c05)<sub> Cell</sub> |
+| **10** |  | ┃ | ┃ |  |  | ┃ |
+| **9** |  | [fi12c04](systeme/EXA02.md#fi12c04)<sub> Cell</sub> | [fi13c04](systeme/EXA03.md#fi13c04)<sub> Cell</sub> |  |  | [fi17c04](systeme/EXA08.md#fi17c04)<sub> Cell</sub> |
+| **8** |  | ┃ | ┃ |  |  | ┃ |
+| **7** | [fi11c03](systeme/EXA01.md#fi11c03)<sub> Cell</sub> | [fi12c03](systeme/EXA02.md#fi12c03)<sub> Cell</sub> | [fi13c03](systeme/EXA03.md#fi13c03)<sub> Cell</sub> | [fi15c03](systeme/EXA06.md#fi15c03)<sub> Cell</sub> |  | [fi17c03](systeme/EXA08.md#fi17c03)<sub> Cell</sub> |
+| **6** | ┃ | ┃ | ┃ | ┃ |  | ┃ |
+| **5** | [fi11c02](systeme/EXA01.md#fi11c02)<sub> Cell</sub> | [fi12c02](systeme/EXA02.md#fi12c02)<sub> Cell</sub> | [fi13c02](systeme/EXA03.md#fi13c02)<sub> Cell</sub> | [fi15c02](systeme/EXA06.md#fi15c02)<sub> Cell</sub> |  | [fi17c02](systeme/EXA08.md#fi17c02)<sub> Cell</sub> |
+| **4** | ┃ | ┃ | ┃ | ┃ |  | ┃ |
+| **3** | [fi11c01](systeme/EXA01.md#fi11c01)<sub> Cell</sub> | [fi12c01](systeme/EXA02.md#fi12c01)<sub> Cell</sub> | [fi13c01](systeme/EXA03.md#fi13c01)<sub> Cell</sub> | [fi15c01](systeme/EXA06.md#fi15c01)<sub> Cell</sub> |  | [fi17c01](systeme/EXA08.md#fi17c01)<sub> Cell</sub> |
+| **2** | ┃ | ┃ | ┃ | ┃ |  | ┃ |
+| 1 | · | · | · | · | · | · |
+| 0 | fi11pdu-a, fi11pdu-b<sub> PDU</sub> | fi12pdu-a, fi12pdu-b<sub> PDU</sub> | fi13pdu-a, fi13pdu-b<sub> PDU</sub> | fi15pdu-a, fi15pdu-b<sub> PDU</sub> |  | fi17pdu-a, fi17pdu-b<sub> PDU</sub> |
 
 </details>
 
@@ -104,7 +104,7 @@ Frontansicht aller Racks je Serverraum. Klick auf ein Rack öffnet seine Seite m
 
 | Reihe | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **FI** | [**fi11**](racks/fi11.md)<br>EXA01 | [**fi12**](racks/fi12.md)<br>EXA02 | [**fi13**](racks/fi13.md)<br>EXA03 | · | [**fi15**](racks/fi15.md)<br>EXA06 | [**fi16**](racks/fi16.md)<br>ODA01 | · | · |
+| **FI** | [**fi11**](racks/fi11.md)<br>EXA01 | [**fi12**](racks/fi12.md)<br>EXA02 | [**fi13**](racks/fi13.md)<br>EXA03 | · | [**fi15**](racks/fi15.md)<br>EXA06 | [**fi16**](racks/fi16.md)<br>ODA01 | [**fi17**](racks/fi17.md)<br>EXA08 | · |
 
 ### Grundriss Serverraum 2
 
@@ -125,6 +125,7 @@ Frontansicht aller Racks je Serverraum. Klick auf ein Rack öffnet seine Seite m
 | [EXA05](systeme/EXA05.md) | Oracle Exadata X8M-2, Elastic (2 DB-Server, 5 Storage Cells) |  | [fi22](racks/fi22.md) | 2 | 5 | 0 | 1 | 2 |
 | [EXA06](systeme/EXA06.md) | Oracle Exadata X11M, Elastic EF (3 DB-Server, 3 EF Cells, KVM) |  | [fi15](racks/fi15.md) | 3 | 3 | 5 | 2 | 2 |
 | [EXA07](systeme/EXA07.md) | Oracle Exadata X10M, Quarter Rack HC + ZFS ZS9-2 MR im Rack |  | [fi23](racks/fi23.md) | 2 | 3 | 0 | 1 | 3 |
+| [EXA08](systeme/EXA08.md) | Oracle Exadata X11M, Half Rack HC |  | [fi17](racks/fi17.md) | 4 | 7 | 0 | 1 | 3 |
 | [ODA01](systeme/ODA01.md) | Oracle Database Appliance X11-HA |  | [fi16](racks/fi16.md) | 2 | 0 | 0 | 1 | 3 |
 | [ODA02](systeme/ODA02.md) | Oracle Database Appliance X11-L |  | [fi24](racks/fi24.md) | 1 | 0 | 0 | 1 | 1 |
 
@@ -153,10 +154,13 @@ Frontansicht aller Racks je Serverraum. Klick auf ein Rack öffnet seine Seite m
 | [FINTST](systeme/ODA01.md#db-fintst) | RAC | 19.25 | Primary |  | [ODA01](systeme/ODA01.md) | fi16clu01 | 4,5 TB |  |
 | [HRPRD_DC1](systeme/EXA02.md#db-hrprd_dc1) | RAC | 19.25 | Primary |  | [EXA02](systeme/EXA02.md) | fi12clu01 | 2,1 TB |  |
 | [HRPRD_DC2](systeme/EXA04.md#db-hrprd_dc2) | RAC | 19.25 | Physical Standby |  | [EXA04](systeme/EXA04.md) | fi21clu01 | 2,1 TB |  |
+| [LAGPRD](systeme/EXA08.md#db-lagprd) | RAC | 23.6 | Primary |  | [EXA08](systeme/EXA08.md) | fi17clu01 | 14,8 TB |  |
+| [LAGTST](systeme/EXA08.md#db-lagtst) | RAC One Node | 23.6 | Primary |  | [EXA08](systeme/EXA08.md) | fi17clu01 | 3,1 TB |  |
 | [LOGPRD](systeme/EXA03.md#db-logprd) | RAC | 23.6 | Primary |  | [EXA03](systeme/EXA03.md) | fi13clu01 | 61,7 TB |  |
 | [PAYPRD](systeme/EXA06.md#db-payprd) | RAC | 23.6 | Primary |  | [EXA06](systeme/EXA06.md) | fi15clu01 | 9,2 TB |  |
 | [PAYTST](systeme/EXA06.md#db-paytst) | RAC | 23.6 | Primary |  | [EXA06](systeme/EXA06.md) | fi15clu02 | 3,0 TB |  |
 | [QADB](systeme/EXA07.md#db-qadb) | Single Instance | 19.25 | Primary |  | [EXA07](systeme/EXA07.md) | fi23clu01 | 2,2 TB |  |
+| [SCMPRD](systeme/EXA08.md#db-scmprd) | RAC | 23.6 | Primary |  | [EXA08](systeme/EXA08.md) | fi17clu01 | 9,6 TB |  |
 
 [↑ Zurück zur Rack-Ansicht](README.md#rack-ansicht)
 

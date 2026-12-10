@@ -14,21 +14,27 @@
 flowchart TB
   subgraph C1["fi11clu01 · GI 23.6"]
     direction LR
+    C1N1["fi11n01v01<br/>auf fi11n01"]
+    C1N2["fi11n02v01<br/>auf fi11n02"]
   end
   C1 --> C1D1[("ERPPRD<br/>19.25 · RAC<br/>Primary")]
   subgraph C2["fi11clu02 · GI 23.6"]
     direction LR
+    C2N1["fi11n01v02<br/>auf fi11n01"]
+    C2N2["fi11n02v02<br/>auf fi11n02"]
   end
   C2 --> C2D1[("ERPTST<br/>19.25 · RAC<br/>Primary")]
   C2 --> C2D2[("ERPDEV<br/>23.6 · Single Instance<br/>Primary")]
-  subgraph H["Weitere Server"]
+  subgraph H["KVM-Hosts"]
     direction LR
     H1["fi11n01<br/>DB Server"]
     H2["fi11n02<br/>DB Server"]
   end
+  C1N1 -.- H1
+  C1N2 -.- H2
+  C2N1 -.- H1
+  C2N2 -.- H2
   NET{{"RoCE 100 Gb/s"}}
-  C1 --- NET
-  C2 --- NET
   H --- NET
   S1["3× Storage Cell<br/>X11M HC Storage Server"]
   NET --- S1
@@ -42,6 +48,11 @@ flowchart TB
 | --- | --- | --- | --- | --- |
 | fi11clu01-scan.corp.example | 10.20.1.57, 10.20.1.58, 10.20.1.59 | 10.20.1.54, 10.20.1.55 | 23.6 | Exadata 25.1.2.0.0.250110 (OL 8.10) |
 
+| Knoten | Host | Rack | HE | Client IP | CPU | RAM |
+| --- | --- | --- | --- | --- | --- | --- |
+| [fi11n01v01](#fi11n01v01) | fi11n01 | [fi11](../racks/fi11.md#fi11n01) | 16 |  |  |  |
+| [fi11n02v01](#fi11n02v01) | fi11n02 | [fi11](../racks/fi11.md#fi11n02) | 17 |  |  |  |
+
 Datenbanken: [ERPPRD](#db-erpprd)
 
 ### fi11clu02
@@ -49,6 +60,11 @@ Datenbanken: [ERPPRD](#db-erpprd)
 | SCAN | SCAN IP | VIP | Grid Infrastructure | OS / Image |
 | --- | --- | --- | --- | --- |
 | fi11clu02-scan.corp.example | 10.20.1.67, 10.20.1.68, 10.20.1.69 | 10.20.1.64, 10.20.1.65 | 23.6 | Exadata 25.1.2.0.0.250110 (OL 8.10) |
+
+| Knoten | Host | Rack | HE | Client IP | CPU | RAM |
+| --- | --- | --- | --- | --- | --- | --- |
+| [fi11n01v02](#fi11n01v02) | fi11n01 | [fi11](../racks/fi11.md#fi11n01) | 16 |  |  |  |
+| [fi11n02v02](#fi11n02v02) | fi11n02 | [fi11](../racks/fi11.md#fi11n02) | 17 |  |  |  |
 
 Datenbanken: [ERPTST](#db-erptst), [ERPDEV](#db-erpdev)
 
@@ -70,6 +86,20 @@ Datenbanken: [ERPTST](#db-erptst), [ERPDEV](#db-erpdev)
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | <a id="fi11n01"></a>**fi11n01** | DB Server | X11M Database Server | [fi11](../racks/fi11.md#fi11n01) | 16 | 10.10.1.11 | 10.10.1.21 | 2× AMD EPYC 9J25, 192 Kerne | 1536 GB | 2× 3,84 TB NVMe | AK1101D01 |
 | <a id="fi11n02"></a>**fi11n02** | DB Server | X11M Database Server | [fi11](../racks/fi11.md#fi11n02) | 17 | 10.10.1.12 | 10.10.1.22 | 2× AMD EPYC 9J25, 192 Kerne | 1536 GB | 2× 3,84 TB NVMe | AK1101D02 |
+
+- **fi11n01**: [fi11n01v01](#fi11n01v01), [fi11n01v02](#fi11n01v02)
+- **fi11n02**: [fi11n02v01](#fi11n02v01), [fi11n02v02](#fi11n02v02)
+
+[↑ Seitenanfang](#exa01) · [Rack-Ansicht](../README.md#rack-ansicht) · Rack [fi11](../racks/fi11.md)
+
+## Virtuelle Maschinen (KVM)
+
+| Hostname | Host |
+| --- | --- |
+| <a id="fi11n01v01"></a>**fi11n01v01** | [fi11n01](#fi11n01) ([fi11](../racks/fi11.md#fi11n01)) |
+| <a id="fi11n02v01"></a>**fi11n02v01** | [fi11n02](#fi11n02) ([fi11](../racks/fi11.md#fi11n02)) |
+| <a id="fi11n01v02"></a>**fi11n01v02** | [fi11n01](#fi11n01) ([fi11](../racks/fi11.md#fi11n01)) |
+| <a id="fi11n02v02"></a>**fi11n02v02** | [fi11n02](#fi11n02) ([fi11](../racks/fi11.md#fi11n02)) |
 
 [↑ Seitenanfang](#exa01) · [Rack-Ansicht](../README.md#rack-ansicht) · Rack [fi11](../racks/fi11.md)
 

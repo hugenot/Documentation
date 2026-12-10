@@ -14,21 +14,29 @@
 flowchart TB
   subgraph C1["fi15clu01 · GI 23.6"]
     direction LR
+    C1N1["fi15n01v01<br/>auf fi15n01"]
+    C1N2["fi15n02v01<br/>auf fi15n02"]
+    C1N3["fi15n03v01<br/>auf fi15n03"]
   end
   C1 --> C1D1[("PAYPRD<br/>23.6 · RAC<br/>Primary")]
   subgraph C2["fi15clu02 · GI 23.6"]
     direction LR
+    C2N1["fi15n01v02<br/>auf fi15n01"]
+    C2N2["fi15n02v02<br/>auf fi15n02"]
   end
   C2 --> C2D1[("PAYTST<br/>23.6 · RAC<br/>Primary")]
-  subgraph H["Weitere Server"]
+  subgraph H["KVM-Hosts"]
     direction LR
     H1["fi15n01<br/>DB Server"]
     H2["fi15n02<br/>DB Server"]
     H3["fi15n03<br/>DB Server"]
   end
+  C1N1 -.- H1
+  C1N2 -.- H2
+  C1N3 -.- H3
+  C2N1 -.- H1
+  C2N2 -.- H2
   NET{{"RoCE 100 Gb/s"}}
-  C1 --- NET
-  C2 --- NET
   H --- NET
   S1["3× Storage Cell<br/>X11M EF Storage Server"]
   NET --- S1
@@ -42,6 +50,12 @@ flowchart TB
 | --- | --- | --- | --- | --- |
 | fi15clu01-scan.corp.example | 10.20.4.57, 10.20.4.58, 10.20.4.59 | 10.20.4.54, 10.20.4.55, 10.20.4.56 | 23.6 | Exadata 25.1.2.0.0.250110 (OL 8.10) |
 
+| Knoten | Host | Rack | HE | Client IP | CPU | RAM |
+| --- | --- | --- | --- | --- | --- | --- |
+| [fi15n01v01](#fi15n01v01) | fi15n01 | [fi15](../racks/fi15.md#fi15n01) | 16 |  |  |  |
+| [fi15n02v01](#fi15n02v01) | fi15n02 | [fi15](../racks/fi15.md#fi15n02) | 17 |  |  |  |
+| [fi15n03v01](#fi15n03v01) | fi15n03 | [fi15](../racks/fi15.md#fi15n03) | 18 |  |  |  |
+
 Datenbanken: [PAYPRD](#db-payprd)
 
 ### fi15clu02
@@ -49,6 +63,11 @@ Datenbanken: [PAYPRD](#db-payprd)
 | SCAN | SCAN IP | VIP | Grid Infrastructure | OS / Image |
 | --- | --- | --- | --- | --- |
 | fi15clu02-scan.corp.example | 10.20.4.67, 10.20.4.68, 10.20.4.69 | 10.20.4.64, 10.20.4.65 | 23.6 | Exadata 25.1.2.0.0.250110 (OL 8.10) |
+
+| Knoten | Host | Rack | HE | Client IP | CPU | RAM |
+| --- | --- | --- | --- | --- | --- | --- |
+| [fi15n01v02](#fi15n01v02) | fi15n01 | [fi15](../racks/fi15.md#fi15n01) | 16 |  |  |  |
+| [fi15n02v02](#fi15n02v02) | fi15n02 | [fi15](../racks/fi15.md#fi15n02) | 17 |  |  |  |
 
 Datenbanken: [PAYTST](#db-paytst)
 
@@ -70,6 +89,22 @@ Datenbanken: [PAYTST](#db-paytst)
 | <a id="fi15n01"></a>**fi15n01** | DB Server | X11M Database Server | [fi15](../racks/fi15.md#fi15n01) | 16 | 10.10.4.11 | 10.10.4.21 | 2× AMD EPYC 9J25, 192 Kerne | 1536 GB | 2× 3,84 TB NVMe | AK1104D01 |
 | <a id="fi15n02"></a>**fi15n02** | DB Server | X11M Database Server | [fi15](../racks/fi15.md#fi15n02) | 17 | 10.10.4.12 | 10.10.4.22 | 2× AMD EPYC 9J25, 192 Kerne | 1536 GB | 2× 3,84 TB NVMe | AK1104D02 |
 | <a id="fi15n03"></a>**fi15n03** | DB Server | X11M Database Server | [fi15](../racks/fi15.md#fi15n03) | 18 | 10.10.4.13 | 10.10.4.23 | 2× AMD EPYC 9J25, 192 Kerne | 1536 GB | 2× 3,84 TB NVMe | AK1104D03 |
+
+- **fi15n01**: [fi15n01v01](#fi15n01v01), [fi15n01v02](#fi15n01v02)
+- **fi15n02**: [fi15n02v01](#fi15n02v01), [fi15n02v02](#fi15n02v02)
+- **fi15n03**: [fi15n03v01](#fi15n03v01)
+
+[↑ Seitenanfang](#exa06) · [Rack-Ansicht](../README.md#rack-ansicht) · Rack [fi15](../racks/fi15.md)
+
+## Virtuelle Maschinen (KVM)
+
+| Hostname | Host |
+| --- | --- |
+| <a id="fi15n01v01"></a>**fi15n01v01** | [fi15n01](#fi15n01) ([fi15](../racks/fi15.md#fi15n01)) |
+| <a id="fi15n02v01"></a>**fi15n02v01** | [fi15n02](#fi15n02) ([fi15](../racks/fi15.md#fi15n02)) |
+| <a id="fi15n03v01"></a>**fi15n03v01** | [fi15n03](#fi15n03) ([fi15](../racks/fi15.md#fi15n03)) |
+| <a id="fi15n01v02"></a>**fi15n01v02** | [fi15n01](#fi15n01) ([fi15](../racks/fi15.md#fi15n01)) |
+| <a id="fi15n02v02"></a>**fi15n02v02** | [fi15n02](#fi15n02) ([fi15](../racks/fi15.md#fi15n02)) |
 
 [↑ Seitenanfang](#exa06) · [Rack-Ansicht](../README.md#rack-ansicht) · Rack [fi15](../racks/fi15.md)
 

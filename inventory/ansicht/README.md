@@ -2,11 +2,9 @@
 
 > Automatisch erzeugt aus `daten/` (GitHub Actions). Nicht von Hand bearbeiten: Änderungen gehören in die Dateien unter `daten/`.
 
-> **Hinweise:** keine Rack-Tabelle gefunden (z. B. `daten/manuell_racks.md`)
-
 | Systeme | DB-Server | CPU-Kerne | RAM | VMs | Datenbanken | davon PROD | Daten |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 9 | 26 | 4.064 | 33,8 TB | 0 | 23 | 0 | 442,2 TB |
+| 9 | 26 | 4.064 | 33,8 TB | 9 | 23 | 0 | 442,2 TB |
 
 [Rack-Ansicht](#rack-ansicht) · [Raumplan](#raumplan) · [Systeme](#systeme) · [Datenbanken](#datenbanken) · [Data Guard](#data-guard)
 
@@ -120,12 +118,12 @@ Frontansicht aller Racks je Serverraum. Klick auf ein Rack öffnet seine Seite m
 
 | System | Modell | Rolle | Racks | DB-Server | Cells | VMs | Cluster | Datenbanken |
 | --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: |
-| [EXA01](systeme/EXA01.md) | Oracle Exadata X11M, Quarter Rack HC (KVM) |  | [fi11](racks/fi11.md) | 2 | 3 | 0 | 2 | 3 |
+| [EXA01](systeme/EXA01.md) | Oracle Exadata X11M, Quarter Rack HC (KVM) |  | [fi11](racks/fi11.md) | 2 | 3 | 4 | 2 | 3 |
 | [EXA02](systeme/EXA02.md) | Oracle Exadata X11M, Half Rack HC |  | [fi12](racks/fi12.md) | 4 | 7 | 0 | 1 | 3 |
 | [EXA03](systeme/EXA03.md) | Oracle Exadata X10M, Full Rack HC + ZFS ZS9-2 |  | [fi13](racks/fi13.md) | 8 | 14 | 0 | 1 | 4 |
 | [EXA04](systeme/EXA04.md) | Oracle Exadata X9M-2, Eighth Rack HC |  | [fi21](racks/fi21.md) | 2 | 3 | 0 | 1 | 2 |
 | [EXA05](systeme/EXA05.md) | Oracle Exadata X8M-2, Elastic (2 DB-Server, 5 Storage Cells) |  | [fi22](racks/fi22.md) | 2 | 5 | 0 | 1 | 2 |
-| [EXA06](systeme/EXA06.md) | Oracle Exadata X11M, Elastic EF (3 DB-Server, 3 EF Cells, KVM) |  | [fi15](racks/fi15.md) | 3 | 3 | 0 | 2 | 2 |
+| [EXA06](systeme/EXA06.md) | Oracle Exadata X11M, Elastic EF (3 DB-Server, 3 EF Cells, KVM) |  | [fi15](racks/fi15.md) | 3 | 3 | 5 | 2 | 2 |
 | [EXA07](systeme/EXA07.md) | Oracle Exadata X10M, Quarter Rack HC + ZFS ZS9-2 MR im Rack |  | [fi23](racks/fi23.md) | 2 | 3 | 0 | 1 | 3 |
 | [ODA01](systeme/ODA01.md) | Oracle Database Appliance X11-HA |  | [fi16](racks/fi16.md) | 2 | 0 | 0 | 1 | 3 |
 | [ODA02](systeme/ODA02.md) | Oracle Database Appliance X11-L |  | [fi24](racks/fi24.md) | 1 | 0 | 0 | 1 | 1 |

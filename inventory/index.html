@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Infrastrukturkarte EXA ODA</title>
+<meta name="claude:search" content="GitHub-Version: liest die Tabellen aus Markdown-Dateien im Ordner daten/ des Repositorys. Interaktive Infrastrukturkarte für Oracle Exadata X11M und Oracle Database Appliance X11 mit fiktiven Beispieldaten. Oben stehen die Racks in Frontansicht (42 HE); ein Klick auf ein Gerät zeigt IP-Adressen, CPU, RAM, Cluster, Datenbanken und Links zur weiteren Dokumentation. Darunter Topologie, Datenbanken und Raumplan. Die Grafik liest die Tabellen der Seite wie ein HTML-Makro in Confluence.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: technical reference for the DBA/infra team, dense and exact
+   IDEA a datacenter as-built sheet: the rack front is the entry point, everything else branches from it
+   PICTURE all racks as 42U front elevations side by side, live from the page tables
+   COLOUR white, ink #0b0b10, concrete greys for hardware roles, signal green #00a862 for selection
+   TYPE Space Grotesk 500 + Inter
+   LAYOUT slim ink title band; racks first with sticky details panel right; topology/DB/floor plan below; phone: racks scroll sideways, then details */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c100e);--ink:light-dark(#0b0b10,#e9efeb);--mute:light-dark(#5a6068,#9aa69f);--line:light-dark(#e2e5e9,#26312b);--soft:light-dark(#f5f6f7,#141b17);--acc:#00a862}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.wrap{max-width:1320px;margin:0 auto}
+h1,h2{font-family:'Space Grotesk',Inter,sans-serif;font-weight:500;letter-spacing:-.02em;line-height:1.05;margin:0}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--ink);color:var(--bg);padding-block:20px}
+.top .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:baseline;justify-content:space-between}
+.top h1{font-size:clamp(28px,3.6vw,40px)}
+.top .note{font-size:13px;padding:4px 10px;border-radius:999px;background:var(--acc);color:#fff}
+.top .note.fehler{background:#c62828}
+</style>
+<header class="band top"><div class="wrap">
+  <h1>Infrastrukturkarte EXA und ODA</h1>
+  <span class="note" id="daten-kopf">Daten werden geladen …</span>
+</div></header>
+
+<style id="hwv-css">
+#hwv{--mute:light-dark(#5a6068,#9aa69f);--line:light-dark(#dfe3e7,#2a352f);--soft:light-dark(#f4f5f7,#141b17);--acc:#00a862;--mist:light-dark(#e3f8ec,#0f2b1d);--c1:light-dark(#0b0b10,#dfe7e2);--c1t:light-dark(#fff,#0b0b10);--c2:light-dark(#5b6570,#8d9892);--c2t:light-dark(#fff,#0b0b10);--c3:light-dark(#b3bac2,#46524b);--c3t:light-dark(#0b0b10,#fff);--bgx:light-dark(#fff,#0c100e);font:15px/1.45 Inter,system-ui,sans-serif;color:light-dark(#0b0b10,#e9efeb);max-width:1320px;margin:0 auto}
+#hwv *{box-sizing:border-box;min-width:0}
+#hwv button{font:inherit;color:inherit;background:var(--bgx);border:1px solid var(--line);border-radius:6px;cursor:pointer;text-align:left;min-height:40px}
+#hwv button:focus-visible,#hwv input:focus-visible,#hwv a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+#hwv h3,#hwv h4{margin:0}
+#hwv a{color:inherit;text-decoration-color:var(--acc);text-decoration-thickness:2px;text-underline-offset:3px}
+#hwv .hv-main{display:grid;grid-template-columns:minmax(0,1fr) 340px;grid-template-areas:"r d" "l d";gap:20px 24px;align-items:start}
+#hwv .hv-top{grid-area:r}
+#hwv .hv-low{grid-area:l;container-type:inline-size}
+#hwv .hv-det{grid-area:d;border:1px solid var(--line);border-radius:10px;padding:16px;position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}
+@media(max-width:920px){#hwv .hv-main{grid-template-columns:minmax(0,1fr);grid-template-areas:"r" "d" "l"}#hwv .hv-det{position:static;max-height:none}}
+#hwv .hv-bar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin-bottom:12px}
+#hwv .hv-bar p{margin:0;font-size:14px;color:var(--mute)}
+#hwv .hv-find input{font:16px Inter,system-ui,sans-serif;padding:9px 12px;border:1px solid var(--line);border-radius:6px;width:min(300px,100%);background:var(--bgx);color:inherit}
+#hwv .hv-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+#hwv .hv-racks{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+#hwv .hv-r1{flex:1 0 240px;max-width:320px;scroll-snap-align:start;display:flex;flex-direction:column}
+#hwv .hv-rkh{display:grid;align-content:start;flex:1;width:100%;padding:8px 10px;gap:0}
+#hwv .hv-rkh b{font:500 20px/1.15 'Space Grotesk',Inter,sans-serif}
+#hwv .hv-rkh span{font-size:13px;color:var(--mute)}
+#hwv .hv-svg{width:100%;display:block;margin:8px 0 0}
+#hwv .hv-svg text{font:13px Inter,system-ui,sans-serif;fill:var(--mute)}
+#hwv .hv-svg [data-k]{cursor:pointer}
+#hwv .hv-frame{fill:var(--soft);stroke:var(--mute);stroke-width:1.2}
+#hwv .hv-slot{stroke:var(--line)}
+#hwv .f-free{fill:none;stroke:var(--line);stroke-width:1.2}
+#hwv rect.r-c,#hwv rect.f-our{fill:var(--c1)}
+#hwv rect.r-s{fill:var(--c2)}
+#hwv rect.r-n,#hwv rect.r-p{fill:var(--c3)}
+#hwv text.r-c,#hwv text.f-our{fill:var(--c1t)}
+#hwv text.r-s{fill:var(--c2t)}
+#hwv text.r-n,#hwv text.r-p{fill:var(--c3t)}
+#hwv g.on{outline:none;box-shadow:none}
+#hwv g.on rect{fill:var(--acc)}
+#hwv g.on text{fill:#fff}
+#hwv g.rel rect{stroke:var(--acc);stroke-width:3}
+#hwv .on{outline:2px solid var(--acc);outline-offset:1px;box-shadow:0 0 0 5px var(--mist)}
+#hwv button.rel{border-color:var(--acc)}
+#hwv .dim{opacity:.25}
+#hwv .hv-leg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute);margin-top:10px}
+#hwv .hv-leg i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:6px}
+#hwv .hv-low{border-top:1px solid var(--line);padding-top:18px}
+#hwv .hv-tabs{display:flex;flex-wrap:wrap;gap:6px}
+#hwv .hv-tab{padding:8px 16px;font-weight:500}
+#hwv .hv-tab.on{background:var(--c1);color:var(--c1t);border-color:var(--c1);box-shadow:none;outline:none}
+#hwv .hv-kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:14px 0}
+#hwv .hv-kpi div{background:var(--bgx);padding:10px 14px}
+#hwv .hv-kpi b{display:block;font:500 clamp(20px,2.4vw,26px)/1.1 'Space Grotesk',Inter,sans-serif;white-space:nowrap;font-variant-numeric:tabular-nums}
+#hwv .hv-kpi span{font-size:13px;color:var(--mute)}
+#hwv .hv-sys{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+@container (min-width:720px){#hwv .hv-card.big{grid-column:1/-1}}
+#hwv .hv-card{border:1px solid var(--line);border-radius:10px;padding:16px}
+#hwv .hv-card header{display:flex;flex-wrap:wrap;gap:8px 12px;justify-content:space-between;align-items:flex-start}
+#hwv .hv-card h3{font:500 22px/1.1 'Space Grotesk',Inter,sans-serif;letter-spacing:-.02em}
+#hwv .hv-card header p,#hwv .hv-sub{margin:2px 0 0;color:var(--mute);font-size:14px}
+#hwv .hv-role{margin:6px 0 0;font-size:14px}
+#hwv .hv-lane h4{font:500 13px Inter,sans-serif;color:var(--mute);margin:14px 0 6px}
+#hwv .hv-row{display:flex;flex-wrap:wrap;gap:8px}
+#hwv .hv-clu{border:1px dashed var(--c3);border-radius:8px;padding:10px;display:grid;gap:8px;margin-bottom:8px}
+#hwv .hv-cl{padding:4px 10px;min-height:34px;font-weight:600;justify-self:start;font-family:'Space Grotesk',Inter,sans-serif}
+#hwv .hv-cl span{font:400 13px Inter,sans-serif;color:var(--mute)}
+#hwv .hv-node,#hwv .hv-sm{display:grid;padding:7px 10px;border-left:4px solid var(--c1)}
+#hwv .hv-node.r-s,#hwv .hv-sm.r-s{border-left-color:var(--c2)}
+#hwv .hv-node.r-v,#hwv .hv-sm.r-v{border-left:4px dashed var(--c1)}
+#hwv .hv-node.r-n,#hwv .hv-sm.r-n,#hwv .hv-node.r-p,#hwv .hv-sm.r-p{border-left-color:var(--c3)}
+#hwv .hv-node b,#hwv .hv-sm b{font:600 14px 'Space Grotesk',Inter,sans-serif}
+#hwv .hv-node span,#hwv .hv-sm span{font-size:13px;color:var(--mute);white-space:nowrap}
+#hwv .hv-dbs{display:flex;flex-wrap:wrap;gap:6px}
+#hwv .hv-db{border-radius:999px;padding:4px 12px;min-height:34px;display:inline-flex;gap:6px;align-items:baseline}
+#hwv .hv-db b{font-weight:600;font-size:14px}
+#hwv .hv-db span{font-size:13px;opacity:.8;white-space:nowrap}
+#hwv .e-p{background:var(--c1);color:var(--c1t);border-color:var(--c1)}
+#hwv .e-t{border-color:var(--c2);border-width:2px}
+#hwv .e-d{border-style:dashed;border-color:var(--c2)}
+#hwv .hv-none{font-size:13px;color:var(--mute)}
+#hwv .hv-fab{position:relative;margin:14px 0 0;height:22px;display:flex;align-items:center;justify-content:center}
+#hwv .hv-fab::before{content:"";position:absolute;inset:9px 0;background:repeating-linear-gradient(90deg,var(--c2) 0 8px,transparent 8px 12px)}
+#hwv .hv-fab span{position:relative;background:var(--bgx);padding:0 10px;font-size:13px;color:var(--mute)}
+#hwv .hv-rk{display:inline-flex;gap:6px;align-items:center;padding:4px 10px;min-height:34px;font-weight:500}
+#hwv .hv-rk span{color:var(--mute);font-weight:400;font-size:13px}
+#hwv .hv-rk svg{flex:none}
+#hwv .hv-rooms{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+#hwv .hv-room h4{font:500 18px 'Space Grotesk',Inter,sans-serif;margin-top:12px}
+#hwv .hv-det h3{font:500 24px/1.1 'Space Grotesk',Inter,sans-serif;letter-spacing:-.02em;overflow-wrap:anywhere}
+#hwv .hv-det h4{font:500 13px Inter,sans-serif;color:var(--mute);margin:16px 0 6px}
+#hwv .hv-dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 12px;font-size:14px;margin:12px 0 0}
+#hwv .hv-dl dt{color:var(--mute)}
+#hwv .hv-dl dd{margin:0;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+#hwv .hv-docs{display:grid;gap:6px;font-size:14px}
+#hwv .hv-loc{padding:12px;background:var(--soft);border-radius:8px;margin-top:16px;font-size:14px}
+#hwv .hv-loc p{margin:0 0 10px}
+#hwv .hv-go{background:var(--c1);color:var(--c1t);border-color:var(--c1);padding:8px 14px;font-weight:600}
+#hwv .hv-dbc{border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:14px}
+#hwv .hv-dbc header{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
+#hwv .hv-stack{display:flex;gap:2px;height:36px;margin:12px 0;background:var(--soft);border-radius:6px;overflow:hidden}
+#hwv .hv-seg{border:0;border-radius:0;min-height:0;padding:0 8px;font-size:13px;white-space:nowrap;overflow:hidden;flex:none}
+#hwv .hv-seg.on{outline-offset:-3px;box-shadow:none}
+#hwv .hv-dbgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+#hwv .hv-dbx{display:grid;padding:8px 12px;border-radius:8px}
+#hwv .hv-dbx b{font:600 16px 'Space Grotesk',Inter,sans-serif}
+#hwv .hv-dbx span{font-size:13px;opacity:.85}
+#hwv .hv-empty{padding:24px;border:1px dashed var(--line);border-radius:10px;color:var(--mute)}
+.hv-back{display:inline-flex;align-items:center;gap:6px;margin:12px 0 4px;padding:8px 14px;min-height:40px;font:500 14px Inter,system-ui,sans-serif;color:inherit;background:transparent;border:1px solid currentColor;border-radius:6px;cursor:pointer}
+.hv-back:hover{background:color-mix(in srgb,#00a862 14%,transparent)}
+.hv-back:focus-visible{outline:2px solid #00a862;outline-offset:2px}
+#hwv .hv-hint{font-size:13px;color:var(--mute);margin:12px 0 0}
+</style>
+<section class="band" style="padding-top:20px;padding-bottom:8px"><div id="hwv"></div></section>
+
+<style>
+.src{border-top:1px solid var(--line);background:var(--soft)}
+.src h2{font-size:clamp(28px,3.4vw,36px)}
+.src h3{font:500 24px 'Space Grotesk',Inter,sans-serif;margin:36px 0 4px;padding-top:12px;border-top:2px solid var(--ink)}
+.src h4{font:600 16px Inter,sans-serif;margin:20px 0 6px}
+.src h4 span{font:400 14px ui-monospace,monospace;color:var(--mute);margin-left:8px}
+.src code{font-size:14px;background:var(--bg);padding:1px 5px;border-radius:4px}
+.src p{max-width:72ch}
+.src table{border-collapse:collapse;font-size:14px;background:var(--bg);width:100%}
+.src th,.src td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top;white-space:nowrap}
+.src th{background:color-mix(in srgb,var(--ink) 7%,var(--bg));font-weight:600}
+.src a{color:inherit;text-decoration-color:var(--acc)}
+.srcbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.btn{font:600 15px Inter,sans-serif;padding:10px 16px;min-height:44px;border-radius:6px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+.btn.dark{background:var(--ink);color:var(--bg)}
+.flash{font-size:14px;color:var(--acc);font-weight:600}
+.src .datei{font:400 13px ui-monospace,monospace;color:var(--mute);margin-left:8px}
+.src .bearb{font:500 13px Inter,sans-serif;margin-left:10px;color:var(--ink)}
+.src .notiz{font-size:14px;color:var(--mute);margin:0 0 6px}
+.src .fehlt{font-size:14px;padding:10px 12px;border:1px dashed var(--line);border-radius:6px;color:var(--mute);background:var(--bg)}
+</style>
+<section class="band src" id="daten"><div class="wrap">
+  <h2>Daten</h2>
+  <p>Die Tabellen stammen aus den Markdown-Dateien im Ordner <code>daten/</code> des Repositorys: je System vier Dateien aus den Inventarskripten (<code>-f md</code>), dazu die manuell gepflegten Dateien in <code>daten/manuell/</code>. Zum Aktualisieren die Skriptausgabe in die jeweilige Datei einfügen und committen.</p>
+  <div class="srcbar"><button class="btn" id="daten-neu" type="button">Neu laden</button><span class="flash" id="daten-status" aria-live="polite"></span></div>
+  <div id="daten-inhalt"></div>
+</div></section>
+
+
+
+
+<script id="hwv-js">
+{
+const boot=()=>{
+const root=document.getElementById('hwv'); if(!root)return;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>String(s||'').replace(/\s+/g,' ').trim();
+const blank=v=>!v||/^[–—-]$/.test(v);
+const ROLE={'DB Server':'c','ODA Node':'c','KVM Guest':'v','Storage Cell':'s','Storage Shelf':'s','ZFS Controller':'s','Disk Shelf':'s','RoCE Switch':'n','Mgmt Switch':'n','PDU':'p'};
+const role=t=>ROLE[t]||'n';
+const num=s=>{const m=String(s||'').replace(/\s/g,'').replace(',','.').match(/\d+(\.\d+)?/);return m?parseFloat(m[0]):0};
+const cores=s=>{const m=String(s||'').match(/(\d+)\s*(Kerne|Cores)/i);return m?+m[1]:0};
+const gb=s=>/TB/i.test(s)?num(s)*1024:num(s);
+const tb=s=>/GB/i.test(s)?num(s)/1024:num(s);
+const range=s=>{const m=String(s||'').match(/^(\d+)(?:\s*[-–]\s*(\d+))?$/);if(!m)return null;const a=+m[1],b=+(m[2]||m[1]);return{a:Math.min(a,b),b:Math.max(a,b)}};
+const list=s=>blank(s)?[]:String(s).split(/[,;]\s*/).map(norm).filter(Boolean);
+const fmt=n=>n.toLocaleString('de-DE',{maximumFractionDigits:1});
+const envK=d=>/^PROD/i.test(d.Umgebung)?'p':/^TEST/i.test(d.Umgebung)?'t':'d';
+const heTxt=g=>g?(g.a===g.b?'HE '+g.a:'HE '+g.a+'–'+g.b):'';
+const RK='<svg width="12" height="16" viewBox="0 0 12 16" aria-hidden="true"><rect x=".5" y=".5" width="11" height="15" rx="1" fill="none" stroke="currentColor"/><path d="M3 4h6M3 7h6M3 10h6" stroke="currentColor"/></svg>';
+let D={racks:[],sys:[],comps:[],clus:[],dbs:[]};
+const st={view:'topo',sel:null,q:'',room:null};
+
+function kindOf(head){
+  const has=(...k)=>k.every(x=>head.includes(x));
+  return has('Hostname')?'comps':has('DB Unique Name')?'dbs':has('Cluster','Knoten')?'clus':has('Rack','Serverraum')?'racks':has('System')?'sys':null;
+}
+// Unter der letzten erkannten Tabelle jedes Abschnitts (Überschrift h1–h3) einen Rücksprung einfügen
+function backLinks(){
+  document.querySelectorAll('.hv-back[data-auto]').forEach(b=>b.remove());
+  let head=null;const last=new Map();
+  for(const el of document.querySelectorAll('h1,h2,h3,table')){
+    if(root.contains(el))continue;
+    if(el.tagName!=='TABLE'){head=el;continue}
+    const r=el.rows[0];if(!r||!kindOf([...r.cells].map(c=>norm(c.textContent))))continue;
+    last.set(head,el);
+  }
+  for(const t of last.values()){
+    const w=t.closest('.scroll,.table-wrap')||t,b=document.createElement('button');
+    b.type='button';b.className='hv-back';b.dataset.auto='1';b.textContent='↑ Zurück zur Rack-Ansicht';w.after(b);
+  }
+}
+document.addEventListener('click',e=>{if(e.target.closest('.hv-back')){e.preventDefault();root.scrollIntoView({behavior:'smooth',block:'start'})}});
+function read(){
+  // Alle Tabellen der Seite lesen; gleiche Art wird über den Schlüssel zusammengeführt
+  const out={racks:[],sys:[],comps:[],clus:[],dbs:[]},idx={racks:{},sys:{},comps:{},clus:{},dbs:{}};
+  const KEY={racks:'Rack',sys:'System',comps:'Hostname',clus:'Cluster',dbs:'DB Unique Name'};
+  for(const t of document.querySelectorAll('table')){
+    if(root.contains(t))continue;
+    const rows=[...t.rows]; if(rows.length<2)continue;
+    const head=[...rows[0].cells].map(c=>norm(c.textContent));
+    const kind=kindOf(head);
+    if(!kind)continue;
+    const K=KEY[kind];
+    for(const r of rows.slice(1)){
+      const v={},l={};
+      head.forEach((h,i)=>{const c=r.cells[i];v[h]=norm(c?.textContent);const a=c&&[...c.querySelectorAll('a[href]')].filter(x=>/^https?:/i.test(x.href));if(a&&a.length)l[h]=a.map(x=>({u:x.href,t:norm(x.textContent)||x.href}))});
+      if(!v[K]||blank(v[K]))continue;
+      const id=v[K].toUpperCase();let o=idx[kind][id];
+      if(!o){o={_f:[],_l:{}};idx[kind][id]=o;out[kind].push(o)}
+      head.forEach(h=>{if(!o._f.includes(h))o._f.push(h);if(v[h])o[h]=v[h];else if(!(h in o))o[h]='';if(l[h])o._l[h]=l[h]});
+    }
+  }
+  return out;
+}
+const by=(a,k,v)=>a.find(o=>o[k]===v);
+const S=o=>esc(o._f.map(h=>o[h]).join(' ').toLowerCase());
+const cluOf=h=>D.clus.find(c=>list(c.Knoten).includes(h));
+const dbsOf=c=>c?D.dbs.filter(d=>d.Cluster===c.Cluster):[];
+const compsIn=r=>D.comps.filter(c=>c.Rack===r);
+const nodesOf=c=>list(c.Knoten).map(h=>by(D.comps,'Hostname',h)).filter(Boolean);
+// VM -> physischer Host (KVM); physische Geräte -> sie selbst
+const phys=c=>c&&!blank(c.Host)?(by(D.comps,'Hostname',c.Host)||c):c;
+const vmsOf=h=>D.comps.filter(c=>c.Host===h);
+const ortTxt=n=>!blank(n.Host)?'auf '+n.Host:heTxt(range(n.HE));
+const usedHE=r=>compsIn(r).reduce((a,c)=>{const g=range(c.HE);return a+(g&&g.a>0?g.b-g.a+1:0)},0);
+
+root.innerHTML=`<div class="hv-main">
+<div class="hv-top"><div class="hv-bar"><p>Rack-Frontansicht. Ein Klick auf ein Gerät öffnet Parameter und weiterführende Dokumentation.</p><label class="hv-find"><span class="hv-sr">Suchen</span><input id="hv-q" type="search" placeholder="Host, IP, DB oder Rack suchen" autocomplete="off"></label></div><div class="hv-racks" id="hv-racks"></div>
+<div class="hv-leg"><span><i style="background:var(--c1)"></i>DB-Server, ODA-Knoten</span><span><i style="background:var(--c2)"></i>Storage</span><span><i style="background:var(--c3)"></i>Netzwerk, PDU</span><span><i style="border:2px dashed var(--c1)"></i>VM (KVM), Host hervorgehoben</span><span><i style="background:var(--acc)"></i>Auswahl</span><span><i style="border:2px solid var(--acc)"></i>zugehörig</span></div></div>
+<aside class="hv-det" id="hv-det" aria-live="polite"></aside>
+<div class="hv-low"><div class="hv-tabs">${[['topo','Topologie'],['db','Datenbanken'],['room','Raumplan']].map(([k,l])=>`<button type="button" class="hv-tab" data-view="${k}">${l}</button>`).join('')}</div><div class="hv-kpi" id="hv-kpi"></div><div id="hv-stage"></div><button type="button" class="hv-back">↑ Zurück zur Rack-Ansicht</button></div>
+</div>`;
+const stage=root.querySelector('#hv-stage'),det=root.querySelector('#hv-det'),kpiEl=root.querySelector('#hv-kpi'),rackEl=root.querySelector('#hv-racks'),low=root.querySelector('.hv-low');
+
+function kpi(){
+  const cmp=D.comps.filter(c=>role(c.Typ)==='c');
+  const ram=cmp.reduce((a,c)=>a+gb(c.RAM),0),cr=cmp.reduce((a,c)=>a+cores(c.CPU),0);
+  const data=D.dbs.reduce((a,d)=>a+tb(d['Größe']),0),prod=D.dbs.filter(d=>envK(d)==='p').length;
+  const it=[[D.sys.length,'Systeme'],[cmp.length,'DB-Server'],[fmt(cr),'CPU-Kerne'],[fmt(ram/1024)+' TB','RAM in Servern'],...(D.comps.some(c=>role(c.Typ)==='v')?[[D.comps.filter(c=>role(c.Typ)==='v').length,'VMs (KVM)']]:[]),[D.dbs.length,`Datenbanken, davon ${prod} PROD`],[fmt(data)+' TB','Daten in Datenbanken']];
+  kpiEl.innerHTML=it.map(([v,l])=>`<div><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join('');
+}
+const node=c=>{const k=cores(c.CPU);const l2=[k?k+' Kerne':(/vCPU/i.test(c.CPU)?c.CPU:''),c.RAM].filter(v=>!blank(v));return `<button type="button" class="hv-node r-${role(c.Typ)}" data-k="comp" data-id="${esc(c.Hostname)}" data-s="${S(c)}"><b>${esc(c.Hostname)}</b><span>${blank(c.Host)?esc(c.Typ):'VM auf '+esc(c.Host)}${blank(c['Client IP'])?'':' · '+esc(c['Client IP'])}</span>${l2.length?`<span>${l2.map(esc).join(' · ')}</span>`:''}</button>`};
+const small=c=>`<button type="button" class="hv-sm r-${role(c.Typ)}" data-k="comp" data-id="${esc(c.Hostname)}" data-s="${S(c)}"><b>${esc(c.Hostname)}</b><span>${esc(c.Typ)}</span></button>`;
+const pill=d=>`<button type="button" class="hv-db e-${envK(d)}" data-k="db" data-id="${esc(d['DB Unique Name'])}" data-s="${S(d)}"><b>${esc(d['DB Name'])}</b><span>${esc(d.Version)} · ${esc(d.Typ)}${/standby/i.test((d['Data Guard']||'')+' '+(d.Rolle||''))?' · Standby':''}</span></button>`;
+const rkBtn=(r,extra)=>`<button type="button" class="hv-rk" data-k="rack" data-id="${esc(r)}" data-s="${esc(String(r).toLowerCase())}">${RK}${esc(r)}${extra?`<span>${esc(extra)}</span>`:''}</button>`;
+const empty=t=>`<div class="hv-empty">${t}</div>`;
+
+function racks(){
+  if(!D.racks.length){rackEl.innerHTML=empty(document.documentElement.dataset.hwvLaden?'Daten werden geladen …':'Keine Tabelle „Racks“ (Spalten Rack, Serverraum) gefunden – Datei daten/manuell/racks.md prüfen.');return}
+  rackEl.innerHTML=D.racks.map(r=>`<div class="hv-r1" data-rk="${esc(r.Rack)}"><button type="button" class="hv-rkh" data-k="rack" data-id="${esc(r.Rack)}" data-s="${S(r)}"><b>${esc(r.Rack)}</b><span>${esc(r.Serverraum)} · Reihe ${esc(r.Reihe)}, Pos. ${esc(r.Position)}</span><span>${esc(r.Beschreibung)} · ${usedHE(r.Rack)}/${esc(r['Höhe (HE)']||42)} HE belegt</span></button><svg class="hv-svg" data-rack="${esc(r.Rack)}" role="img" aria-label="Frontansicht ${esc(r.Rack)}"></svg></div>`).join('');
+}
+function drawRack(svg,name){
+  const rk=by(D.racks,'Rack',name),U=+(rk&&rk['Höhe (HE)'])||42,cs=compsIn(name);
+  const uh=18,x0=28,top=4,W=svg.clientWidth||260,rw=W-x0-2;
+  svg.setAttribute('height',top*2+U*uh);
+  let o=`<rect class="hv-frame" x="${x0}" y="${top}" width="${rw}" height="${U*uh}" rx="3"/>`;
+  for(let u=1;u<=U;u++){const y=top+(U-u)*uh;o+=`<line class="hv-slot" x1="${x0+1}" x2="${x0+rw-1}" y1="${y+uh}" y2="${y+uh}"/>`;if(u===1||u%5===0)o+=`<text x="${x0-5}" y="${y+uh-4}" text-anchor="end">${u}</text>`}
+  const pd=cs.filter(c=>role(c.Typ)==='p'),pw=8,xi=x0+(pd.length?pw+5:4),wi=rw-2*(xi-x0);
+  pd.forEach((c,i)=>{const x=i%2?x0+rw-pw-2:x0+2;o+=`<g data-k="comp" data-id="${esc(c.Hostname)}" data-s="${S(c)}"><title>${esc(c.Hostname+' · '+c.Modell)}</title><rect class="r-p" x="${x}" y="${top+2}" width="${pw}" height="${U*uh-4}" rx="1"/></g>`});
+  cs.forEach(c=>{const g=range(c.HE);if(!g||g.a<1)return;const y=top+(U-g.b)*uh,h=(g.b-g.a+1)*uh,r=role(c.Typ);
+    const t=h>=36?`<text class="r-${r}" x="8" y="${h/2-3}" font-weight="600">${esc(c.Hostname)}</text><text class="r-${r}" x="8" y="${h/2+13}">${esc(c.Typ)}</text>`:`<text class="r-${r}" x="8" y="${h/2+5}" font-weight="600">${esc(c.Hostname)}</text>`;
+    o+=`<g data-k="comp" data-id="${esc(c.Hostname)}" data-s="${S(c)}"><title>${esc(c.Hostname+' · '+c.Modell+' · '+heTxt(g))}</title><rect class="r-${r}" x="${xi}" y="${y+1}" width="${wi}" height="${h-2}" rx="2"/><svg x="${xi}" y="${y}" width="${Math.max(wi-4,0)}" height="${h}" overflow="hidden">${t}</svg></g>`});
+  svg.innerHTML=o;
+}
+function topo(){
+  const names=[...new Set([...D.sys.map(s=>s.System),...D.comps.map(c=>c.System)])].filter(Boolean);
+  if(!names.length)return empty('Keine Tabellen „Systeme“ oder „Komponenten“ auf dieser Seite gefunden.');
+  return `<div class="hv-sys">${names.map(n=>{
+    const s=by(D.sys,'System',n)||{},cs=D.comps.filter(c=>c.System===n);
+    const rks=[...new Set(cs.map(c=>c.Rack).filter(x=>!blank(x)))];
+    const cmp=cs.filter(c=>role(c.Typ)==='c'),sto=cs.filter(c=>role(c.Typ)==='s'),net=cs.filter(c=>'np'.includes(role(c.Typ)));
+    const cl=D.clus.filter(c=>c.System===n),inC=new Set(cl.flatMap(c=>list(c.Knoten)));
+    const fab=cs.some(c=>c.Typ==='RoCE Switch')?'RoCE 100 Gb/s':sto.length?'SAS':'';
+    return `<article class="hv-card${cmp.length+sto.length>=5?' big':''}"><header><div><h3>${esc(n)}</h3><p>${esc(s.Modell||'')}</p></div><div class="hv-row">${rks.map(r=>rkBtn(r)).join('')}</div></header>${s.Rolle?`<p class="hv-role">${esc(s.Rolle)}</p>`:''}
+    <div class="hv-lane"><h4>Server, Cluster und Datenbanken</h4>${cl.map(c=>`<div class="hv-clu"><button type="button" class="hv-cl" data-k="clu" data-id="${esc(c.Cluster)}" data-s="${S(c)}">${esc(c.Cluster)} <span>GI ${esc(c['Grid Infrastructure'])}</span></button><div class="hv-row">${nodesOf(c).map(node).join('')}</div><div class="hv-dbs">${dbsOf(c).map(pill).join('')||'<span class="hv-none">keine Datenbanken</span>'}</div></div>`).join('')}${(()=>{const lo=cmp.filter(c=>!inC.has(c.Hostname));return lo.length?`<h4>${cs.some(c=>role(c.Typ)==='v')?'KVM-Hosts':'Weitere Server'}</h4><div class="hv-row">${lo.map(node).join('')}</div>`:''})()}</div>
+    ${fab?`<div class="hv-fab"><span>${fab}</span></div>`:''}
+    ${sto.length?`<div class="hv-lane"><h4>Storage</h4><div class="hv-row">${sto.map(node).join('')}</div></div>`:''}
+    ${net.length?`<div class="hv-lane"><h4>Netzwerk und Stromversorgung</h4><div class="hv-row">${net.map(small).join('')}</div></div>`:''}</article>`;
+  }).join('')}</div>`;
+}
+function dbv(){
+  if(!D.dbs.length)return empty('Keine Tabelle „Datenbanken“ (Spalte DB Unique Name) auf dieser Seite gefunden.');
+  const groups=[...D.clus.map(c=>({c,dbs:dbsOf(c)})),{c:null,dbs:D.dbs.filter(d=>!by(D.clus,'Cluster',d.Cluster))}].filter(g=>g.dbs.length);
+  const max=Math.max(...groups.map(g=>g.dbs.reduce((a,d)=>a+tb(d['Größe']),0)),0.1);
+  return `<div class="hv-leg" style="margin:0 0 14px"><span><i style="background:var(--c1)"></i>PROD</span><span><i style="border:2px solid var(--c2)"></i>TEST</span><span><i style="border:1px dashed var(--c2)"></i>DEV</span><span>Balkenlänge = Datenbankgröße</span></div>`+groups.map(({c,dbs})=>{
+    const tot=dbs.reduce((a,d)=>a+tb(d['Größe']),0);
+    return `<section class="hv-dbc"><header>${c?`<button type="button" class="hv-cl" data-k="clu" data-id="${esc(c.Cluster)}" data-s="${S(c)}">${esc(c.Cluster)}</button><span class="hv-sub">${esc(c.System)} · ${list(c.Knoten).length} Knoten · ${fmt(tot)} TB</span>`:`<b>Ohne zugeordneten Cluster</b>`}</header>
+    <div class="hv-stack">${dbs.map(d=>{const w=tb(d['Größe'])/max*100;return `<button type="button" class="hv-seg e-${envK(d)}" style="width:${w.toFixed(2)}%" data-k="db" data-id="${esc(d['DB Unique Name'])}" data-s="${S(d)}" title="${esc(d['DB Unique Name']+' '+d['Größe'])}">${w>=11?esc(d['DB Name']):''}</button>`}).join('')}</div>
+    <div class="hv-dbgrid">${dbs.map(d=>`<button type="button" class="hv-dbx hv-db e-${envK(d)}" data-k="db" data-id="${esc(d['DB Unique Name'])}" data-s="${S(d)}"><b>${esc(d['DB Unique Name'])}</b><span>${esc(d.Typ)} · ${esc(d.Version)} · ${esc(d['Größe'])}</span><span>${esc(d.Umgebung)}${blank(d['Data Guard'])?'':' · '+esc(d['Data Guard'])}</span></button>`).join('')}</div></section>`;
+  }).join('');
+}
+function curRack(){
+  const s=st.sel;if(!s)return null;let n=null;
+  if(s.k==='rack')n=s.id;
+  if(s.k==='comp')n=phys(by(D.comps,'Hostname',s.id))?.Rack;
+  if(s.k==='clu'){const c=by(D.clus,'Cluster',s.id);n=c&&phys(nodesOf(c)[0])?.Rack}
+  if(s.k==='db'){const d=by(D.dbs,'DB Unique Name',s.id),c=d&&by(D.clus,'Cluster',d.Cluster);n=c&&phys(nodesOf(c)[0])?.Rack}
+  return n?by(D.racks,'Rack',n):null;
+}
+function room(){
+  const rooms=[...new Set(D.racks.map(r=>r.Serverraum))].filter(Boolean);
+  if(!rooms.length)return empty('Keine Tabelle „Racks“ (Spalten Rack, Serverraum) gefunden.');
+  const r=curRack();if(r)st.room=r.Serverraum;if(!rooms.includes(st.room))st.room=rooms[0];
+  const inR=D.racks.filter(x=>x.Serverraum===st.room);
+  return `<div class="hv-rooms">${rooms.map(x=>`<button type="button" class="hv-tab${x===st.room?' on':''}" data-room="${esc(x)}">${esc(x)}</button>`).join('')}</div>
+  <div class="hv-room"><h4>Grundriss ${esc(st.room)}</h4><svg id="hv-floor" class="hv-svg" role="img" aria-label="Grundriss Serverraum"></svg><div class="hv-row" style="margin-top:10px">${inR.map(x=>rkBtn(x.Rack,x.Beschreibung)).join('')}</div></div>`;
+}
+function drawFloor(svg){
+  const inR=D.racks.filter(x=>x.Serverraum===st.room),sel=curRack();
+  const maxC=Math.max(67,...inR.map(x=>(x.Reihe||'A').toUpperCase().charCodeAt(0)));
+  const rows=[];for(let c=65;c<=maxC;c++)rows.push(String.fromCharCode(c));
+  const N=Math.max(8,...inR.map(x=>+x.Position||0));
+  const W=svg.clientWidth||600,L=26,cw=Math.min(58,(W-L-4)/N),rh=Math.round(cw*1.5),g=34;
+  svg.setAttribute('height',20+rows.length*rh+(rows.length-1)*g);
+  let o='';
+  rows.forEach((r,i)=>{
+    const y=10+i*(rh+g);
+    o+=`<text x="${L-10}" y="${y+rh/2+5}" text-anchor="end">${r}</text>`;
+    for(let p=1;p<=N;p++){
+      const x=L+(p-1)*cw,rk=inR.find(z=>(z.Reihe||'').toUpperCase()===r&&+z.Position===p),lab=r+String(p).padStart(2,'0');
+      if(rk)o+=`<g data-k="rack" data-id="${esc(rk.Rack)}" data-s="${S(rk)}" class="${sel&&sel.Rack===rk.Rack&&st.sel?.k!=='rack'?'rel':''}"><title>${esc(rk.Rack+' · '+rk.Beschreibung)}</title><rect class="f-our" x="${x+1.5}" y="${y}" width="${cw-3}" height="${rh}" rx="2"/>${cw>=34?`<text class="f-our" x="${x+cw/2}" y="${y+rh/2+5}" text-anchor="middle">${lab}</text>`:''}</g>`;
+      else o+=`<rect class="f-free" x="${x+1.5}" y="${y}" width="${cw-3}" height="${rh}" rx="2"/>${cw>=30?`<text x="${x+cw/2}" y="${y+rh/2+5}" text-anchor="middle" opacity=".55">${p}</text>`:''}`;
+    }
+    if(i<rows.length-1)o+=`<text x="${L+N*cw/2}" y="${y+rh+g/2+5}" text-anchor="middle">${i%2?'Warmgang':'Kaltgang'}</text>`;
+  });
+  svg.innerHTML=o;
+}
+const dl=(o,skip)=>`<dl class="hv-dl">${o._f.filter(h=>!skip.includes(h)&&h!=='Dokumentation'&&!blank(o[h])).map(h=>`<dt>${esc(h)}</dt><dd>${esc(o[h])}</dd>`).join('')}</dl>`;
+const docs=arr=>{const L=[];const seen=new Set();arr.filter(Boolean).forEach(([lab,o])=>(o._l?.Dokumentation||[]).forEach(x=>{if(seen.has(x.u))return;seen.add(x.u);L.push(`<div><a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.t)}</a> <span class="hv-none">· ${esc(lab)}</span></div>`)}));
+  return `<h4>Weiterführende Dokumentation</h4><div class="hv-docs">${L.join('')||'<span class="hv-none">Noch keine Links.</span>'}</div>`};
+const loc=(name,ut)=>{const rk=by(D.racks,'Rack',name);if(!rk)return '';return `<div class="hv-loc"><p><b>${esc(name)}</b> · ${esc(rk.Serverraum)}, Reihe ${esc(rk.Reihe)}, Position ${esc(rk.Position)}${ut?' · '+esc(ut):''}</p><button type="button" class="hv-go" data-go="room">Im Raumplan zeigen</button></div>`};
+function detail(){
+  const s=st.sel;let h='';
+  if(s?.k==='comp'){const c=by(D.comps,'Hostname',s.id);if(c){const cl=cluOf(c.Hostname),sy=by(D.sys,'System',c.System),ph=phys(c),rk=by(D.racks,'Rack',ph.Rack),vm=vmsOf(c.Hostname);
+    h=`<h3>${esc(c.Hostname)}</h3><p class="hv-sub">${esc(c.Typ)} · ${esc(c.System)}</p>${loc(ph.Rack,ph!==c?'auf '+ph.Hostname+', '+heTxt(range(ph.HE)):(heTxt(range(c.HE))||c.HE))}${dl(c,['Hostname'])}${ph!==c?`<h4>Host</h4><div class="hv-row">${small(ph)}</div>`:''}${vm.length?`<h4>Virtuelle Maschinen</h4><div class="hv-row">${vm.map(small).join('')}</div>`:''}${cl?`<h4>Cluster und Datenbanken</h4><div class="hv-dbs"><button type="button" class="hv-cl" data-k="clu" data-id="${esc(cl.Cluster)}">${esc(cl.Cluster)}</button>${dbsOf(cl).map(pill).join('')}</div>`:''}${docs([['Gerät',c],sy&&['System '+sy.System,sy],rk&&['Rack',rk]])}`}}
+  if(s?.k==='db'){const d=by(D.dbs,'DB Unique Name',s.id);if(d){const cl=by(D.clus,'Cluster',d.Cluster),ns=cl?nodesOf(cl):[],pr=D.dbs.filter(x=>x['DB Name']===d['DB Name']&&x!==d);
+    h=`<h3>${esc(d['DB Unique Name'])}</h3><p class="hv-sub">${esc(d.Typ)} · ${esc(d.Version)} · ${esc(d.Umgebung)}</p>${ns[0]?loc(phys(ns[0]).Rack,ns.map(n=>n.Hostname+' '+ortTxt(n)).join(', ')):''}${dl(d,['DB Unique Name'])}${pr.length?`<h4>Verbunden (Data Guard)</h4><div class="hv-dbs">${pr.map(pill).join('')}</div>`:''}${cl?`<h4>Läuft auf</h4><div class="hv-row"><button type="button" class="hv-cl" data-k="clu" data-id="${esc(cl.Cluster)}">${esc(cl.Cluster)}</button>${ns.map(small).join('')}</div>`:''}${docs([['Datenbank',d]])}`}}
+  if(s?.k==='clu'){const c=by(D.clus,'Cluster',s.id);if(c){const ns=nodesOf(c),sy=by(D.sys,'System',c.System);
+    h=`<h3>${esc(c.Cluster)}</h3><p class="hv-sub">Cluster · ${esc(c.System)}</p>${ns[0]?loc(phys(ns[0]).Rack):''}${dl(c,['Cluster'])}<h4>Knoten</h4><div class="hv-row">${ns.map(small).join('')}</div><h4>Datenbanken</h4><div class="hv-dbs">${dbsOf(c).map(pill).join('')||'<span class="hv-none">keine</span>'}</div>${docs([sy&&['System '+sy.System,sy]])}`}}
+  if(s?.k==='rack'){const r=by(D.racks,'Rack',s.id);if(r){
+    h=`<h3>${esc(r.Rack)}</h3><p class="hv-sub">Rack · ${esc(r.Serverraum)}</p>${loc(r.Rack,usedHE(r.Rack)+'/'+(r['Höhe (HE)']||42)+' HE belegt')}${dl(r,['Rack'])}<h4>Inhalt</h4><div class="hv-row">${compsIn(r.Rack).map(small).join('')||'<span class="hv-none">keine Komponenten</span>'}</div>${docs([['Rack',r]])}`}}
+  if(!h){st.sel=null;h=`<h3>Details</h3><p class="hv-sub">Klicken Sie im Rack auf ein Gerät oder unten auf einen Cluster bzw. eine Datenbank. Hier erscheinen Parameter, Standort und Links zur weiterführenden Dokumentation.</p><p class="hv-sub">Die Suche findet auch IP-Adressen, z. B. 10.20.1.12; Enter öffnet den ersten Treffer.</p>`}
+  det.innerHTML=h;
+}
+function relSet(){
+  const r=new Set(),s=st.sel;if(!s)return r;const add=(k,id)=>id&&r.add(k+'|'+id);
+  const nd=n=>{add('comp',n.Hostname);const p=phys(n);add('comp',p.Hostname);add('rack',p.Rack)};
+  const cl=c=>{if(!c)return;add('clu',c.Cluster);nodesOf(c).forEach(nd);dbsOf(c).forEach(d=>add('db',d['DB Unique Name']))};
+  if(s.k==='comp'){const me=by(D.comps,'Hostname',s.id);[me,...vmsOf(s.id)].filter(Boolean).forEach(v=>{if(v!==me)add('comp',v.Hostname);const c=cluOf(v.Hostname);if(c){add('clu',c.Cluster);dbsOf(c).forEach(d=>add('db',d['DB Unique Name']))}});const p=phys(me);if(p){if(p!==me)add('comp',p.Hostname);add('rack',p.Rack)}}
+  if(s.k==='db'){const d=by(D.dbs,'DB Unique Name',s.id);if(d){cl(by(D.clus,'Cluster',d.Cluster));D.dbs.filter(x=>x['DB Name']===d['DB Name']).forEach(x=>{add('db',x['DB Unique Name']);const c2=by(D.clus,'Cluster',x.Cluster);c2&&nodesOf(c2).forEach(nd)})}}
+  if(s.k==='clu')cl(by(D.clus,'Cluster',s.id));
+  if(s.k==='rack')compsIn(s.id).forEach(c=>add('comp',c.Hostname));
+  return r;
+}
+function mark(){
+  const rel=relSet(),s=st.sel;
+  root.querySelectorAll('[data-k]').forEach(el=>{const k=el.dataset.k,id=el.dataset.id,on=!!s&&s.k===k&&s.id===id;
+    el.classList.toggle('on',on);el.classList.toggle('rel',!on&&rel.has(k+'|'+id));
+    const t=el.dataset.s;el.classList.toggle('dim',!!st.q&&t!==undefined&&!t.includes(st.q))});
+}
+function draw(){
+  root.querySelectorAll('svg[data-rack]').forEach(s=>drawRack(s,s.dataset.rack));
+  const f=root.querySelector('#hv-floor');f&&drawFloor(f);
+  mark();
+}
+function lower(){
+  root.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('on',b.dataset.view===st.view));
+  stage.innerHTML=st.view==='room'?room():st.view==='db'?dbv():topo();
+}
+function render(){D=read();racks();kpi();lower();detail();draw();backLinks()}
+function focusRack(){const r=curRack();if(!r)return;const el=rackEl.querySelector(`[data-rk="${CSS.escape(r.Rack)}"]`);if(el&&rackEl.scrollWidth>rackEl.clientWidth)rackEl.scrollTo({left:el.offsetLeft-rackEl.offsetLeft,behavior:'smooth'})}
+root.addEventListener('click',e=>{
+  if(e.target.closest('a'))return;
+  const v=e.target.closest('[data-view]');if(v){st.view=v.dataset.view;lower();draw();return}
+  const rm=e.target.closest('[data-room]');if(rm){st.room=rm.dataset.room;const f=D.racks.find(x=>x.Serverraum===st.room);st.sel=f?{k:'rack',id:f.Rack}:null;render();return}
+  if(e.target.closest('[data-go]')){st.view='room';render();low.scrollIntoView({behavior:'smooth',block:'start'});return}
+  const it=e.target.closest('[data-k]');if(it){st.sel={k:it.dataset.k,id:it.dataset.id};render();focusRack();
+    if(window.innerWidth<=920&&!det.contains(it))det.scrollIntoView({behavior:'smooth',block:'start'})}
+});
+const q=root.querySelector('#hv-q');
+q.addEventListener('input',()=>{st.q=q.value.trim().toLowerCase();mark()});
+q.addEventListener('keydown',e=>{if(e.key!=='Enter')return;const h=[...root.querySelectorAll('[data-s]')].find(el=>!el.classList.contains('dim')&&!det.contains(el));if(h){st.sel={k:h.dataset.k,id:h.dataset.id};render();focusRack()}});
+let lastW=0;const hvRO=new ResizeObserver(()=>{const w=root.clientWidth;if(w!==lastW){lastW=w;draw()}});hvRO.observe(root);
+window.hwvNeu=()=>{st.sel=null;render()};
+render();
+
+};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
+}
+</script>
+<script>
+{
+// ---------------------------------------------------------------------------
+// Lädt die Markdown-Tabellen aus daten/ und stellt sie als HTML-Tabellen dar.
+// Die Grafik oben liest anschließend diese Tabellen (wie zuvor in Confluence).
+// ---------------------------------------------------------------------------
+const REPO_URL='';     // z. B. 'https://github.com/benutzer/dba-inventory'; leer = aus der Pages-Adresse ableiten
+const ZWEIG='main';    // Branch für die Links „bearbeiten“
+const TAB=[['systeme','System'],['komponenten','Komponenten'],['vms','Virtuelle Maschinen (KVM)',true],['cluster','Cluster'],['datenbanken','Datenbanken']];  // true = optional
+const MAN=[['racks','Racks'],['systeme','Systeme – Rolle und Dokumentation'],['komponenten','Komponenten – Standort und Ergänzungen'],['datenbanken','Datenbanken – Betrieb']];
+const box=document.getElementById('daten-inhalt'),stat=document.getElementById('daten-status'),kopf=document.getElementById('daten-kopf');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const repo=REPO_URL||(()=>{const m=location.hostname.match(/^([^.]+)\.github\.io$/i);if(!m)return '';const r=location.pathname.split('/').filter(Boolean)[0];return `https://github.com/${m[1]}/${r&&!/\.html?$/.test(r)?r:m[1]+'.github.io'}`})();
+document.documentElement.dataset.hwvLaden='1';
+
+// Markdown-Tabellenzeile in Zellen zerlegen (\| = Pipe im Text)
+function zellen(l){
+  l=l.trim().replace(/^\|/,'');if(/[^\\]\|\s*$/.test(l)||/^\|\s*$/.test(l))l=l.replace(/\|\s*$/,'');
+  const z=[];let c='';
+  for(let i=0;i<l.length;i++){const ch=l[i];if(ch==='\\'&&l[i+1]==='|'){c+='|';i++;continue}if(ch==='|'){z.push(c.trim());c='';continue}c+=ch}
+  z.push(c.trim());return z;
+}
+// Alle Tabellen einer Markdown-Datei; Text außerhalb der Tabellen wird als Notiz angezeigt
+function lesen(text){
+  const tab=[],notiz=[];let cur=null;
+  for(const raw of text.split(/\r?\n/)){
+    const l=raw.trim();
+    if(l.startsWith('|')){
+      const z=zellen(l);
+      if(z.length&&z.every(x=>/^:?-{3,}:?$/.test(x)))continue;
+      if(!cur){cur={kopf:z,zeilen:[]};tab.push(cur)}else cur.zeilen.push(z);
+    }else{cur=null;const t=l.replace(/^(#+|>|<!--|-->)\s*/,'').replace(/\s*-->$/,'');if(t)notiz.push(t)}
+  }
+  return {tab,notiz};
+}
+// Zelleninhalt: Text sicher einsetzen, Markdown-Links [Text](https://…) als Link
+const zelle=s=>esc(s).replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>').replace(/\*\*([^*]+)\*\*/g,'$1').replace(/`([^`]+)`/g,'$1');
+const tabelle=t=>`<div class="scroll"><table><tr>${t.kopf.map(k=>`<th>${zelle(k)}</th>`).join('')}</tr>${t.zeilen.map(r=>`<tr>${t.kopf.map((_,i)=>`<td>${zelle(r[i]||'')}</td>`).join('')}</tr>`).join('')}</table></div>`;
+
+async function holen(pfad){
+  try{const r=await fetch(pfad,{cache:'no-store'});if(!r.ok)return {fehler:r.status===404?'Datei fehlt':'HTTP '+r.status};return {text:await r.text()}}
+  catch(e){return {fehler:'nicht ladbar'}}
+}
+function block(titel,pfad,erg){
+  const ed=repo?` <a class="bearb" href="${esc(repo)}/edit/${esc(ZWEIG)}/${esc(pfad)}" target="_blank" rel="noopener">bearbeiten</a>`:'';
+  let o=`<h4>${esc(titel)}<span class="datei">${esc(pfad)}</span>${ed}</h4>`;
+  if(erg.fehler)return o+`<div class="fehlt">${esc(erg.fehler)}: ${esc(pfad)}</div>`;
+  const {tab,notiz}=lesen(erg.text);
+  if(notiz.length)o+=`<p class="notiz">${notiz.map(zelle).join('<br>')}</p>`;
+  return o+(tab.length?tab.map(tabelle).join(''):`<div class="fehlt">Keine Tabelle in ${esc(pfad)}</div>`);
+}
+async function laden(){
+  stat.textContent='Lade …';
+  if(location.protocol==='file:'){
+    box.innerHTML=`<div class="fehlt">Die Seite wurde direkt als Datei geöffnet; so kann der Browser die Dateien aus daten/ nicht laden. Im Repository-Ordner <code>python3 -m http.server 8000</code> starten und <code>http://localhost:8000</code> öffnen, oder GitHub Pages verwenden.</div>`;
+    kopf.textContent='Daten nicht geladen';kopf.classList.add('fehler');stat.textContent='';delete document.documentElement.dataset.hwvLaden;window.hwvNeu&&window.hwvNeu();return;
+  }
+  const liste=await holen('daten/systeme.txt');
+  const systeme=liste.text?liste.text.split(/\r?\n/).map(s=>s.replace(/#.*/,'').trim()).filter(Boolean):[];
+  const aufgaben=[];
+  for(const s of systeme)for(const [d,t,opt] of TAB)aufgaben.push({gruppe:s,titel:t,pfad:`daten/${s}/${d}.md`,opt});
+  for(const [d,t] of MAN)aufgaben.push({gruppe:'Manuelle Angaben',titel:t,pfad:`daten/manuell/${d}.md`});
+  const erg=await Promise.all(aufgaben.map(a=>holen(a.pfad)));
+  let o='',gr='',fehlt=0;
+  if(liste.fehler)o+=`<div class="fehlt">${esc(liste.fehler)}: daten/systeme.txt (Liste der Systeme, ein Name pro Zeile)</div>`;
+  aufgaben.forEach((a,i)=>{if(a.gruppe!==gr){gr=a.gruppe;o+=`<h3>${esc(gr)}</h3>`}if(a.opt&&erg[i].fehler)return;if(erg[i].fehler)fehlt++;o+=block(a.titel,a.pfad,erg[i])});
+  box.innerHTML=o;
+  delete document.documentElement.dataset.hwvLaden;
+  const jetzt=new Date().toLocaleString('de-DE',{dateStyle:'short',timeStyle:'short'});
+  kopf.textContent=`${systeme.length} Systeme · geladen ${jetzt}`+(fehlt?` · ${fehlt} Dateien fehlen`:'');
+  kopf.classList.toggle('fehler',!!fehlt||!!liste.fehler);
+  stat.textContent=fehlt?`${fehlt} Dateien fehlen (siehe unten)`:'Alle Dateien geladen';
+  window.hwvNeu&&window.hwvNeu();
+}
+document.getElementById('daten-neu').addEventListener('click',laden);
+laden();
+}
+</script>
+</body>
+</html>

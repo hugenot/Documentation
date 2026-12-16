@@ -2,8 +2,8 @@
 
 | Hostname | Typ | System | Modell | HE | Mgmt IP | ILOM IP |
 | --- | --- | --- | --- | --- | --- | --- |
-| fi21n01 |  | EXA04 |  | 16 |  |  |
-| fi21n02 |  | EXA04 |  | 17 |  |  |
+| fi21n01 |  | EXA04 |  | 30 |  |  |
+| fi21n02 |  | EXA04 |  | 28 |  |  |
 | fi21c01 |  | EXA04 |  | 2-3 |  |  |
 | fi21c02 |  | EXA04 |  | 4-5 |  |  |
 | fi21c03 |  | EXA04 |  | 6-7 |  |  |

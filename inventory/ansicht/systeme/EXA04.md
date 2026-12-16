@@ -35,8 +35,8 @@ flowchart TB
 
 | Knoten | Host | Rack | HE | Client IP | CPU | RAM |
 | --- | --- | --- | --- | --- | --- | --- |
-| [fi21n01](#fi21n01) |  | [fi21](../racks/fi21.md#fi21n01) | 30 | 10.20.5.11 | 2× Intel Xeon 8358, 64 Kerne | 1024 GB |
-| [fi21n02](#fi21n02) |  | [fi21](../racks/fi21.md#fi21n02) | 28 | 10.20.5.12 | 2× Intel Xeon 8358, 64 Kerne | 1024 GB |
+| [fi21n01](#fi21n01) |  | [fi21](../racks/fi21.md#fi21n01) | 15 | 10.20.5.11 | 2× Intel Xeon 8358, 64 Kerne | 1024 GB |
+| [fi21n02](#fi21n02) |  | [fi21](../racks/fi21.md#fi21n02) | 16 | 10.20.5.12 | 2× Intel Xeon 8358, 64 Kerne | 1024 GB |
 
 Datenbanken: [FINPRD_DC2](#db-finprd_dc2), [HRPRD_DC2](#db-hrprd_dc2)
 
@@ -55,8 +55,8 @@ Datenbanken: [FINPRD_DC2](#db-finprd_dc2), [HRPRD_DC2](#db-hrprd_dc2)
 
 | Hostname | Typ | Modell | Rack | HE | ILOM IP | Mgmt IP | Client IP | Backup IP | CPU | RAM | Festplatten | Seriennummer |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| <a id="fi21n01"></a>**fi21n01** | DB Server | X9M-2 Database Server | [fi21](../racks/fi21.md#fi21n01) | 30 | 10.10.5.11 | 10.10.5.21 | 10.20.5.11 | 10.30.5.11 | 2× Intel Xeon 8358, 64 Kerne | 1024 GB | 4× 1,2 TB HDD | AK0905D01 |
-| <a id="fi21n02"></a>**fi21n02** | DB Server | X9M-2 Database Server | [fi21](../racks/fi21.md#fi21n02) | 28 | 10.10.5.12 | 10.10.5.22 | 10.20.5.12 | 10.30.5.12 | 2× Intel Xeon 8358, 64 Kerne | 1024 GB | 4× 1,2 TB HDD | AK0905D02 |
+| <a id="fi21n01"></a>**fi21n01** | DB Server | X9M-2 Database Server | [fi21](../racks/fi21.md#fi21n01) | 15 | 10.10.5.11 | 10.10.5.21 | 10.20.5.11 | 10.30.5.11 | 2× Intel Xeon 8358, 64 Kerne | 1024 GB | 4× 1,2 TB HDD | AK0905D01 |
+| <a id="fi21n02"></a>**fi21n02** | DB Server | X9M-2 Database Server | [fi21](../racks/fi21.md#fi21n02) | 16 | 10.10.5.12 | 10.10.5.22 | 10.20.5.12 | 10.30.5.12 | 2× Intel Xeon 8358, 64 Kerne | 1024 GB | 4× 1,2 TB HDD | AK0905D02 |
 
 [↑ Seitenanfang](#exa04) · [Rack-Ansicht](../README.md#rack-ansicht) · Rack [fi21](../racks/fi21.md)
 

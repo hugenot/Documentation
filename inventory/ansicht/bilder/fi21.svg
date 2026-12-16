@@ -57,10 +57,10 @@
 <line x1='23' x2='143' y1='51' y2='51' stroke='#e1e3e6' stroke-width='0.6'/>
 <rect x='23.5' y='42' width='5' height='458' rx='1' fill='#9e9e9e'><title>fi21pdu-a</title></rect>
 <rect x='137.5' y='42' width='5' height='458' rx='1' fill='#9e9e9e'><title>fi21pdu-b</title></rect>
-<rect x='30' y='326.8' width='106' height='9.4' rx='1.5' fill='#1f4e79'><title>fi21n01 – DB Server, HE 16</title></rect>
-<text x='34' y='334.5' font-size='8.5' fill='#ffffff'>fi21n01</text>
-<rect x='30' y='315.8' width='106' height='9.4' rx='1.5' fill='#1f4e79'><title>fi21n02 – DB Server, HE 17</title></rect>
-<text x='34' y='323.5' font-size='8.5' fill='#ffffff'>fi21n02</text>
+<rect x='30' y='172.8' width='106' height='9.4' rx='1.5' fill='#1f4e79'><title>fi21n01 – DB Server, HE 30</title></rect>
+<text x='34' y='180.5' font-size='8.5' fill='#ffffff'>fi21n01</text>
+<rect x='30' y='194.8' width='106' height='9.4' rx='1.5' fill='#1f4e79'><title>fi21n02 – DB Server, HE 28</title></rect>
+<text x='34' y='202.5' font-size='8.5' fill='#ffffff'>fi21n02</text>
 <rect x='30' y='469.8' width='106' height='20.4' rx='1.5' fill='#2e7d32'><title>fi21c01 – Storage Cell, HE 2–3</title></rect>
 <text x='34' y='483.0' font-size='8.5' fill='#ffffff'>fi21c01</text>
 <rect x='30' y='447.8' width='106' height='20.4' rx='1.5' fill='#2e7d32'><title>fi21c02 – Storage Cell, HE 4–5</title></rect>

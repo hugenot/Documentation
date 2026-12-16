@@ -86,9 +86,9 @@ Frontansicht aller Racks je Serverraum. Klick auf ein Rack öffnet seine Seite m
 | **33** |  |  |  |  | [fi25n01](systeme/EXA09.md#fi25n01)<sub> DB</sub> |
 | **32** |  |  |  |  | [fi25c14](systeme/EXA09.md#fi25c14)<sub> Cell</sub> |
 | **31** |  |  |  |  | ┃ |
-| **30** |  |  |  |  | [fi25c13](systeme/EXA09.md#fi25c13)<sub> Cell</sub> |
+| **30** | [fi21n01](systeme/EXA04.md#fi21n01)<sub> DB</sub> |  |  |  | [fi25c13](systeme/EXA09.md#fi25c13)<sub> Cell</sub> |
 | **29** |  |  |  |  | ┃ |
-| **28** |  |  |  |  | [fi25c12](systeme/EXA09.md#fi25c12)<sub> Cell</sub> |
+| **28** | [fi21n02](systeme/EXA04.md#fi21n02)<sub> DB</sub> |  |  |  | [fi25c12](systeme/EXA09.md#fi25c12)<sub> Cell</sub> |
 | **27** |  |  |  |  | ┃ |
 | **26** |  |  |  |  | [fi25c11](systeme/EXA09.md#fi25c11)<sub> Cell</sub> |
 | **25** |  |  |  |  | ┃ |
@@ -99,8 +99,8 @@ Frontansicht aller Racks je Serverraum. Klick auf ein Rack öffnet seine Seite m
 | **20** | [fi21sw-rocea01](systeme/EXA04.md#fi21sw-rocea01)<sub> RoCE</sub> | [fi22sw-rocea01](systeme/EXA05.md#fi22sw-rocea01)<sub> RoCE</sub> | [fi23sw-rocea01](systeme/EXA07.md#fi23sw-rocea01)<sub> RoCE</sub> |  | [fi25sw-rocea01](systeme/EXA09.md#fi25sw-rocea01)<sub> RoCE</sub> |
 | **19** |  |  |  |  | [fi25c09](systeme/EXA09.md#fi25c09)<sub> Cell</sub> |
 | **18** |  |  |  |  | ┃ |
-| **17** | [fi21n02](systeme/EXA04.md#fi21n02)<sub> DB</sub> | [fi22n02](systeme/EXA05.md#fi22n02)<sub> DB</sub> | [fi23n02](systeme/EXA07.md#fi23n02)<sub> DB</sub> |  | [fi25c08](systeme/EXA09.md#fi25c08)<sub> Cell</sub> |
-| **16** | [fi21n01](systeme/EXA04.md#fi21n01)<sub> DB</sub> | [fi22n01](systeme/EXA05.md#fi22n01)<sub> DB</sub> | [fi23n01](systeme/EXA07.md#fi23n01)<sub> DB</sub> |  | ┃ |
+| **17** |  | [fi22n02](systeme/EXA05.md#fi22n02)<sub> DB</sub> | [fi23n02](systeme/EXA07.md#fi23n02)<sub> DB</sub> |  | [fi25c08](systeme/EXA09.md#fi25c08)<sub> Cell</sub> |
+| **16** |  | [fi22n01](systeme/EXA05.md#fi22n01)<sub> DB</sub> | [fi23n01](systeme/EXA07.md#fi23n01)<sub> DB</sub> |  | ┃ |
 | **15** |  |  |  |  | [fi25c07](systeme/EXA09.md#fi25c07)<sub> Cell</sub> |
 | **14** |  |  |  |  | ┃ |
 | **13** |  |  |  |  | [fi25c06](systeme/EXA09.md#fi25c06)<sub> Cell</sub> |
